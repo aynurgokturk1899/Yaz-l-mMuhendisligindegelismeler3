@@ -1,0 +1,119 @@
+/* messages.css */
+:root {
+    --teal:    #0d9488;
+    --teal-lt: #ccfbf1;
+    --sky:     #0ea5e9;
+    --bg:      #f0fdf9;
+    --card:    #ffffff;
+    --text:    #134e4a;
+    --muted:   #5eead4;
+}
+* { box-sizing: border-box; }
+body { font-family: 'Nunito', sans-serif; background: var(--bg); color: var(--text); margin: 0; }
+
+/* Sidebar Tasarımı */
+.sidebar {
+    min-height: 100vh; width: 240px;
+    background: linear-gradient(160deg, #134e4a 0%, #0f766e 60%, #0d9488 100%);
+    position: sticky; top: 0;
+    box-shadow: 4px 0 24px rgba(13,148,136,0.18);
+    display: flex; flex-direction: column;
+}
+.sidebar-brand { padding: 28px 24px 20px; border-bottom: 1px solid rgba(255,255,255,0.12); text-align: center; }
+.sidebar-brand .avatar {
+    width: 56px; height: 56px; background: rgba(255,255,255,0.15); border-radius: 50%;
+    display: flex; align-items: center; justify-content: center; font-size: 1.6rem;
+    margin: 0 auto 10px; animation: pulse-ring 2.5s ease-in-out infinite;
+}
+@keyframes pulse-ring {
+    0%,100% { box-shadow: 0 0 0 0 rgba(255,255,255,0.3); }
+    50%      { box-shadow: 0 0 0 10px rgba(255,255,255,0); }
+}
+.sidebar-brand h5 { color: #fff; font-weight: 700; margin: 0; font-size: 0.95rem; }
+.sidebar-brand small { color: var(--muted); font-size: 0.75rem; }
+.nav-section { padding: 18px 14px 8px; flex: 1; }
+.nav-label { color: rgba(255,255,255,0.4); font-size: 0.65rem; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; padding: 0 10px 8px; }
+.sidebar a {
+    display: flex; align-items: center; gap: 12px;
+    color: rgba(255,255,255,0.75); text-decoration: none;
+    padding: 11px 14px; border-radius: 12px; font-weight: 600; font-size: 0.88rem;
+    margin-bottom: 4px; transition: all 0.22s ease;
+}
+.sidebar a:hover { color: #fff; transform: translateX(4px); background: rgba(255,255,255,0.08); }
+.sidebar a.active { background: rgba(255,255,255,0.18); color: #fff; box-shadow: 0 2px 12px rgba(0,0,0,0.15); }
+.sidebar a .nav-icon {
+    width: 32px; height: 32px; background: rgba(255,255,255,0.12); border-radius: 8px;
+    display: flex; align-items: center; justify-content: center; font-size: 0.85rem;
+    flex-shrink: 0; transition: background 0.2s;
+}
+.sidebar a.active .nav-icon, .sidebar a:hover .nav-icon { background: rgba(255,255,255,0.25); }
+.logout-wrap { padding: 16px 14px; border-top: 1px solid rgba(255,255,255,0.1); }
+
+/* Ana İçerik */
+.main { flex: 1; padding: 28px 32px; min-height: 100vh; }
+.page-header {
+    background: linear-gradient(135deg, #fff 0%, #f0fdf9 100%);
+    border-radius: 20px; padding: 24px 28px; margin-bottom: 28px;
+    box-shadow: 0 2px 16px rgba(13,148,136,0.08);
+    display: flex; align-items: center; justify-content: space-between;
+    border: 1px solid #ccfbf1; animation: slideDown 0.5s ease;
+}
+@keyframes slideDown {
+    from { opacity:0; transform:translateY(-16px); }
+    to   { opacity:1; transform:translateY(0); }
+}
+.page-header h2 { font-family:'Playfair Display',serif; font-size:1.7rem; color:var(--text); margin:0; }
+.page-header h2 span { color:var(--teal); }
+
+/* Panel ve Message Kartları */
+.panel-card {
+    background: var(--card); border-radius: 18px;
+    box-shadow: 0 2px 16px rgba(0,0,0,0.06);
+    border: 1px solid #f1f5f9; overflow: hidden;
+    animation: fadeUp 0.5s ease both;
+}
+@keyframes fadeUp { from { opacity:0; transform:translateY(20px); } to { opacity:1; transform:translateY(0); } }
+
+.panel-head { padding: 18px 22px; border-bottom: 1px solid #f1f5f9; display: flex; align-items: center; justify-content: space-between; }
+.panel-title { display: flex; align-items: center; gap: 10px; }
+.panel-icon { width:36px; height:36px; border-radius:10px; display:flex; align-items:center; justify-content:center; font-size:0.9rem; }
+.panel-title h5 { font-weight:800; font-size:0.95rem; margin:0; }
+.panel-body { padding: 22px; }
+
+/* Form Öğeleri */
+.form-label-custom { font-size:0.75rem; font-weight:700; text-transform:uppercase; letter-spacing:0.8px; color:#94a3b8; margin-bottom:6px; display:block; }
+.select-custom { width:100%; padding:10px 14px; border-radius:12px; border:1.5px solid #e2e8f0; background:#f8fafc; font-family:'Nunito',sans-serif; font-size:0.88rem; font-weight:600; color:var(--text); outline:none; transition:border 0.2s; }
+.select-custom:focus { border-color:var(--teal); background:#fff; }
+.recipient-display { padding:10px 14px; border-radius:12px; border:1.5px solid #99f6e4; background:var(--teal-lt); font-size:0.88rem; font-weight:700; color:var(--text); display:flex; align-items:center; gap:8px; }
+.textarea-custom { width:100%; padding:12px 14px; border-radius:12px; border:1.5px solid #e2e8f0; background:#f8fafc; font-family:'Nunito',sans-serif; font-size:0.88rem; color:var(--text); outline:none; resize:vertical; transition:border 0.2s; line-height:1.6; }
+.textarea-custom:focus { border-color:var(--teal); background:#fff; }
+.btn-send { width:100%; padding:12px; border-radius:12px; background:linear-gradient(135deg, #0d9488, #0891b2); color:#fff; font-family:'Nunito',sans-serif; font-weight:800; font-size:0.9rem; border:none; cursor:pointer; transition:all 0.2s; display:flex; align-items:center; justify-content:center; gap:8px; box-shadow: 0 4px 14px rgba(13,148,136,0.35); }
+.btn-send:hover { transform:translateY(-2px); box-shadow:0 8px 24px rgba(13,148,136,0.4); }
+
+/* Message Listesi */
+.mesaj-scrolel { max-height: 500px; overflow-y: auto; padding-right: 4px; }
+.mesaj-scrolel::-webkit-scrolelbar { width: 4px; }
+.mesaj-scrolel::-webkit-scrolelbar-track { background: #f1f5f9; border-radius: 4px; }
+.mesaj-scrolel::-webkit-scrolelbar-thumb { background: #99f6e4; border-radius: 4px; }
+
+.mesaj-kart { border-radius: 14px; padding: 16px 18px; margin-bottom: 12px; border-left: 4px solid var(--sky); background: #f8fafc; transition: background 0.15s, transform 0.15s; }
+.mesaj-kart:hover { background: #f0fdf9; transform: translateX(2px); }
+.mesaj-kart.doctor { border-left-color: var(--sky); }
+.mesaj-kart.dietitian { border-left-color: #22c55e; }
+
+.mesaj-header { display:flex; align-items:center; justify-content:space-between; margin-bottom:10px; }
+.sender-info { display:flex; align-items:center; gap:10px; }
+.sender-avatar { width:36px; height:36px; border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:0.85rem; font-weight:800; color:#fff; flex-shrink:0; }
+.sender-name { font-size:0.88rem; font-weight:800; color:var(--text); }
+.sender-role { font-size:0.65rem; font-weight:700; border-radius:20px; padding:2px 8px; display:inline-block; margin-top:2px; }
+.role-doctor { background:#dbeafe; color:#1e40af; }
+.role-dietitian { background:#dcfce7; color:#065f46; }
+.mesaj-createdAt { font-size:0.72rem; color:#94a3b8; }
+.mesaj-content { font-size:0.88rem; color:#334155; line-height:1.6; margin:0 0 10px; }
+.btn-yanit { background:transparent; border:1.5px solid var(--sky); color:var(--sky); border-radius:20px; padding:4px 14px; font-size:0.75rem; font-weight:700; cursor:pointer; transition:all 0.18s; display:inline-flex; align-items:center; gap:5px; text-decoration:none; }
+.btn-yanit:hover { background:var(--sky); color:#fff; }
+
+.empty-state { text-align:center; padding:48px 20px; color:#94a3b8; }
+.empty-state i { font-size:2.4rem; display:block; margin-bottom:12px; opacity:0.25; }
+.mesaj-count { background:#fef3c7; color:#92400e; border:1px solid #fde68a; border-radius:20px; padding:4px 12px; font-size:0.75rem; font-weight:700; }
+.truncate { width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; display: inline-block; }

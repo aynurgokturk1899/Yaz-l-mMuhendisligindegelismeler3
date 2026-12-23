@@ -1,0 +1,137 @@
+<ui:composition template="#{loginBean.loggedInUser.role eq 'DOCTOR' ? '/WEB-INF/doctor_template.xhtml' : '/WEB-INF/expert_template.xhtml'}"
+                xmlns="http://www.w3.org/1999/xhtml"
+                xmlns:h="http://xmlns.jcp.org/jsf/html"
+                xmlns:f="http://xmlns.jcp.org/jsf/core"
+                xmlns:ui="http://xmlns.jcp.org/jsf/facelets"
+                xmlns:p="http://xmlns.jcp.org/jsf/passthrough">
+
+    <ui:define name="title">Mesaj Merkezi - Sağlık Takip</ui:define>
+
+    <ui:define name="metadata">
+        <f:viewParam name="recipientId" value="#{messageBean.recipientId}" />
+        <f:viewAction action="#{messageBean.loadSelectedRecipient}" />
+    </ui:define>
+
+    <ui:define name="extra-css">
+        <h:outputStylesheet library="css" name="expert-messages.css" />
+    </ui:define>
+
+    <ui:define name="header-text">
+        <h3><i class="fas fa-envelope me-2" style="color:var(--blue);"></i>Mesaj Merkezi</h3>
+        <p>Hastalarınız ve meslektaşlarınızla güvenli iletişim</p>
+    </ui:define>
+
+    <ui:define name="header-right">
+        <h:panelGroup rendered="#{loginBean.loggedInUser.role eq 'DOCTOR'}" layout="block">
+            <h:link outcome="doctor_dashboard" styleClass="btn-outline-back">
+                <i class="fas fa-arrow-left"></i> Panele Dön
+            </h:link>
+        </h:panelGroup>
+        <h:panelGroup rendered="#{loginBean.loggedInUser.role eq 'DIETITIAN'}" layout="block">
+            <h:link outcome="dietitian_dashboard" styleClass="btn-outline-back">
+                <i class="fas fa-arrow-left"></i> Panele Dön
+            </h:link>
+        </h:panelGroup>
+    </ui:define>
+
+    <ui:define name="topbar-right">
+        <h:panelGroup rendered="#{loginBean.loggedInUser.role eq 'DOCTOR'}" layout="block">
+            <h:link outcome="doctor_dashboard" styleClass="btn-outline-back">
+                <i class="fas fa-arrow-left"></i> Panele Dön
+            </h:link>
+        </h:panelGroup>
+        <h:panelGroup rendered="#{loginBean.loggedInUser.role eq 'DIETITIAN'}" layout="block">
+            <h:link outcome="dietitian_dashboard" styleClass="btn-outline-back">
+                <i class="fas fa-arrow-left"></i> Panele Dön
+            </h:link>
+        </h:panelGroup>
+    </ui:define>
+
+    <ui:define name="content">
+        <div class="row g-4">
+            <div class="col-md-5">
+                <div class="panel-card" style="animation-delay:0.1s;">
+                    <div class="panel-header">
+                        <div class="panel-title">
+                            <span><i class="fas fa-paper-plane" style="color:var(--blue);"></i> Yeni Mesaj Gönder</span>
+                        </div>
+                    </div>
+                    <div class="panel-body">
+                        <h:form id="mesajForm">
+                            <h:messages globalOnly="true" styleClass="alert alert-info small mb-3 list-unstyled" style="border-radius:10px;padding:12px 16px;border:1px solid #bfdbfe;background:#eff6ff;color:#1d4ed8;font-weight:600;"/>
+                            <div class="mb-3">
+                                <label class="form-label-custom">Alıcı Seçin</label>
+                                <h:panelGroup rendered="#{not empty messageBean.selectedRecipient}" layout="block">
+                                    <div class="recipient-box">
+                                        <i class="fas fa-user-circle"></i> #{messageBean.selectedRecipient.username}
+                                        <span style="background:#bfdbfe;color:#1d4ed8;border-radius:6px;padding:1px 8px;font-size:0.65rem;font-weight:700;margin-left:4px;">
+                                            #{messageBean.selectedRecipient.role eq 'DOCTOR' ? 'Doktor' : messageBean.selectedRecipient.role eq 'DIETITIAN' ? 'Diyetisyen' : 'Hasta'}
+                                        </span>
+                                    </div>
+                                    <h:inputHidden value="#{messageBean.recipientId}"/>
+                                </h:panelGroup>
+                                <h:panelGroup rendered="#{empty messageBean.selectedRecipient and loginBean.loggedInUser.role eq 'DOCTOR'}" layout="block">
+                                    <h:selectOneMenu value="#{messageBean.recipientId}" styleClass="select-custom" required="true">
+                                        <f:selectItem itemLabel="— Alıcı Seçin —" itemValue="" noSelectionOption="true"/>
+                                        <f:selectItems value="#{messageBean.doctorRecipientList}" var="recipient" itemLabel="#{recipient.label}" itemValue="#{recipient.value}" itemGroup="#{recipient.group}"/>
+                                    </h:selectOneMenu>
+                                </h:panelGroup>
+                                <h:panelGroup rendered="#{empty messageBean.selectedRecipient and loginBean.loggedInUser.role eq 'DIETITIAN'}" layout="block">
+                                    <h:selectOneMenu value="#{messageBean.recipientId}" styleClass="select-custom" required="true">
+                                        <f:selectItem itemLabel="— Alıcı Seçin —" itemValue="" noSelectionOption="true"/>
+                                        <f:selectItems value="#{messageBean.dietitianRecipientList}" var="recipient" itemLabel="#{recipient.label}" itemValue="#{recipient.value}" itemGroup="#{recipient.group}"/>
+                                    </h:selectOneMenu>
+                                </h:panelGroup>
+                            </div>
+                            <div class="mb-4">
+                                <label class="form-label-custom">Mesaj İçeriği</label>
+                                <h:inputTextarea value="#{messageBean.messageContent}" styleClass="textarea-custom" p:placeholder="Mesajınızı buraya yazın..." required="true"/>
+                            </div>
+                            <h:commandButton action="#{messageBean.sendMessage}" styleClass="btn-send" value="Gönder ✈"/>
+                        </h:form>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-7">
+                <div class="panel-card" style="animation-delay:0.2s;">
+                    <div class="panel-header">
+                        <div class="panel-title">
+                            <span><i class="fas fa-inbox" style="color:#d97706;"></i> Gelen Mesajlar</span>
+                            <span class="count-badge">#{messageBean.incomingMessages.size()} mesaj</span>
+                        </div>
+                    </div>
+                    <div class="panel-body">
+                        <h:panelGroup rendered="#{empty messageBean.incomingMessages}" layout="block">
+                            <div class="empty-state"><i class="fas fa-inbox"></i><p style="font-weight:700;margin:0 0 4px;">Gelen kutusu boş</p></div>
+                        </h:panelGroup>
+                        <h:panelGroup rendered="#{not empty messageBean.incomingMessages}" layout="block">
+                            <div class="msg-scrolel">
+                                <ui:repeat value="#{messageBean.incomingMessages}" var="m">
+                                    <div class="msg-card">
+                                        <div class="d-flex align-items-center justify-content-between mb-2">
+                                            <div class="d-flex align-items-center gap-2">
+                                                <div class="msg-avatar" style="background:#{m.sender.role eq 'DOCTOR' ? '#dbeafe' : m.sender.role eq 'DIETITIAN' ? '#dcfce7' : '#f3e8ff'}; color:#{m.sender.role eq 'DOCTOR' ? '#2563eb' : m.sender.role eq 'DIETITIAN' ? '#16a34a' : '#7c3aed'};">#{m.sender.username.substring(0,1).toUpperCase()}</div>
+                                                <div>
+                                                    <div class="msg-sender">#{m.sender.username}</div>
+                                                    <span class="msg-rolee-tag">#{m.sender.role eq 'DOCTOR' ? 'Doktor' : m.sender.role eq 'DIETITIAN' ? 'Diyetisyen' : 'Hasta'}</span>
+                                                </div>
+                                            </div>
+                                            <span class="msg-date">#{m.sentAt}</span>
+                                        </div>
+                                        <p class="msg-content">#{m.content}</p>
+                                        <h:form>
+                                            <h:commandLink action="#{messageBean.prepare(m.sender)}" styleClass="btn-reply">
+                                                <i class="fas fa-reply"></i> Yanıtla
+                                            </h:commandLink>
+                                        </h:form>
+                                    </div>
+                                </ui:repeat>
+                            </div>
+                        </h:panelGroup>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </ui:define>
+</ui:composition>

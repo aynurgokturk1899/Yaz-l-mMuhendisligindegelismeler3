@@ -1,0 +1,31 @@
+<ui:composition template="/WEB-INF/template.xhtml"
+ xmlns="http://www.w3.org/1999/xhtml" xmlns:h="http://xmlns.jcp.org/jsf/html"
+ xmlns:f="http://xmlns.jcp.org/jsf/core" xmlns:ui="http://xmlns.jcp.org/jsf/facelets">
+ <ui:define name="title">Sağlık Asistanım</ui:define>
+ <ui:define name="extra-css"><h:outputStylesheet library="css" name="assistant.css"/></ui:define>
+ <ui:define name="content">
+  <section class="assistant">
+   <header>
+    <h2><i class="fas fa-robot"></i> Sağlık Asistanım</h2>
+    Bugün veya yarın için kayıtlı öğünlerinizi ve ilaçlarınızı sorun.
+   </header>
+   <h:form>
+    <div class="shortcuts">
+     <h:commandButton value="Bugünkü öğünlerim" action="#{planAssistant.ask('Bugünkü öğünlerim')}"><f:ajax render="@form"/></h:commandButton>
+     <h:commandButton value="Bugünkü ilaçlarım" action="#{planAssistant.ask('Bugünkü ilaçlarım')}"><f:ajax render="@form"/></h:commandButton>
+     <h:commandButton value="Yarınki planım" action="#{planAssistant.ask('Yarınki planım')}"><f:ajax render="@form"/></h:commandButton>
+    </div>
+    <div aria-live="polite">
+     <h:outputText styleClass="reply" value="#{empty planAssistant.answer ? 'Merhaba! Yukarıdan bir soru seçebilir veya kendi sorunuzu yazabilirsiniz.' : planAssistant.answer}"/>
+    </div>
+    <h:outputLabel for="question" value="Sorunuz"/>
+    <div class="compose">
+     <h:inputText id="question" maxlength="200" value="#{planAssistant.question}"
+       onkeydown="if(event.key==='Enter'){event.preventDefault();this.nextElementSibling.click();}"/>
+     <h:commandButton value="Sor" action="#{planAssistant.submit}"><f:ajax execute="@form" render="@form"/></h:commandButton>
+    </div>
+    <small>Yalnızca kayıtlı planınızı gösterir. Tedavi kararları için doktorunuza danışın.</small>
+   </h:form>
+  </section>
+ </ui:define>
+</ui:composition>

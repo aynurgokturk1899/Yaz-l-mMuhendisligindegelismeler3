@@ -1,0 +1,168 @@
+<ui:composition template="/WEB-INF/template.xhtml"
+                xmlns="http://www.w3.org/1999/xhtml"
+                xmlns:h="http://xmlns.jcp.org/jsf/html"
+                xmlns:f="http://xmlns.jcp.org/jsf/core"
+                xmlns:ui="http://xmlns.jcp.org/jsf/facelets">
+
+    <ui:define name="title">Yemek Çizelgem - Sağlık Takip</ui:define>
+
+    <ui:define name="extra-css">
+        <h:outputStylesheet library="css" name="diet-schedule.css" />
+    </ui:define>
+
+    <ui:define name="content">
+        <div class="page-header">
+            <div>
+                <h2><span>Haftalık</span> Beslenme Planım</h2>
+                <p style="margin:4px 0 0;color:#5eead4;font-size:0.85rem;font-weight:600;">Diyetisyeniniz tarafından hazırlandı</p>
+            </div>
+            <div style="display:flex;align-items:center;gap:10px;">
+                <span class="day-badge"><i class="fas fa-calendar-day me-1"></i>#{patientBean.todayName}</span>
+                <h:link outcome="dashboard" style="background:#f1f5f9;color:#64748b;border-radius:12px;padding:8px 16px;font-size:0.82rem;font-weight:700;text-decoration:none;">
+                    <i class="fas fa-arrow-left me-1"></i> Geri
+                </h:link>
+            </div>
+        </div>
+
+        <ui:include src="/WEB-INF/live-plan.xhtml"/>
+        <h:panelGroup layout="block" id="liveSchedule" styleClass="meal-only">
+        <div class="week-grid">
+            <div class="day-card #{patientBean.todayName == 'Pazartesi' ? 'buday' : ''}">
+                <div class="day-title">
+                    <span><i class="fas fa-calendar-day me-1" style="color:#86efac;"></i>Pazartesi</span>
+                    <h:panelGroup rendered="#{patientBean.todayName == 'Pazartesi'}"><span class="badge-buday">Bugün</span></h:panelGroup>
+                </div>
+                <h:panelGroup rendered="#{not empty livePlan.meals('Pazartesi')}" layout="block">
+                    <ui:repeat value="#{livePlan.meals('Pazartesi')}" var="y">
+                        <div class="oday-row">
+                            <div class="oday-header"><span class="oday-dot" style="background:#16a34a;"></span><span class="oday-adi">#{y.mealName}</span></div>
+                            <div class="oday-portion">#{y.portion}</div>
+                        </div>
+                    </ui:repeat>
+                </h:panelGroup>
+                <h:panelGroup rendered="#{empty livePlan.meals('Pazartesi')}" layout="block">
+                    <div class="empty-state"><i class="fas fa-salad"></i><p>Plan girilmemiş</p></div>
+                </h:panelGroup>
+            </div>
+
+            <div class="day-card #{patientBean.todayName == 'Salı' ? 'buday' : ''}">
+                <div class="day-title">
+                    <span><i class="fas fa-calendar-day me-1" style="color:#86efac;"></i>Salı</span>
+                    <h:panelGroup rendered="#{patientBean.todayName == 'Salı'}"><span class="badge-buday">Bugün</span></h:panelGroup>
+                </div>
+                <h:panelGroup rendered="#{not empty livePlan.meals('Salı')}" layout="block">
+                    <ui:repeat value="#{livePlan.meals('Salı')}" var="y">
+                        <div class="oday-row">
+                            <div class="oday-header"><span class="oday-dot" style="background:#16a34a;"></span><span class="oday-adi">#{y.mealName}</span></div>
+                            <div class="oday-portion">#{y.portion}</div>
+                        </div>
+                    </ui:repeat>
+                </h:panelGroup>
+                <h:panelGroup rendered="#{empty livePlan.meals('Salı')}" layout="block">
+                    <div class="empty-state"><i class="fas fa-salad"></i><p>Plan girilmemiş</p></div>
+                </h:panelGroup>
+            </div>
+
+            <div class="day-card #{patientBean.todayName == 'Çarşamba' ? 'buday' : ''}">
+                <div class="day-title">
+                    <span><i class="fas fa-calendar-day me-1" style="color:#86efac;"></i>Çarşamba</span>
+                    <h:panelGroup rendered="#{patientBean.todayName == 'Çarşamba'}"><span class="badge-buday">Bugün</span></h:panelGroup>
+                </div>
+                <h:panelGroup rendered="#{not empty livePlan.meals('Çarşamba')}" layout="block">
+                    <ui:repeat value="#{livePlan.meals('Çarşamba')}" var="y">
+                        <div class="oday-row">
+                            <div class="oday-header"><span class="oday-dot" style="background:#16a34a;"></span><span class="oday-adi">#{y.mealName}</span></div>
+                            <div class="oday-portion">#{y.portion}</div>
+                        </div>
+                    </ui:repeat>
+                </h:panelGroup>
+                <h:panelGroup rendered="#{empty livePlan.meals('Çarşamba')}" layout="block">
+                    <div class="empty-state"><i class="fas fa-salad"></i><p>Plan girilmemiş</p></div>
+                </h:panelGroup>
+            </div>
+
+            <div class="day-card #{patientBean.todayName == 'Perşembe' ? 'buday' : ''}">
+                <div class="day-title">
+                    <span><i class="fas fa-calendar-day me-1" style="color:#86efac;"></i>Perşembe</span>
+                    <h:panelGroup rendered="#{patientBean.todayName == 'Perşembe'}"><span class="badge-buday">Bugün</span></h:panelGroup>
+                </div>
+                <h:panelGroup rendered="#{not empty livePlan.meals('Perşembe')}" layout="block">
+                    <ui:repeat value="#{livePlan.meals('Perşembe')}" var="y">
+                        <div class="oday-row">
+                            <div class="oday-header"><span class="oday-dot" style="background:#16a34a;"></span><span class="oday-adi">#{y.mealName}</span></div>
+                            <div class="oday-portion">#{y.portion}</div>
+                        </div>
+                    </ui:repeat>
+                </h:panelGroup>
+                <h:panelGroup rendered="#{empty livePlan.meals('Perşembe')}" layout="block">
+                    <div class="empty-state"><i class="fas fa-salad"></i><p>Plan girilmemiş</p></div>
+                </h:panelGroup>
+            </div>
+
+            <div class="day-card #{patientBean.todayName == 'Cuma' ? 'buday' : ''}">
+                <div class="day-title">
+                    <span><i class="fas fa-calendar-day me-1" style="color:#86efac;"></i>Cuma</span>
+                    <h:panelGroup rendered="#{patientBean.todayName == 'Cuma'}"><span class="badge-buday">Bugün</span></h:panelGroup>
+                </div>
+                <h:panelGroup rendered="#{not empty livePlan.meals('Cuma')}" layout="block">
+                    <ui:repeat value="#{livePlan.meals('Cuma')}" var="y">
+                        <div class="oday-row">
+                            <div class="oday-header"><span class="oday-dot" style="background:#16a34a;"></span><span class="oday-adi">#{y.mealName}</span></div>
+                            <div class="oday-portion">#{y.portion}</div>
+                        </div>
+                    </ui:repeat>
+                </h:panelGroup>
+                <h:panelGroup rendered="#{empty livePlan.meals('Cuma')}" layout="block">
+                    <div class="empty-state"><i class="fas fa-salad"></i><p>Plan girilmemiş</p></div>
+                </h:panelGroup>
+            </div>
+
+            <div class="day-card #{patientBean.todayName == 'Cumartesi' ? 'buday' : ''}">
+                <div class="day-title">
+                    <span><i class="fas fa-calendar-day me-1" style="color:#86efac;"></i>Cumartesi</span>
+                    <h:panelGroup rendered="#{patientBean.todayName == 'Cumartesi'}"><span class="badge-buday">Bugün</span></h:panelGroup>
+                </div>
+                <h:panelGroup rendered="#{not empty livePlan.meals('Cumartesi')}" layout="block">
+                    <ui:repeat value="#{livePlan.meals('Cumartesi')}" var="y">
+                        <div class="oday-row">
+                            <div class="oday-header"><span class="oday-dot" style="background:#16a34a;"></span><span class="oday-adi">#{y.mealName}</span></div>
+                            <div class="oday-portion">#{y.portion}</div>
+                        </div>
+                    </ui:repeat>
+                </h:panelGroup>
+                <h:panelGroup rendered="#{empty livePlan.meals('Cumartesi')}" layout="block">
+                    <div class="empty-state"><i class="fas fa-salad"></i><p>Plan girilmemiş</p></div>
+                </h:panelGroup>
+            </div>
+
+            <div class="day-card #{patientBean.todayName == 'Pazar' ? 'buday' : ''}">
+                <div class="day-title">
+                    <span><i class="fas fa-calendar-day me-1" style="color:#86efac;"></i>Pazar</span>
+                    <h:panelGroup rendered="#{patientBean.todayName == 'Pazar'}"><span class="badge-buday">Bugün</span></h:panelGroup>
+                </div>
+                <h:panelGroup rendered="#{not empty livePlan.meals('Pazar')}" layout="block">
+                    <ui:repeat value="#{livePlan.meals('Pazar')}" var="y">
+                        <div class="oday-row">
+                            <div class="oday-header"><span class="oday-dot" style="background:#16a34a;"></span><span class="oday-adi">#{y.mealName}</span></div>
+                            <div class="oday-portion">#{y.portion}</div>
+                        </div>
+                    </ui:repeat>
+                </h:panelGroup>
+                <h:panelGroup rendered="#{empty livePlan.meals('Pazar')}" layout="block">
+                    <div class="empty-state"><i class="fas fa-salad"></i><p>Plan girilmemiş</p></div>
+                </h:panelGroup>
+            </div>
+        </div>
+        </h:panelGroup>
+    </ui:define>
+
+    <ui:define name="extra-js">
+        <h:outputScript library="js" name="diet-schedule.js" />
+    </ui:define>
+</ui:composition>
+
+
+
+
+
+

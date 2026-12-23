@@ -1,0 +1,11 @@
+.assistant{max-width:760px;margin:2rem auto;background:white;color:#153648;border-radius:22px;overflow:hidden;box-shadow:0 10px 36px #12344914}
+.assistant header,.assistant form{padding:clamp(16px,4vw,32px)}
+.assistant header{background:linear-gradient(115deg,#11334a,#08786f);color:#dbfffa}
+.assistant h2{color:white;font-weight:700;margin-bottom:12px}
+.assistant .shortcuts,.assistant .compose{display:flex;gap:10px;flex-wrap:wrap}
+.assistant input{border-radius:14px;padding:10px 16px;border:1px solid #9ccdc9}
+.assistant input[type=submit]{background:#e9faf7;color:#075f59;font-weight:600;cursor:pointer}
+.assistant .reply{display:block;white-space:pre-wrap;overflow-wrap:anywhere;padding:20px;line-height:1.7;background:#f1f6fa;border-radius:4px 18px 18px;margin:24px 0}
+.assistant .compose{margin:6px 0 16px}
+.assistant .compose input[type=text]{min-width:0;flex:1}
+.assistant .compose input[type=submit],.assistant input[type=submit]:hover{background:#07685f;color:white}

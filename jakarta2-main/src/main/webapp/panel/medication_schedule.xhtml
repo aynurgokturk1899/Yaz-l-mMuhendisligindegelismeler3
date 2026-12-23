@@ -1,0 +1,161 @@
+<ui:composition template="/WEB-INF/doctor_template.xhtml"
+                xmlns="http://www.w3.org/1999/xhtml"
+                xmlns:h="http://xmlns.jcp.org/jsf/html"
+                xmlns:f="http://xmlns.jcp.org/jsf/core"
+                xmlns:ui="http://xmlns.jcp.org/jsf/facelets"
+                xmlns:p="http://xmlns.jcp.org/jsf/passthrough">
+
+    <ui:define name="title">İlaç Programı Yönetimi - Sağlık Takip</ui:define>
+
+    <ui:define name="extra-css">
+        <h:outputStylesheet library="css" name="doctor-pills.css" />
+    </ui:define>
+
+    <ui:define name="header-text">
+        <f:metadata>
+            <f:viewAction action="#{medicationPlanBean.init}" />
+        </f:metadata>
+        <h2>İlaç Programı Yönetimi</h2>
+        <p>Hastalarınız için günlük ve haftalık ilaç tedavisi planlayın</p>
+    </ui:define>
+
+    <ui:define name="header-right">
+        <h:link outcome="doctor_dashboard" styleClass="btn-back">
+            <i class="fas fa-arrow-left"></i> Geri Dön
+        </h:link>
+    </ui:define>
+
+    <ui:define name="content">
+        <div class="panel">
+            <div style="padding:18px 24px 0; display:flex; align-items:center; justify-content:space-between;">
+                <div class="step-row" style="margin-bottom:0;">
+                    <div class="step-num">1</div>
+                    <div class="step-title">Hasta Seçin</div>
+                    <h:panelGroup rendered="#{not empty medicationBean.selectedPatient}">
+                        <span class="selected-badge"><i class="fas fa-check"></i>#{medicationBean.selectedPatient.username} seçildi</span>
+                    </h:panelGroup>
+                </div>
+            </div>
+            <div class="panel-body">
+                <div class="patient-grid">
+                    <ui:repeat value="#{doctorBean.myPatients}" var="h">
+                        <h:form>
+                            <h:commandLink action="#{medicationBean.prepare(h)}"
+                                           styleClass="patient-kart #{medicationBean.selectedPatient != null and medicationBean.selectedPatient.id == h.id ? 'secili' : ''}">
+                                <div class="patient-avatar">#{h.username.substring(0,1).toUpperCase()}</div>
+                                <div>
+                                    <div class="patient-adi">#{h.username}</div>
+                                    <div class="patient-tc">#{h.tcNo}</div>
+                                </div>
+                                <h:panelGroup rendered="#{medicationBean.selectedPatient != null and medicationBean.selectedPatient.id == h.id}">
+                                    <i class="fas fa-check-circle check-ico"></i>
+                                </h:panelGroup>
+                            </h:commandLink>
+                        </h:form>
+                    </ui:repeat>
+                </div>
+            </div>
+        </div>
+
+        <h:panelGroup rendered="#{not empty medicationBean.selectedPatient}" layout="block">
+            <div class="panel" style="border-top:3px solid var(--cyan);">
+                <div class="panel-body">
+                    <div class="step-row">
+                        <div class="step-num">2</div>
+                        <div class="step-title">Yeni İlaç Ekle</div>
+                    </div>
+                    <h:form id="addMedicationForm">
+                        <h:messages/>
+                        <div class="form-grid">
+                            <div>
+                                <label class="form-label-sm">İlaç Adı</label>
+                                <h:inputText value="#{medicationBean.newMedication.medicationName}" styleClass="form-ctrl" p:placeholder="İlaç Adı" required="true"/>
+                            </div>
+                            <div>
+                                <label class="form-label-sm">Dozaj</label>
+                                <h:inputText value="#{medicationBean.newMedication.dosage}" styleClass="form-ctrl" p:placeholder="Dozaj"/>
+                            </div>
+                            <div>
+                                <label class="form-label-sm">Gün</label>
+                                <h:selectOneMenu value="#{medicationBean.newMedication.day}" styleClass="form-ctrl">
+                                    <f:selectItem itemLabel="Her Gün" itemValue="Her Gün"/>
+                                    <f:selectItem itemLabel="Pazartesi" itemValue="Pazartesi"/><f:selectItem itemLabel="Salı" itemValue="Salı"/>
+                                    <f:selectItem itemLabel="Çarşamba" itemValue="Çarşamba"/><f:selectItem itemLabel="Perşembe" itemValue="Perşembe"/>
+                                    <f:selectItem itemLabel="Cuma" itemValue="Cuma"/><f:selectItem itemLabel="Cumartesi" itemValue="Cumartesi"/>
+                                    <f:selectItem itemLabel="Pazar" itemValue="Pazar"/>
+                                </h:selectOneMenu>
+                            </div>
+                            <div>
+                                <label class="form-label-sm">Periyot</label>
+                                <h:selectOneMenu value="#{medicationBean.newMedication.period}" styleClass="form-ctrl">
+                                    <f:selectItem itemLabel="Sabah (Tok)" itemValue="Sabah (Tok)"/>
+                                    <f:selectItem itemLabel="Öğle (Tok)" itemValue="Öğle (Tok)"/>
+                                    <f:selectItem itemLabel="Akşam (Tok)" itemValue="Akşam (Tok)"/>
+                                    <f:selectItem itemLabel="Gece" itemValue="Gece"/>
+                                </h:selectOneMenu>
+                            </div>
+                            <h:commandButton action="#{medicationBean.save}" value="#{empty medicationBean.newMedication.id ? 'Programa Ekle' : 'Güncelle'}" styleClass="btn-add"/>
+                                <h:commandLink rendered="#{not empty medicationBean.newMedication.id}" action="#{medicationBean.cancelEdit}" styleClass="btn btn-link">
+                                    Vazgeç
+                                    <f:ajax execute="@this" render="@form" resetValues="true"/>
+                                </h:commandLink>
+                        </div>
+                    </h:form>
+                </div>
+            </div>
+
+            <div class="panel">
+                <div class="panel-body">
+                    <div class="step-row">
+                        <div class="step-num grey">3</div>
+                        <div class="step-title">Mevcut Tedavi Planı</div>
+                    </div>
+                    <h:panelGroup rendered="#{not empty medicationBean.medicationList}">
+                        <table class="dtable">
+                            <thead>
+                            <tr>
+                                <th>İlaç Adı</th>
+                                <th>Dozaj</th>
+                                <th>Gün</th>
+                                <th>Periyot</th>
+                                <th>İşlem</th>
+                            </tr>
+                            </thead>
+                            <tbody>
+                            <ui:repeat value="#{medicationBean.medicationList}" var="i">
+                                <tr>
+                                    <td style="font-weight:700;">#{i.medicationName}</td>
+                                    <td><span class="tag tag-cyan">#{i.dosage}</span></td>
+                                    <td><span class="tag tag-blue">#{i.day}</span></td>
+                                    <td><span class="tag tag-green">#{i.period}</span></td>
+                                    <td>
+                                        <h:form>
+                                            <h:commandLink action="#{medicationBean.beginEdit(i)}" styleClass="btn btn-sm btn-outline-primary me-2" title="Düzenle">
+                                                Düzenle
+                                            </h:commandLink>
+                                            <h:commandLink action="#{medicationBean.delete(i)}" styleClass="btn-del" onclick="return confirmPillDelete()">
+                                                <i class="fas fa-trash-alt"></i>
+                                            </h:commandLink>
+                                        </h:form>
+                                    </td>
+                                </tr>
+                            </ui:repeat>
+                            </tbody>
+                        </table>
+                    </h:panelGroup>
+                </div>
+            </div>
+        </h:panelGroup>
+    </ui:define>
+
+    <ui:define name="extra-js">
+        <h:outputScript library="js" name="doctor-pills.js" />
+    </ui:define>
+
+</ui:composition>
+
+
+
+
+
+

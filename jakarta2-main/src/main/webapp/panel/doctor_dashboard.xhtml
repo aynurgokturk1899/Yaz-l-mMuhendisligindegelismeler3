@@ -1,0 +1,171 @@
+<ui:composition template="/WEB-INF/doctor_template.xhtml"
+                xmlns="http://www.w3.org/1999/xhtml"
+                xmlns:h="http://xmlns.jcp.org/jsf/html"
+                xmlns:f="http://xmlns.jcp.org/jsf/core"
+                xmlns:ui="http://xmlns.jcp.org/jsf/facelets"
+                xmlns:p="http://xmlns.jcp.org/jsf/passthrough">
+
+    <ui:define name="title">Doktor Paneli</ui:define>
+
+    <ui:define name="header-text">
+        <h2>Hoş Geldiniz, Dr. #{loginBean.loggedInUser.username}</h2>
+        <p>Hastalarınızın durumunu buradan yönetin</p>
+    </ui:define>
+
+    <ui:define name="content">
+        <div class="stat-row">
+            <h:link outcome="approval_list" styleClass="stat-card sc-navy text-decoration-none">
+                <div class="stat-icon">✅</div>
+                <div class="stat-label">Onay Bekleyenler</div>
+                <div class="stat-value">#{doctorBean.pendingApprovalCount} Yeni İstek</div>
+            </h:link>
+            <h:link outcome="expert_message" styleClass="stat-card sc-amber text-decoration-none">
+                <div class="stat-icon">✉️</div>
+                <div class="stat-label">Hasta Mesajları</div>
+                <div class="stat-value">#{messageBean.incomingMessages.size()} Mesaj</div>
+            </h:link>
+        </div>
+
+        <div class="panel">
+            <div class="panel-header">
+                <div class="panel-title"><span class="stripe stripe-cyan"></span>Kayıtlı Hastalarım</div>
+                <span class="panel-count">#{doctorBean.myPatients.size()} hasta</span>
+            </div>
+            <h:form id="patientTabloForm">
+                <h:dataTable value="#{doctorBean.myPatients}" var="h" styleClass="dtable">
+                    <h:column>
+                        <f:facet name="header">Hasta</f:facet>
+                        <div class="patient-identity">
+                            <div class="avatar-sm">#{h.username.substring(0,1).toUpperCase()}</div>
+                            <span class="patient-name">#{h.username}</span>
+                        </div>
+                    </h:column>
+
+                    <h:column>
+                        <f:facet name="header">Sağlık Durumu</f:facet>
+                        <h:panelGroup rendered="#{not empty h.healthInfo}">
+                            <div class="health-note" title="#{h.healthInfo}">
+                                <i class="fas fa-notes-medical me-1"></i>
+                                <h:outputText value="#{h.healthInfo}" />
+                            </div>
+                        </h:panelGroup>
+                        <h:outputText value="Normal" rendered="#{empty h.healthInfo}" styleClass="muted-text"/>
+                    </h:column>
+
+                    <h:column>
+                        <f:facet name="header">TC / E-posta</f:facet>
+                        <div class="contact-stack">
+                            <div><i class="fas fa-id-card me-1"></i>#{h.tcNo}</div>
+                            <div><i class="fas fa-at me-1"></i>#{h.email}</div>
+                        </div>
+                    </h:column>
+
+                    <h:column>
+                        <f:facet name="header">Fiziksel</f:facet>
+                        <span class="tag tag-blue">#{h.height} cm</span>
+                        <span class="tag tag-green ms-1">#{h.weight} kg</span>
+                    </h:column>
+
+                    <h:column>
+                        <f:facet name="header">Cinsiyet / Doğum</f:facet>
+                        <div class="profile-stack">
+                            <span class="tag tag-navy">#{h.gender}</span>
+                            <span class="birth-date">#{h.birthDate}</span>
+                        </div>
+                    </h:column>
+
+                    <h:column>
+                        <f:facet name="header">İşlem</f:facet>
+                        <div style="display:flex;gap:6px;justify-content:center;">
+                            <h:commandLink action="#{medicationBean.prepare(h)}" styleClass="action-btn ab-cyan" title="İlaç Yaz">
+                                <i class="fas fa-pills"></i>
+                                <f:ajax render=":ilacPaneli" onevent="handleAjax"/>
+                            </h:commandLink>
+                            <h:commandLink action="#{messageBean.prepare(h)}" styleClass="action-btn ab-blue" title="Mesaj">
+                                <i class="fas fa-envelope"></i>
+                            </h:commandLink>
+                        </div>
+                    </h:column>
+                </h:dataTable>
+            </h:form>
+        </div>
+
+        <h:panelGroup id="ilacPaneli" layout="block">
+            <h:panelGroup rendered="#{not empty medicationBean.selectedPatient}" layout="block">
+                <div class="panel">
+                    <div class="panel-header">
+                        <div class="panel-title"><span class="stripe stripe-cyan"></span>#{medicationBean.selectedPatient.username} — İlaç Yaz</div>
+                    </div>
+
+                    <h:panelGroup rendered="#{not empty medicationBean.selectedPatient.healthInfo}">
+                        <div class="alert alert-warning mx-3 mt-3 mb-0" style="border-left: 5px solid #f59e0b; background: #fffbeb;">
+                            <div style="font-weight: 800; color: #92400e; font-size: 0.85rem; margin-bottom: 4px;">
+                                <i class="fas fa-exclamation-triangle me-2"></i>HASTA SAĞLIK NOTU
+                            </div>
+                            <div style="color: #b45309; font-size: 0.88rem; font-weight: 600;">
+                                #{medicationBean.selectedPatient.healthInfo}
+                            </div>
+                        </div>
+                    </h:panelGroup>
+
+                    <h:form id="addMedicationForm">
+                        <div class="ilac-form-row">
+                            <h:inputText value="#{medicationBean.newMedication.medicationName}" styleClass="form-ctrl" p:placeholder="İlaç Adı" required="true"/>
+                            <h:inputText value="#{medicationBean.newMedication.dosage}" styleClass="form-ctrl" p:placeholder="Dozaj" />
+                            <h:inputText value="#{medicationBean.newMedication.period}" styleClass="form-ctrl" p:placeholder="Periyot" />
+                            <h:commandButton action="#{medicationBean.save}" value="Kaydet" styleClass="btn-save">
+                                <f:ajax execute="@form" render=":ilacPaneli" onevent="handleAjax"/>
+                            </h:commandButton>
+                        </div>
+                    </h:form>
+
+                    <h:dataTable value="#{medicationBean.medicationList}" var="ilac" styleClass="dtable">
+                        <h:column><f:facet name="header">İlaç Adı</f:facet>#{ilac.medicationName}</h:column>
+                        <h:column><f:facet name="header">Dozaj</f:facet>#{ilac.dosage}</h:column>
+                        <h:column><f:facet name="header">Periyot</f:facet>#{ilac.period}</h:column>
+                        <h:column>
+                            <h:form>
+                                <h:commandLink action="#{medicationBean.delete(ilac)}" styleClass="btn-del">
+                                    <i class="fas fa-trash"></i>
+                                    <f:ajax render=":ilacPaneli" onevent="handleAjax"/>
+                                </h:commandLink>
+                            </h:form>
+                        </h:column>
+                    </h:dataTable>
+                </div>
+            </h:panelGroup>
+        </h:panelGroup>
+
+        <div class="panel panel-messages">
+            <div class="panel-header">
+                <div class="panel-title"><span class="stripe stripe-amber"></span>Gelen Mesajlar</div>
+                <span class="panel-count">#{messageBean.incomingMessages.size()} mesaj</span>
+            </div>
+            <h:dataTable value="#{messageBean.incomingMessages}" var="m" styleClass="dtable">
+                <h:column>
+                    <f:facet name="header">Gönderen</f:facet>
+                    <div style="display:flex;align-items:center;gap:8px;">
+                        <div class="msg-avatar">#{m.sender.username.substring(0,1).toUpperCase()}</div>
+                        <span style="font-weight:700;">#{m.sender.username}</span>
+                    </div>
+                </h:column>
+                <h:column><f:facet name="header">Mesaj</f:facet><span class="truncate">#{m.content}</span></h:column>
+                <h:column><f:facet name="header">Tarih</f:facet><small>#{m.sentAt}</small></h:column>
+                <h:column>
+                    <h:form style="text-align:right;">
+                        <h:commandLink action="#{messageBean.prepare(m.sender)}" styleClass="reply-link">
+                            <i class="fas fa-reply me-1"></i>Yanıtla
+                        </h:commandLink>
+                    </h:form>
+                </h:column>
+            </h:dataTable>
+        </div>
+    </ui:define>
+
+</ui:composition>
+
+
+
+
+
+

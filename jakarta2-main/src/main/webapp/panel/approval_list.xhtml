@@ -1,0 +1,143 @@
+<ui:composition
+        template="#{loginBean.loggedInUser.role eq 'DOCTOR' ? '/WEB-INF/doctor_template.xhtml' : '/WEB-INF/expert_template.xhtml'}"
+        xmlns="http://www.w3.org/1999/xhtml"
+        xmlns:h="http://xmlns.jcp.org/jsf/html"
+        xmlns:f="http://xmlns.jcp.org/jsf/core"
+        xmlns:ui="http://xmlns.jcp.org/jsf/facelets"
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:schemaLocation="http://xmlns.jcp.org/jsf/core ">
+
+    <ui:define name="title">Onay Bekleyen İstekler - Sağlık Takip</ui:define>
+
+    <ui:define name="extra-css">
+        <h:outputStylesheet library="css" name="expert-approvals.css"/>
+    </ui:define>
+
+    <ui:define name="header-text">
+        <h3><i class="fas fa-user-clock me-2" style="color:var(--amber);"></i>Onay Bekleyen İstekler</h3>
+        <p>Kayıt isteği gönderen kullanıcıları buradan onaylayabilirsiniz</p>
+    </ui:define>
+
+    <ui:define name="header-right">
+        <div class="d-flex align-items-center gap-3">
+            <div class="status-pill"><i class="fas fa-clock"></i>Beklemede</div>
+            <h:panelGroup rendered="#{loginBean.loggedInUser.role eq 'DOCTOR'}" layout="block">
+                <h:link outcome="doctor_dashboard" styleClass="btn-back">
+                    <i class="fas fa-arrow-left"></i> Geri Dön
+                </h:link>
+            </h:panelGroup>
+            <h:panelGroup rendered="#{loginBean.loggedInUser.role eq 'DIETITIAN'}" layout="block">
+                <h:link outcome="dietitian_dashboard" styleClass="btn-back">
+                    <i class="fas fa-arrow-left"></i> Geri Dön
+                </h:link>
+            </h:panelGroup>
+        </div>
+    </ui:define>
+
+    <ui:define name="topbar-right">
+        <div class="d-flex align-items-center gap-3">
+            <div class="status-pill"><i class="fas fa-clock"></i>Beklemede</div>
+            <h:panelGroup rendered="#{loginBean.loggedInUser.role eq 'DOCTOR'}" layout="block">
+                <h:link outcome="doctor_dashboard" styleClass="btn-back">
+                    <i class="fas fa-arrow-left"></i> Geri Dön
+                </h:link>
+            </h:panelGroup>
+            <h:panelGroup rendered="#{loginBean.loggedInUser.role eq 'DIETITIAN'}" layout="block">
+                <h:link outcome="dietitian_dashboard" styleClass="btn-back">
+                    <i class="fas fa-arrow-left"></i> Geri Dön
+                </h:link>
+            </h:panelGroup>
+        </div>
+    </ui:define>
+
+    <ui:define name="content">
+        <h:form id="onayForm">
+            <h:messages id="messages" globalOnly="true" styleClass="alert list-unstyled mb-4"
+                        style="border-radius:12px;padding:14px 18px;border:1px solid var(--amber-md);background:var(--amber-lt);color:var(--amber-dk);font-weight:600;"/>
+
+            <h:panelGroup rendered="#{loginBean.loggedInUser.role eq 'DOCTOR'}" layout="block">
+                <h:panelGroup rendered="#{not empty doctorBean.pendingApprovals}" layout="block">
+                    <div class="data-card">
+                        <div class="data-card-header">
+                            <div class="data-card-title"><span class="dot"></span>Hasta Onay İstekleri</div>
+                            <span class="count-pill">#{doctorBean.pendingApprovals.size()} bekliyor</span>
+                        </div>
+                        <h:dataTable value="#{doctorBean.pendingApprovals}" var="h" styleClass="htable">
+                            <h:column>
+                                <f:facet name="header">Hasta</f:facet>
+                                <div class="d-flex align-items-center gap-3">
+                                    <div class="user-avatar">#{h.username.substring(0,1).toUpperCase()}</div>
+                                    <span style="font-weight:700;">#{h.username}</span>
+                                </div>
+                            </h:column>
+                            <h:column>
+                                <f:facet name="header">TC Kimlik No</f:facet>
+                                <span class="tc-badge">#{h.tcNo}</span>
+                            </h:column>
+                            <h:column>
+                                <f:facet name="header">İşlem</f:facet>
+                                <h:commandButton value="Onayla" action="#{doctorBean.approve(h.id)}"
+                                                 styleClass="btn-approve">
+                                    <f:ajax render="@form"/>
+                                </h:commandButton>
+                            </h:column>
+                        </h:dataTable>
+                    </div>
+                </h:panelGroup>
+                <h:panelGroup rendered="#{empty doctorBean.pendingApprovals}" layout="block">
+                    <div class="data-card">
+                        <div class="empty-box">
+                            <i class="fas fa-check-circle empty-icon"></i>
+                            <h5>Tüm istekler işlendi!</h5>
+                            <p>Şu anda onay bekleyen hasta kaydı bulunmuyor.</p>
+                        </div>
+                    </div>
+                </h:panelGroup>
+            </h:panelGroup>
+
+            <h:panelGroup rendered="#{loginBean.loggedInUser.role eq 'DIETITIAN'}" layout="block">
+                <h:panelGroup rendered="#{not empty dietitianBean.pendingApprovals}" layout="block">
+                    <div class="data-card">
+                        <div class="data-card-header">
+                            <div class="data-card-title"><span class="dot"></span>Danışan Onay İstekleri</div>
+                            <span class="count-pill">#{dietitianBean.pendingApprovals.size()} bekliyor</span>
+                        </div>
+                        <h:dataTable value="#{dietitianBean.pendingApprovals}" var="h" styleClass="htable">
+                            <h:column>
+                                <f:facet name="header">Danışan</f:facet>
+                                <div class="d-flex align-items-center gap-3">
+                                    <div class="user-avatar">#{h.username.substring(0,1).toUpperCase()}</div>
+                                    <span style="font-weight:700;">#{h.username}</span>
+                                </div>
+                            </h:column>
+                            <h:column>
+                                <f:facet name="header">TC Kimlik No</f:facet>
+                                <span class="tc-badge">#{h.tcNo}</span>
+                            </h:column>
+                            <h:column>
+                                <f:facet name="header">İşlem</f:facet>
+                                <h:commandButton value="Onayla" action="#{dietitianBean.approve(h.id)}"
+                                                 styleClass="btn-approve">
+                                    <f:ajax render="@form"/>
+                                </h:commandButton>
+                            </h:column>
+                        </h:dataTable>
+                    </div>
+                </h:panelGroup>
+                <h:panelGroup rendered="#{empty dietitianBean.pendingApprovals}" layout="block">
+                    <div class="data-card">
+                        <div class="empty-box">
+                            <i class="fas fa-check-circle empty-icon"></i>
+                            <h5>Tüm istekler işlendi!</h5>
+                            <p>Şu anda onay bekleyen danışan kaydı bulunmuyor.</p>
+                        </div>
+                    </div>
+                </h:panelGroup>
+            </h:panelGroup>
+        </h:form>
+    </ui:define>
+
+    <ui:define name="extra-js">
+        <h:outputScript library="js" name="approvals.js"/>
+    </ui:define>
+</ui:composition>

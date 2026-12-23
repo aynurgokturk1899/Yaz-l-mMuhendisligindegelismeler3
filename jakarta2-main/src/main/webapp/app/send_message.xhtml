@@ -1,0 +1,119 @@
+<ui:composition template="/WEB-INF/template.xhtml"
+                xmlns="http://www.w3.org/1999/xhtml"
+                xmlns:h="http://xmlns.jcp.org/jsf/html"
+                xmlns:f="http://xmlns.jcp.org/jsf/core"
+                xmlns:ui="http://xmlns.jcp.org/jsf/facelets"
+                xmlns:p="http://xmlns.jcp.org/jsf/passthrough">
+
+    <ui:define name="title">Mesajlarım - Sağlık Takip</ui:define>
+
+    <ui:define name="metadata">
+        <f:viewParam name="recipientId" value="#{messageBean.recipientId}" />
+        <f:viewAction action="#{messageBean.loadSelectedRecipient}" />
+    </ui:define>
+
+    <ui:define name="extra-css">
+        <h:outputStylesheet library="css" name="messages.css" />
+    </ui:define>
+
+    <ui:define name="content">
+        <div class="page-header">
+            <div>
+                <h2><span>Mesaj</span>larım</h2>
+                <p style="margin:4px 0 0;color:#5eead4;font-size:0.85rem;font-weight:600;">Uzmanlarınızla doğrudan iletişim</p>
+            </div>
+            <div style="display:flex;align-items:center;gap:10px;">
+                <h:panelGroup rendered="#{messageBean.incomingMessages.size() gt 0}">
+                    <span class="mesaj-count"><i class="fas fa-bell me-1"></i>#{messageBean.incomingMessages.size()} yeni</span>
+                </h:panelGroup>
+                <h:link outcome="dashboard" style="background:#f1f5f9;color:#64748b;border-radius:12px;padding:8px 16px;font-size:0.82rem;font-weight:700;text-decoration:none;">
+                    <i class="fas fa-arrow-left me-1"></i> Geri
+                </h:link>
+            </div>
+        </div>
+
+        <div class="row g-4">
+            <div class="col-lg-5">
+                <div class="panel-card" style="animation-delay:0.1s;">
+                    <div class="panel-head">
+                        <div class="panel-title">
+                            <div class="panel-icon" style="background:#e0f2fe;color:#0369a1;"><i class="fas fa-paper-plane"></i></div>
+                            <h5>Yeni Mesaj Gönder</h5>
+                        </div>
+                    </div>
+                    <div class="panel-body">
+                        <h:form id="mesajForm">
+                            <h:messages globalOnly="true" styleClass="alert alert-info small mb-3" layout="list"/>
+                            <div class="mb-4">
+                                <label class="form-label-custom">Alıcı</label>
+                                <h:panelGroup rendered="#{not empty messageBean.selectedRecipient}" layout="block">
+                                    <div class="recipient-display"><i class="fas fa-user-md"></i> #{messageBean.selectedRecipient.username}</div>
+                                    <h:inputHidden value="#{messageBean.recipientId}"/>
+                                </h:panelGroup>
+                                <h:panelGroup rendered="#{empty messageBean.selectedRecipient}" layout="block">
+                                    <h:selectOneMenu value="#{messageBean.recipientId}" styleClass="select-custom" required="true">
+                                        <f:selectItem itemLabel="— Uzman Seçin —" itemValue=""/>
+                                        <f:selectItem itemLabel="Dr. #{patientBean.assignedDoctor.username}" itemValue="#{patientBean.assignedDoctor.id}" itemDisabled="#{empty patientBean.assignedDoctor}"/>
+                                        <f:selectItem itemLabel="Dyt. #{patientBean.assignedDietitian.username}" itemValue="#{patientBean.assignedDietitian.id}" itemDisabled="#{empty patientBean.assignedDietitian}"/>
+                                    </h:selectOneMenu>
+                                </h:panelGroup>
+                            </div>
+                            <div class="mb-4">
+                                <label class="form-label-custom">Mesajınız</label>
+                                <h:inputTextarea value="#{messageBean.messageContent}" rows="7" styleClass="textarea-custom" p:placeholder="Sorunuzu veya mesajınızı buraya yazın..." required="true"/>
+                            </div>
+                            <h:commandButton action="#{messageBean.sendMessage}" styleClass="btn-send" value="&#xf1d8; Gönder"/>
+                        </h:form>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-lg-7">
+                <div class="panel-card" style="animation-delay:0.2s;">
+                    <div class="panel-head">
+                        <div class="panel-title">
+                            <div class="panel-icon" style="background:#fef9c3;color:#a16207;"><i class="fas fa-inbox"></i></div>
+                            <h5>Gelen Mesajlar</h5>
+                        </div>
+                        <span class="mesaj-count">#{messageBean.incomingMessages.size()} Mesaj</span>
+                    </div>
+                    <div class="panel-body">
+                        <h:panelGroup rendered="#{empty messageBean.incomingMessages}" layout="block">
+                            <div class="empty-state"><i class="fas fa-inbox"></i><p class="fw-bold mb-1">Henüz mesajınız yok</p></div>
+                        </h:panelGroup>
+                        <h:panelGroup rendered="#{not empty messageBean.incomingMessages}" layout="block">
+                            <div class="mesaj-scrolel">
+                                <ui:repeat value="#{messageBean.incomingMessages}" var="m">
+                                    <div class="mesaj-kart #{m.sender.role eq 'DOCTOR' ? 'doctor' : 'dietitian'}">
+                                        <div class="mesaj-header">
+                                            <div class="sender-info">
+                                                <div class="sender-avatar" style="background:#{m.sender.role eq 'DOCTOR' ? '#0ea5e9' : '#22c55e'};">#{m.sender.username.substring(0,1).toUpperCase()}</div>
+                                                <div>
+                                                    <div class="sender-name">#{m.sender.role eq 'DOCTOR' ? 'Dr.' : 'Dyt.'} #{m.sender.username}</div>
+                                                    <span class="sender-role #{m.sender.role eq 'DOCTOR' ? 'role-doctor' : 'role-dietitian'}">#{m.sender.role eq 'DOCTOR' ? 'Doktor' : 'Diyetisyen'}</span>
+                                                </div>
+                                            </div>
+                                            <span class="mesaj-createdAt">#{m.sentAt}</span>
+                                        </div>
+                                        <p class="mesaj-content">#{m.content}</p>
+                                        <h:form><h:commandLink action="#{messageBean.prepare(m.sender)}" styleClass="btn-yanit"><i class="fas fa-reply"></i> Yanıtla</h:commandLink></h:form>
+                                    </div>
+                                </ui:repeat>
+                            </div>
+                        </h:panelGroup>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </ui:define>
+
+    <ui:define name="extra-js">
+        <h:outputScript library="js" name="messages.js" />
+    </ui:define>
+</ui:composition>
+
+
+
+
+
+

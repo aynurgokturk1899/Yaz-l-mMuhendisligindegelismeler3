@@ -1,0 +1,262 @@
+[
+ [
+  "Selam",
+  "Selam! Bugün nasıl gidiyor?"
+ ],
+ [
+  "Merhaba nasılsın",
+  "Merhaba! Sohbete hazırım. Sen nasılsın?"
+ ],
+ [
+  "Naber",
+  "Buradayım, anlat bakalım. Bugün neler oldu?"
+ ],
+ [
+  "Günaydın",
+  "Günaydın! Bugün aklında neler var?"
+ ],
+ [
+  "İyi geceler",
+  "İyi geceler! Umarım güzel bir uyku çekersin."
+ ],
+ [
+  "Sen kimsin",
+  "Ben bilgisayarında çalışan bir sohbet asistanıyım. Birlikte fikir üretebilir, yazı yazabilir veya ders çalışabiliriz."
+ ],
+ [
+  "Ne yapabilirsin",
+  "Bir konuyu örnekle anlatabilir, metnini düzenleyebilir ya da birlikte bir plan hazırlayabiliriz. Nereden başlayalım?"
+ ],
+ [
+  "Adın ne",
+  "Bana Asistan diyebilirsin. İstersen birlikte başka bir isim de seçebiliriz."
+ ],
+ [
+  "Teşekkür ederim",
+  "Rica ederim! Başka bir konuda da yardımcı olabilir miyim?"
+ ],
+ [
+  "Görüşürüz",
+  "Görüşürüz, kendine iyi bak!"
+ ],
+ [
+  "Biraz sohbet edelim",
+  "Olur. Bugün seni gülümseten bir şey oldu mu?"
+ ],
+ [
+  "Canım sıkılıyor",
+  "Bir kelime oyunu oynayalım mı? Ben başlıyorum: deniz. Şimdi sen Z ile başlayan bir kelime söyle."
+ ],
+ [
+  "Bugün çok yoruldum",
+  "Zor bir gün olmuş gibi. İstersen anlat, seni en çok ne yordu?"
+ ],
+ [
+  "Bugün çok mutluyum",
+  "Ne güzel! Seni en çok ne sevindirdi?"
+ ],
+ [
+  "Moralim bozuk",
+  "Üzgünüm, zor bir gün geçiriyor gibisin. Konuşmak mı istersin, yoksa biraz kafanı mı dağıtalım?"
+ ],
+ [
+  "Sınavdan düşük aldım",
+  "Emek verip istediğin sonucu alamamak can sıkıcı. En çok hangi sorularda zorlandın?"
+ ],
+ [
+  "Arkadaşımla tartıştım",
+  "Böyle bir konuşmadan sonra ne söyleyeceğini bulmak zor olabilir. İstersen birlikte sakin bir mesaj yazalım."
+ ],
+ [
+  "Bir konu aç",
+  "Bir günlüğüne istediğin bir şehirde yaşayabilsen nereyi seçerdin? Neden?"
+ ],
+ [
+  "Bana bir soru sor",
+  "Bu yıl öğrenmek istediğin bir beceri var mı?"
+ ],
+ [
+  "Bir bilmece sor",
+  "Ne kadar çok alırsan o kadar büyür. Nedir? Tahminini bekliyorum."
+ ],
+ [
+  "Bana bir espri yap",
+  "Bilgisayar neden üşümüş? Çünkü Windows açık kalmış!"
+ ],
+ [
+  "Hafta sonu ne yapabilirim",
+  "Bir arkadaşınla fotoğraf yürüyüşüne çıkabilir, evde yeni bir tarif deneyebilir ya da küçük bir film gecesi düzenleyebilirsin."
+ ],
+ [
+  "Evde yapabileceğim bir hobi öner",
+  "Çizimle başlayabilirsin. Bugün masandaki bir eşyayı üç farklı açıdan çizmeyi dene. Bir kalem ve kâğıt yeter."
+ ],
+ [
+  "Film önerir misin",
+  "Sıcak bir animasyon istersen Ruhların Kaçışı güzel bir seçim. Daha çok komedi mi yoksa macera mı seversin?"
+ ],
+ [
+  "Kitap öner",
+  "Kısa ve düşündürücü bir hikâye için Küçük Prens'i deneyebilirsin. Daha çok hangi türleri okuyorsun?"
+ ],
+ [
+  "Kısa bir hikaye anlat",
+  "Her sabah aynı bankta bir zarf buluyordu. Sonuncusunda tek bir cümle vardı: “Artık sıra sende.” Ertesi sabah ilk kez yanında bir kalem getirdi."
+ ],
+ [
+  "Yağmur hakkında şiir yaz",
+  "Camda ince bir yağmur,\nSokakta sarı ışık.\nBir fincan çay soğurken\nŞehir biraz daha sakin."
+ ],
+ [
+  "Doğum günü mesajı yaz",
+  "İyi ki doğdun! Yeni yaşın sana bol kahkaha, güzel sürprizler ve birlikte hatırlayacağımız anılar getirsin."
+ ],
+ [
+  "Öğretmenime teşekkür mesajı yaz",
+  "Değerli öğretmenim, sabrınız ve bana kattığınız her şey için çok teşekkür ederim. Desteğiniz benim için çok değerli."
+ ],
+ [
+  "Arkadaşıma özür mesajı yaz",
+  "Seni kırdığım için üzgünüm. Söylediklerimi yeniden düşündüm. Hazır olduğunda seni dinlemek isterim."
+ ],
+ [
+  "Daha resmi yaz: yarın gelemem",
+  "Yarın katılım sağlayamayacağımı bildirmek isterim. Anlayışınız için teşekkür ederim."
+ ],
+ [
+  "İngilizceye çevir: Bugün hava güzel",
+  "The weather is nice today."
+ ],
+ [
+  "Good morning ne demek",
+  "Good morning Türkçede günaydın demek."
+ ],
+ [
+  "Nasıl ders çalışabilirim",
+  "Önce tek bir konu seç. 25 dakika çalış, ardından kitaba bakmadan üç soru çöz. Yanlışların hangi konuya dönmen gerektiğini gösterir."
+ ],
+ [
+  "Bir saatlik ders planı yap",
+  "İlk 10 dakika konuyu gözden geçir. 25 dakika soru çöz. 5 dakika ara ver. Son 20 dakikada hatalarını incele."
+ ],
+ [
+  "Odaklanmakta zorlanıyorum",
+  "İşi küçültelim. Telefonunu bir kenara koyup sadece ilk soruya beş dakika ayırmayı dene. Şu an ne üzerinde çalışıyorsun?"
+ ],
+ [
+  "İngilizcemi nasıl geliştirebilirim",
+  "Her gün kısa bir video izle. Duyduğun üç ifadeyi yaz ve her biriyle kendi cümleni kur. En çok konuşmada mı zorlanıyorsun?"
+ ],
+ [
+  "Yazılım öğrenmeye nereden başlayayım",
+  "Küçük bir proje seç. Örneğin Python ile bir sayı tahmin oyunu yazarken değişkenleri, koşulları ve döngüleri öğrenebilirsin."
+ ],
+ [
+  "Yapay zeka nedir",
+  "Yapay zekâ, bilgisayarların örneklerden öğrenerek tahmin yapmasını veya metin üretmesini sağlayan yöntemleri kapsar. Spam filtreleri buna bir örnektir."
+ ],
+ [
+  "Java nedir",
+  "Java bir programlama dilidir. Java kodu sanal makinede çalışan bayt koduna çevrilir. Böylece aynı program farklı işletim sistemlerinde çalışabilir."
+ ],
+ [
+  "Python nedir",
+  "Python, okunması kolay bir programlama dilidir. Otomasyon, veri analizi ve yapay zekâ projelerinde sık kullanılır."
+ ],
+ [
+  "API nedir",
+  "API iki programın nasıl iletişim kuracağını tanımlar. Örneğin bir hava durumu uygulaması şehir adını gönderip sıcaklık bilgisini alabilir."
+ ],
+ [
+  "Veritabanı nedir",
+  "Veritabanı bilgileri düzenli biçimde saklar ve aramayı kolaylaştırır. Örneğin bir kütüphanede kitapları yazarına göre bulabilirsin."
+ ],
+ [
+  "Algoritma nedir",
+  "Bir problemi çözmek için izlenen adımlar dizisidir. Bir listedeki en büyük sayıyı bulmak için her sayıyı o ana kadarki en büyük değerle karşılaştırabilirsin."
+ ],
+ [
+  "Döngü nedir",
+  "Döngü bir işlemi tekrarlar. Örneğin bir sınıftaki her öğrencinin adını ekrana yazdırmak için döngü kullanabilirsin."
+ ],
+ [
+  "Neden gökyüzü mavi",
+  "Güneş ışığı atmosferden geçerken mavi ışık kırmızı ışığa göre daha çok saçılır. Bu yüzden gökyüzünü çoğunlukla mavi görürüz."
+ ],
+ [
+  "Fotosentez nedir",
+  "Bitkiler ışık enerjisini kullanarak su ve karbondioksitten şeker üretir. Bu süreçte oksijen de açığa çıkar."
+ ],
+ [
+  "Gece ve gündüz nasıl oluşur",
+  "Dünya kendi ekseni çevresinde döner. Güneş'e dönük tarafta gündüz, diğer tarafta gece yaşanır."
+ ],
+ [
+  "Türkiye'nin başkenti neresidir",
+  "Türkiye'nin başkenti Ankara'dır."
+ ],
+ [
+  "Bugün hava nasıl",
+  "Canlı hava durumu verisine erişemiyorum. Bulunduğun şehir için güncel tahmini kontrol edebilirsin."
+ ],
+ [
+  "Benim adım Ece",
+  "Tanıştığımıza memnun oldum Ece! Bugün ne konuşalım?",
+  "Adım neydi",
+  "Adının Ece olduğunu söyledin."
+ ],
+ [
+  "Benim adım Can",
+  "Merhaba Can!",
+  "Ben kimim",
+  "Bu sohbette adının Can olduğunu söyledin."
+ ],
+ [
+  "Kedimin adı Pamuk",
+  "Pamuk güzel bir isim!",
+  "Kedimin adı ne",
+  "Kedinin adı Pamuk."
+ ],
+ [
+  "En sevdiğim renk yeşil",
+  "Yeşilin hangi tonunu seviyorsun?",
+  "Hangi rengi seviyorum",
+  "Yeşili sevdiğini söylemiştin."
+ ],
+ [
+  "Bir hobi öner",
+  "Fotoğraf çekmeyi deneyebilirsin.",
+  "Başka bir tane",
+  "Evde küçük bir bitki yetiştirmeyi deneyebilirsin."
+ ],
+ [
+  "Bana bir kitap öner",
+  "Küçük Prens güzel bir başlangıç olabilir.",
+  "Yazarı kim",
+  "Küçük Prens'in yazarı Antoine de Saint-Exupéry."
+ ],
+ [
+  "Ders çalışıyorum",
+  "Hangi derse çalışıyorsun?",
+  "Matematik",
+  "Matematikte hangi konuyu ele alalım? İstersen bir örnek soru gönder."
+ ],
+ [
+  "Şiir yaz",
+  "Denizin üstünde gün batıyor, kıyıda bir çocuk gülümsüyor.",
+  "Daha kısa olsun",
+  "Gün batar, çocuk güler."
+ ],
+ [
+  "Python öğreniyorum",
+  "Hangi konuyu merak ediyorsun?",
+  "Örnek ver",
+  "Python'da ekrana merhaba yazdırmak için print(\"Merhaba\") kullanabilirsin."
+ ],
+ [
+  "Java nedir",
+  "Java bir programlama dilidir.",
+  "Bir örnek ver",
+  "Java'da ekrana yazı yazdırmak için System.out.println(\"Merhaba\"); kullanabilirsin."
+ ]
+]

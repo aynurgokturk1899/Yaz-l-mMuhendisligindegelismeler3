@@ -1,0 +1,104 @@
+<ui:composition template="/WEB-INF/template.xhtml"
+ xmlns="http://www.w3.org/1999/xhtml" xmlns:h="http://xmlns.jcp.org/jsf/html"
+ xmlns:f="http://xmlns.jcp.org/jsf/core" xmlns:ui="http://xmlns.jcp.org/jsf/facelets"
+ xmlns:pt="http://xmlns.jcp.org/jsf/passthrough">
+ <ui:define name="title">Sohbet · Hasta Portalı</ui:define>
+ <ui:define name="extra-css"><h:outputStylesheet library="css" name="chat.css"/><h:outputStylesheet library="css" name="archive.css"/></ui:define>
+ <ui:define name="content">
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+   <symbol id="spark" viewBox="0 0 48 48">
+    <path fill="currentColor" d="M20 4Q22 23 40 25Q22 27 20 46Q18 27 0 25Q18 23 20 4M38 0Q39 9 48 10Q39 11 38 20Q37 11 28 10Q37 9 38 0"/>
+   </symbol>
+  </svg>
+  <h:form id="talk" styleClass="talk">
+   <div class="talk-bar">
+    <h:selectOneMenu id="mode" value="#{chatBean.mode}" pt:aria-label="Sohbet modu" title="Mod değişince yeni sohbet başlar">
+     <f:selectItem itemLabel="Yerel yapay zekâ" itemValue="local"/>
+     <f:selectItem itemLabel="Uygulama rehberi" itemValue="guide"/>
+     <f:selectItem itemLabel="Gemini · Genel sohbet" itemValue="general"/>
+     <f:ajax render="@form" onevent="talkEvent" onerror="talkError"/>
+    </h:selectOneMenu>
+    <h:link outcome="ai_assistant" styleClass="plan-link"><i class="fas fa-calendar-check"></i> Planım</h:link>
+    <h:commandLink id="history" action="#{chatBean.loadHistory}" styleClass="fresh" title="Sohbet geçmişi">
+     <i class="fas fa-history"></i> Geçmiş
+     <f:ajax execute="@this" render="records" onevent="archiveEvent" onerror="talkError"/>
+    </h:commandLink>
+    <h:commandLink id="clear" action="#{chatBean.reset}" styleClass="fresh" title="Yeni sohbet başlat">
+     <span aria-hidden="true">＋</span> Yeni sohbet
+     <f:ajax render="@form" onevent="talkEvent" onerror="talkError"/>
+    </h:commandLink>
+   </div>
+   <dialog id="archiveDialog" aria-labelledby="archiveLabel">
+    <div class="archive-box">
+     <div class="archive-head">
+      <div><h2 id="archiveLabel">Sohbet geçmişi</h2><small>Bir konuşma seç ve kaldığın yerden devam et.</small></div>
+      <button type="button" class="archive-close" aria-label="Geçmişi kapat" title="Kapat (Esc)" onclick="this.closest('dialog').close()">×</button>
+     </div>
+     <label class="archive-search">
+      <i class="fas fa-search" aria-hidden="true"></i>
+      <input type="search" placeholder="Sohbetlerde ara…" aria-label="Sohbet başlığında ara" autocomplete="off" onkeydown="if(event.key==='Enter') event.preventDefault()"/>
+     </label>
+     <div class="archive-list">
+      <h:panelGroup id="records" layout="block">
+       <h:outputText value="#{chatBean.archiveNotice}" rendered="#{not empty chatBean.archiveNotice}" styleClass="archive-status" pt:role="status"/>
+       <h:outputText rendered="#{empty chatBean.summaries and empty chatBean.archiveNotice}" value="İlk sohbetin burada görünecek." styleClass="archive-status"/>
+       <ui:repeat value="#{chatBean.summaries}" var="item">
+        <div class="archive-item">
+         <h:commandLink action="#{chatBean.openThread(item.id)}" styleClass="archive-open">
+          <i class="far fa-comment-dots" aria-hidden="true"></i>
+          <div><h:outputText value="#{item.title}"/><small>#{item.label} · #{item.date}</small></div>
+          <f:ajax render="@form" onevent="talkEvent" onerror="talkError"/>
+         </h:commandLink>
+         <h:commandLink action="#{chatBean.deleteThread(item.id)}" styleClass="archive-delete" title="Sohbeti sil"
+          onclick="if (!confirm('Bu sohbet kalıcı olarak silinsin mi?')) return false;">
+          <i class="far fa-trash-alt"></i> Sil
+          <f:ajax execute="@this :talk:question" render="@form" onevent="archiveEvent" onerror="talkError"/>
+         </h:commandLink>
+        </div>
+       </ui:repeat>
+      </h:panelGroup>
+      <p class="archive-status" hidden="hidden" id="noResults">Bu başlıkta bir sohbet bulunamadı.</p>
+     </div>
+    </div>
+   </dialog>
+   <h:outputText value="#{chatBean.notice}" rendered="#{not empty chatBean.notice}" styleClass="history-notice" pt:role="status"/>
+   <div class="talk-scroll" role="log" aria-label="Konuşma" aria-live="polite">
+    <div class="thread">
+     <h:panelGroup layout="block" styleClass="welcome" rendered="#{empty chatBean.turns}">
+      <div class="shine"><svg aria-hidden="true"><use href="#spark"/></svg></div>
+      <h1>Merhaba, #{loginBean.loggedInUser.username}</h1>
+      <p>Bugün sana nasıl yardımcı olabilirim?</p>
+      <div class="ideas">
+       <ui:repeat value="#{chatBean.suggestions}" var="idea" varStatus="state">
+        <button type="button" class="idea"><i class="fas #{state.index eq 0 ? 'fa-lightbulb' : state.index eq 1 ? 'fa-book-open' : 'fa-comment-dots'}"></i><span>#{idea}</span><b aria-hidden="true">↗</b></button>
+       </ui:repeat>
+      </div>
+     </h:panelGroup>
+     <ui:repeat value="#{chatBean.turns}" var="turn">
+      <div class="mine"><h:outputText value="#{turn.question}"/></div>
+      <div class="theirs">
+       <svg aria-hidden="true"><use href="#spark"/></svg>
+       <div><strong>#{chatBean.mode eq 'general' ? 'Gemini' : chatBean.mode eq 'guide' ? 'Rehber' : 'Yerel asistan'}</strong>
+        <div class="answer"><h:outputText value="#{turn.answer}"/></div>
+        <button type="button" class="copy"><i class="far fa-copy"></i> Kopyala</button>
+       </div>
+      </div>
+     </ui:repeat>
+     <div id="waiting" hidden="hidden"><div class="mine"></div><div class="thinking">Yanıt hazırlanıyor…</div></div>
+    </div>
+   </div>
+   <div class="dock">
+    <div id="talkError" role="alert"></div>
+    <div class="writer">
+     <h:inputTextarea id="question" rows="1" value="#{chatBean.question}" pt:aria-label="Mesajınız"
+       pt:maxlength="#{chatBean.mode eq 'local' ? 300 : 1500}" pt:placeholder="Mesajını yaz…" />
+     <h:commandButton id="send" value="↑" pt:aria-label="Gönder" title="Gönder (Enter)" action="#{chatBean.submit}">
+      <f:ajax execute="@form" render="@form" onevent="talkEvent" onerror="talkError"/>
+     </h:commandButton>
+    </div>
+    <small>#{chatBean.mode eq 'general' ? 'Mesajlar Google Gemini’ye gönderilir. Kişisel bilgi ve sağlık verisi paylaşma.' : chatBean.mode eq 'guide' ? 'Hasta portalındaki menüler hakkında soru sorabilirsin.' : 'Araştır: Fotosentez → Vikipedi · Bilgi: Fotosentez → çevrimdışı. Kişisel bilgi paylaşma. Yanıtlar tanı yerine geçmez.'} Sohbetler hesabında saklanır.</small>
+   </div>
+  </h:form>
+ </ui:define>
+ <ui:define name="extra-js"><h:outputScript library="js" name="chat.js"/><h:outputScript library="js" name="archive.js"/></ui:define>
+</ui:composition>

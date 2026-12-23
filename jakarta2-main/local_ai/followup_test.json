@@ -1,0 +1,120 @@
+{
+  "short": [
+    "şunu biraz kısaltır mısın",
+    "çok uzun olmuş",
+    "tek cümlede özetlesene",
+    "daha kısa yazsana",
+    "kısaca özetler misin ya"
+  ],
+  "simple": [
+    "hiçbir şey anlamadım",
+    "biraz daha basit anlatır mısın",
+    "sadeleştir lütfen",
+    "tekrar açıklar mısın",
+    "daha sade söyler misin"
+  ],
+  "example": [
+    "örnek versene",
+    "mesela ne gibi",
+    "bir örnek gösterebilir misin",
+    "bunu örneklendirir misin",
+    "günlük hayattan örnek versene"
+  ],
+  "another": [
+    "bir tane daha lütfen",
+    "başka ne önerirsin",
+    "başka alternatif",
+    "farklı bir tane söyler misin"
+  ],
+  "continue": [
+    "devamını merak ettim",
+    "sonra ne olmuş",
+    "biraz detaylandır",
+    "devam edelim",
+    "ee sonra ne oldu",
+    "bi tık daha detay versene",
+    "kaldığımız yerden sürdür"
+  ],
+  "listen": [
+    "beni sadece dinle",
+    "öneri istemiyorum",
+    "lütfen tavsiye verme",
+    "içimi dökmek istiyorum",
+    "akıl vermeden dinler misin",
+    "sadece içimi döksem olur mu",
+    "tavsiye istemiyom ya",
+    "yorum yapmadan dinle beni"
+  ],
+  "switch": [
+    "başka bir konu konuşalım",
+    "konuyu değiştirsek",
+    "bunu konuşmak istemiyorum",
+    "yeni konuya geçelim",
+    "konuyu kapatalım başka şey konuşalım"
+  ],
+  "other": [
+    "çok teşekkürler",
+    "kısa bir hikaye yaz",
+    "annemle konuşmak istiyorum",
+    "dün arkadaşlarımla buluştum",
+    "yeni film öner",
+    "kod yazmayı öğrenmek istiyorum",
+    "iyi akşamlar",
+    "şimdi ne yapıyorsun",
+    "yalnız kalmak istiyorum ne yapabilirim",
+    "sınav için çalışma programı yap",
+    "bana müzik önerir misin",
+    "arkadaşıma nasıl destek olabilirim",
+    "gerginlik ne demek",
+    "adımı hatırlasana",
+    "benim ismim neydi",
+    "adım Deniz",
+    "hava tahminini söyle",
+    "kaynak suyu nedir",
+    "adıma şiir yaz",
+    "hata mesajı alıyorum",
+    "iki kişilik oyun öner",
+    "farklı bir konuda yardım lazım"
+  ],
+  "empathy": [
+    "bugün kendimi çok yalnız hissediyorum",
+    "yarınki sınav yüzünden çok gerginim",
+    "arkadaşım beni kırdı",
+    "bugün moralim çok bozuk",
+    "kimse beni anlamıyo gibi"
+  ],
+  "guess_name": [
+    "hadi ismimi tahmin et",
+    "bi de adımı tahmin etsene",
+    "sence ismim ne olabilir",
+    "adımı bulabilir misin"
+  ],
+  "sources": [
+    "peki bunun kaynağı ne",
+    "link paylaşabilir misin",
+    "kaynakları gösterebilir misin",
+    "nereden okudun bunu",
+    "hangi kaynağı kullandın"
+  ],
+  "steps": [
+    "adım adım tarif etsene",
+    "sırasıyla yapacaklarımı yaz",
+    "aşama aşama açıklar mısın",
+    "bunu adımlara böler misin",
+    "tek tek nasıl yapacağımı anlat"
+  ],
+  "compare": [
+    "iki seçeneği kıyaslar mısın",
+    "arada nasıl bir fark var",
+    "artı ve eksileri neler",
+    "ikisini karşılaştırsana",
+    "hangisi daha avantajlı"
+  ],
+  "correct": [
+    "beni yanlış anlamışsın ya",
+    "yanıtında hata var",
+    "emin misin tekrar bak",
+    "öyle demek istememiştim",
+    "cevabı yeniden kontrol et"
+  ]
+}

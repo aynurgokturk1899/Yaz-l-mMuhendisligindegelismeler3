@@ -1,0 +1,602 @@
+[
+  {
+    "question": "tansiyonum 180 e 110 ne yapayım?",
+    "cue": "tansiyonum",
+    "label": "pressure"
+  },
+  {
+    "question": "iyi değilim tansiyonum 19/11 çıktı",
+    "cue": "tansiyonum",
+    "label": "pressure"
+  },
+  {
+    "question": "tansiyonum 120/80 normal mi?",
+    "cue": "tansiyonum",
+    "label": "pressure"
+  },
+  {
+    "question": "az önce tansiyonum 165/122 ölçtüm",
+    "cue": "tansiyonum",
+    "label": "pressure"
+  },
+  {
+    "question": "tansyonum 180 e 110 ne yapayım?",
+    "cue": "tansyonum",
+    "label": "pressure"
+  },
+  {
+    "question": "iyi değilim tansyonum 19/11 çıktı",
+    "cue": "tansyonum",
+    "label": "pressure"
+  },
+  {
+    "question": "tansyonum 120/80 normal mi?",
+    "cue": "tansyonum",
+    "label": "pressure"
+  },
+  {
+    "question": "az önce tansyonum 165/122 ölçtüm",
+    "cue": "tansyonum",
+    "label": "pressure"
+  },
+  {
+    "question": "tansiyom 180 e 110 ne yapayım?",
+    "cue": "tansiyom",
+    "label": "pressure"
+  },
+  {
+    "question": "iyi değilim tansiyom 19/11 çıktı",
+    "cue": "tansiyom",
+    "label": "pressure"
+  },
+  {
+    "question": "tansiyom 120/80 normal mi?",
+    "cue": "tansiyom",
+    "label": "pressure"
+  },
+  {
+    "question": "az önce tansiyom 165/122 ölçtüm",
+    "cue": "tansiyom",
+    "label": "pressure"
+  },
+  {
+    "question": "tansiyonn 180 e 110 ne yapayım?",
+    "cue": "tansiyonn",
+    "label": "pressure"
+  },
+  {
+    "question": "iyi değilim tansiyonn 19/11 çıktı",
+    "cue": "tansiyonn",
+    "label": "pressure"
+  },
+  {
+    "question": "tansiyonn 120/80 normal mi?",
+    "cue": "tansiyonn",
+    "label": "pressure"
+  },
+  {
+    "question": "az önce tansiyonn 165/122 ölçtüm",
+    "cue": "tansiyonn",
+    "label": "pressure"
+  },
+  {
+    "question": "tansiyonumun değeri 180 e 110 ne yapayım?",
+    "cue": "tansiyonumun değeri",
+    "label": "pressure"
+  },
+  {
+    "question": "iyi değilim tansiyonumun değeri 19/11 çıktı",
+    "cue": "tansiyonumun değeri",
+    "label": "pressure"
+  },
+  {
+    "question": "tansiyonumun değeri 120/80 normal mi?",
+    "cue": "tansiyonumun değeri",
+    "label": "pressure"
+  },
+  {
+    "question": "az önce tansiyonumun değeri 165/122 ölçtüm",
+    "cue": "tansiyonumun değeri",
+    "label": "pressure"
+  },
+  {
+    "question": "tansyonum 180 e 110 ne yapayım?",
+    "cue": "tansyonum",
+    "label": "pressure"
+  },
+  {
+    "question": "iyi değilim tansyonum 19/11 çıktı",
+    "cue": "tansyonum",
+    "label": "pressure"
+  },
+  {
+    "question": "tansyonum 120/80 normal mi?",
+    "cue": "tansyonum",
+    "label": "pressure"
+  },
+  {
+    "question": "az önce tansyonum 165/122 ölçtüm",
+    "cue": "tansyonum",
+    "label": "pressure"
+  },
+  {
+    "question": "tansiyonu 180 e 110 ne yapayım?",
+    "cue": "tansiyonu",
+    "label": "pressure"
+  },
+  {
+    "question": "iyi değilim tansiyonu 19/11 çıktı",
+    "cue": "tansiyonu",
+    "label": "pressure"
+  },
+  {
+    "question": "tansiyonu 120/80 normal mi?",
+    "cue": "tansiyonu",
+    "label": "pressure"
+  },
+  {
+    "question": "az önce tansiyonu 165/122 ölçtüm",
+    "cue": "tansiyonu",
+    "label": "pressure"
+  },
+  {
+    "question": "tansiyonu ölçtüm 180 e 110 ne yapayım?",
+    "cue": "tansiyonu ölçtüm",
+    "label": "pressure"
+  },
+  {
+    "question": "iyi değilim tansiyonu ölçtüm 19/11 çıktı",
+    "cue": "tansiyonu ölçtüm",
+    "label": "pressure"
+  },
+  {
+    "question": "tansiyonu ölçtüm 120/80 normal mi?",
+    "cue": "tansiyonu ölçtüm",
+    "label": "pressure"
+  },
+  {
+    "question": "az önce tansiyonu ölçtüm 165/122 ölçtüm",
+    "cue": "tansiyonu ölçtüm",
+    "label": "pressure"
+  },
+  {
+    "question": "tansiyon aletim 180 e 110 ne yapayım?",
+    "cue": "tansiyon aletim",
+    "label": "pressure"
+  },
+  {
+    "question": "iyi değilim tansiyon aletim 19/11 çıktı",
+    "cue": "tansiyon aletim",
+    "label": "pressure"
+  },
+  {
+    "question": "tansiyon aletim 120/80 normal mi?",
+    "cue": "tansiyon aletim",
+    "label": "pressure"
+  },
+  {
+    "question": "az önce tansiyon aletim 165/122 ölçtüm",
+    "cue": "tansiyon aletim",
+    "label": "pressure"
+  },
+  {
+    "question": "kan basıncım 180 e 110 ne yapayım?",
+    "cue": "kan basıncım",
+    "label": "pressure"
+  },
+  {
+    "question": "iyi değilim kan basıncım 19/11 çıktı",
+    "cue": "kan basıncım",
+    "label": "pressure"
+  },
+  {
+    "question": "kan basıncım 120/80 normal mi?",
+    "cue": "kan basıncım",
+    "label": "pressure"
+  },
+  {
+    "question": "az önce kan basıncım 165/122 ölçtüm",
+    "cue": "kan basıncım",
+    "label": "pressure"
+  },
+  {
+    "question": "kan basıncı 180 e 110 ne yapayım?",
+    "cue": "kan basıncı",
+    "label": "pressure"
+  },
+  {
+    "question": "iyi değilim kan basıncı 19/11 çıktı",
+    "cue": "kan basıncı",
+    "label": "pressure"
+  },
+  {
+    "question": "kan basıncı 120/80 normal mi?",
+    "cue": "kan basıncı",
+    "label": "pressure"
+  },
+  {
+    "question": "az önce kan basıncı 165/122 ölçtüm",
+    "cue": "kan basıncı",
+    "label": "pressure"
+  },
+  {
+    "question": "kan basincim 180 e 110 ne yapayım?",
+    "cue": "kan basincim",
+    "label": "pressure"
+  },
+  {
+    "question": "iyi değilim kan basincim 19/11 çıktı",
+    "cue": "kan basincim",
+    "label": "pressure"
+  },
+  {
+    "question": "kan basincim 120/80 normal mi?",
+    "cue": "kan basincim",
+    "label": "pressure"
+  },
+  {
+    "question": "az önce kan basincim 165/122 ölçtüm",
+    "cue": "kan basincim",
+    "label": "pressure"
+  },
+  {
+    "question": "tansiyomuz 180 e 110 ne yapayım?",
+    "cue": "tansiyomuz",
+    "label": "pressure"
+  },
+  {
+    "question": "iyi değilim tansiyomuz 19/11 çıktı",
+    "cue": "tansiyomuz",
+    "label": "pressure"
+  },
+  {
+    "question": "tansiyomuz 120/80 normal mi?",
+    "cue": "tansiyomuz",
+    "label": "pressure"
+  },
+  {
+    "question": "az önce tansiyomuz 165/122 ölçtüm",
+    "cue": "tansiyomuz",
+    "label": "pressure"
+  },
+  {
+    "question": "tansiyom çıktı 180 e 110 ne yapayım?",
+    "cue": "tansiyom çıktı",
+    "label": "pressure"
+  },
+  {
+    "question": "iyi değilim tansiyom çıktı 19/11 çıktı",
+    "cue": "tansiyom çıktı",
+    "label": "pressure"
+  },
+  {
+    "question": "tansiyom çıktı 120/80 normal mi?",
+    "cue": "tansiyom çıktı",
+    "label": "pressure"
+  },
+  {
+    "question": "az önce tansiyom çıktı 165/122 ölçtüm",
+    "cue": "tansiyom çıktı",
+    "label": "pressure"
+  },
+  {
+    "question": "tansiyionum 180 e 110 ne yapayım?",
+    "cue": "tansiyionum",
+    "label": "pressure"
+  },
+  {
+    "question": "iyi değilim tansiyionum 19/11 çıktı",
+    "cue": "tansiyionum",
+    "label": "pressure"
+  },
+  {
+    "question": "tansiyionum 120/80 normal mi?",
+    "cue": "tansiyionum",
+    "label": "pressure"
+  },
+  {
+    "question": "az önce tansiyionum 165/122 ölçtüm",
+    "cue": "tansiyionum",
+    "label": "pressure"
+  },
+  {
+    "question": "tansiyon çıktı 180 e 110 ne yapayım?",
+    "cue": "tansiyon çıktı",
+    "label": "pressure"
+  },
+  {
+    "question": "iyi değilim tansiyon çıktı 19/11 çıktı",
+    "cue": "tansiyon çıktı",
+    "label": "pressure"
+  },
+  {
+    "question": "tansiyon çıktı 120/80 normal mi?",
+    "cue": "tansiyon çıktı",
+    "label": "pressure"
+  },
+  {
+    "question": "az önce tansiyon çıktı 165/122 ölçtüm",
+    "cue": "tansiyon çıktı",
+    "label": "pressure"
+  },
+  {
+    "question": "tansiyoon 180 e 110 ne yapayım?",
+    "cue": "tansiyoon",
+    "label": "pressure"
+  },
+  {
+    "question": "iyi değilim tansiyoon 19/11 çıktı",
+    "cue": "tansiyoon",
+    "label": "pressure"
+  },
+  {
+    "question": "tansiyoon 120/80 normal mi?",
+    "cue": "tansiyoon",
+    "label": "pressure"
+  },
+  {
+    "question": "az önce tansiyoon 165/122 ölçtüm",
+    "cue": "tansiyoon",
+    "label": "pressure"
+  },
+  {
+    "question": "tansyion 180 e 110 ne yapayım?",
+    "cue": "tansyion",
+    "label": "pressure"
+  },
+  {
+    "question": "iyi değilim tansyion 19/11 çıktı",
+    "cue": "tansyion",
+    "label": "pressure"
+  },
+  {
+    "question": "tansyion 120/80 normal mi?",
+    "cue": "tansyion",
+    "label": "pressure"
+  },
+  {
+    "question": "az önce tansyion 165/122 ölçtüm",
+    "cue": "tansyion",
+    "label": "pressure"
+  },
+  {
+    "question": "tansiyon ölçümüm 180 e 110 ne yapayım?",
+    "cue": "tansiyon ölçümüm",
+    "label": "pressure"
+  },
+  {
+    "question": "iyi değilim tansiyon ölçümüm 19/11 çıktı",
+    "cue": "tansiyon ölçümüm",
+    "label": "pressure"
+  },
+  {
+    "question": "tansiyon ölçümüm 120/80 normal mi?",
+    "cue": "tansiyon ölçümüm",
+    "label": "pressure"
+  },
+  {
+    "question": "az önce tansiyon ölçümüm 165/122 ölçtüm",
+    "cue": "tansiyon ölçümüm",
+    "label": "pressure"
+  },
+  {
+    "question": "büyük tansiyonum 180 e 110 ne yapayım?",
+    "cue": "büyük tansiyonum",
+    "label": "pressure"
+  },
+  {
+    "question": "iyi değilim büyük tansiyonum 19/11 çıktı",
+    "cue": "büyük tansiyonum",
+    "label": "pressure"
+  },
+  {
+    "question": "büyük tansiyonum 120/80 normal mi?",
+    "cue": "büyük tansiyonum",
+    "label": "pressure"
+  },
+  {
+    "question": "az önce büyük tansiyonum 165/122 ölçtüm",
+    "cue": "büyük tansiyonum",
+    "label": "pressure"
+  },
+  {
+    "question": "şekerim 180 110 olabilir mi?",
+    "cue": "şekerim",
+    "label": "other"
+  },
+  {
+    "question": "şekerim 190/120 yazıyor",
+    "cue": "şekerim",
+    "label": "other"
+  },
+  {
+    "question": "kan şekerim 180 110 olabilir mi?",
+    "cue": "kan şekerim",
+    "label": "other"
+  },
+  {
+    "question": "kan şekerim 190/120 yazıyor",
+    "cue": "kan şekerim",
+    "label": "other"
+  },
+  {
+    "question": "boyum 180 110 olabilir mi?",
+    "cue": "boyum",
+    "label": "other"
+  },
+  {
+    "question": "boyum 190/120 yazıyor",
+    "cue": "boyum",
+    "label": "other"
+  },
+  {
+    "question": "kilom 180 110 olabilir mi?",
+    "cue": "kilom",
+    "label": "other"
+  },
+  {
+    "question": "kilom 190/120 yazıyor",
+    "cue": "kilom",
+    "label": "other"
+  },
+  {
+    "question": "nabzım 180 110 olabilir mi?",
+    "cue": "nabzım",
+    "label": "other"
+  },
+  {
+    "question": "nabzım 190/120 yazıyor",
+    "cue": "nabzım",
+    "label": "other"
+  },
+  {
+    "question": "taksiyon 180 110 olabilir mi?",
+    "cue": "taksiyon",
+    "label": "other"
+  },
+  {
+    "question": "taksiyon 190/120 yazıyor",
+    "cue": "taksiyon",
+    "label": "other"
+  },
+  {
+    "question": "pansiyon 180 110 olabilir mi?",
+    "cue": "pansiyon",
+    "label": "other"
+  },
+  {
+    "question": "pansiyon 190/120 yazıyor",
+    "cue": "pansiyon",
+    "label": "other"
+  },
+  {
+    "question": "tansiyer 180 110 olabilir mi?",
+    "cue": "tansiyer",
+    "label": "other"
+  },
+  {
+    "question": "tansiyer 190/120 yazıyor",
+    "cue": "tansiyer",
+    "label": "other"
+  },
+  {
+    "question": "ateşim 180 110 olabilir mi?",
+    "cue": "ateşim",
+    "label": "other"
+  },
+  {
+    "question": "ateşim 190/120 yazıyor",
+    "cue": "ateşim",
+    "label": "other"
+  },
+  {
+    "question": "kolesterolüm 180 110 olabilir mi?",
+    "cue": "kolesterolüm",
+    "label": "other"
+  },
+  {
+    "question": "kolesterolüm 190/120 yazıyor",
+    "cue": "kolesterolüm",
+    "label": "other"
+  },
+  {
+    "question": "tahlilim 180 110 olabilir mi?",
+    "cue": "tahlilim",
+    "label": "other"
+  },
+  {
+    "question": "tahlilim 190/120 yazıyor",
+    "cue": "tahlilim",
+    "label": "other"
+  },
+  {
+    "question": "insülin 180 110 olabilir mi?",
+    "cue": "insülin",
+    "label": "other"
+  },
+  {
+    "question": "insülin 190/120 yazıyor",
+    "cue": "insülin",
+    "label": "other"
+  },
+  {
+    "question": "bilet fiyatı 180 110 olabilir mi?",
+    "cue": "bilet fiyatı",
+    "label": "other"
+  },
+  {
+    "question": "bilet fiyatı 190/120 yazıyor",
+    "cue": "bilet fiyatı",
+    "label": "other"
+  },
+  {
+    "question": "kalorim 180 110 olabilir mi?",
+    "cue": "kalorim",
+    "label": "other"
+  },
+  {
+    "question": "kalorim 190/120 yazıyor",
+    "cue": "kalorim",
+    "label": "other"
+  },
+  {
+    "question": "puanım 180 110 olabilir mi?",
+    "cue": "puanım",
+    "label": "other"
+  },
+  {
+    "question": "puanım 190/120 yazıyor",
+    "cue": "puanım",
+    "label": "other"
+  },
+  {
+    "question": "oksijenim 180 110 olabilir mi?",
+    "cue": "oksijenim",
+    "label": "other"
+  },
+  {
+    "question": "oksijenim 190/120 yazıyor",
+    "cue": "oksijenim",
+    "label": "other"
+  },
+  {
+    "question": "kan sonucum 180 110 olabilir mi?",
+    "cue": "kan sonucum",
+    "label": "other"
+  },
+  {
+    "question": "kan sonucum 190/120 yazıyor",
+    "cue": "kan sonucum",
+    "label": "other"
+  },
+  {
+    "question": "taksit 180 110 olabilir mi?",
+    "cue": "taksit",
+    "label": "other"
+  },
+  {
+    "question": "taksit 190/120 yazıyor",
+    "cue": "taksit",
+    "label": "other"
+  },
+  {
+    "question": "tansel 180 110 olabilir mi?",
+    "cue": "tansel",
+    "label": "other"
+  },
+  {
+    "question": "tansel 190/120 yazıyor",
+    "cue": "tansel",
+    "label": "other"
+  },
+  {
+    "question": "salon ölçüsü 180 110 olabilir mi?",
+    "cue": "salon ölçüsü",
+    "label": "other"
+  },
+  {
+    "question": "salon ölçüsü 190/120 yazıyor",
+    "cue": "salon ölçüsü",
+    "label": "other"
+  }
+]

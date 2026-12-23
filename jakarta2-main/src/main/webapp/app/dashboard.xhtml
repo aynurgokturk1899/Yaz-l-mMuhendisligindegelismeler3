@@ -1,0 +1,298 @@
+<ui:composition template="/WEB-INF/template.xhtml"
+                xmlns="http://www.w3.org/1999/xhtml"
+                xmlns:h="http://xmlns.jcp.org/jsf/html"
+                xmlns:f="http://xmlns.jcp.org/jsf/core"
+                xmlns:ui="http://xmlns.jcp.org/jsf/facelets">
+
+    <ui:define name="metadata">
+        <f:viewAction action="#{profileBean.init}"/>
+    </ui:define>
+
+    <ui:define name="title">Hasta Portalı - Sağlık Takip</ui:define>
+
+    <ui:define name="avatar-area">
+        <div class="avatar" onclick="openModal()" title="Profilimi Görüntüle">🩺</div>
+        <div class="avatar-tooltip">Profili aç</div>
+    </ui:define>
+
+    <ui:define name="content">
+
+        <div class="page-header">
+            <div>
+                <h2>Merhaba, <span>#{loginBean.loggedInUser.username}</span> 👋</h2>
+                <p style="margin:4px 0 0;color:#5eead4;font-size:0.85rem;font-weight:600;">Bugünkü sağlık özetiniz aşağıda</p>
+            </div>
+            <div style="display:flex;align-items:center;gap:10px;">
+                <span class="day-badge"><span class="status-dot"></span>#{patientBean.todayName}</span>
+                <span style="background:#134e4a;color:#5eead4;border-radius:30px;padding:6px 16px;font-size:0.78rem;font-weight:700;">HASTA</span>
+            </div>
+        </div>
+
+        <div class="row g-3 mb-4">
+            <div class="col-md-6">
+                <div class="expert-card doctor">
+                    <div class="expert-icon"><i class="fas fa-user-md"></i></div>
+                    <div style="font-size:0.72rem;font-weight:700;text-transform:uppercase;letter-spacing:1px;color:#93c5fd;margin-bottom:4px;">Sorumlu Doktor</div>
+                    <h:panelGroup rendered="#{not empty patientBean.assignedDoctor}">
+                        <div style="font-size:1.05rem;font-weight:800;color:#1e3a8a;">Dr. #{patientBean.assignedDoctor.username}</div>
+                        <div style="font-size:0.8rem;color:#64748b;margin-top:3px;"><i class="fas fa-hospital me-1"></i>#{patientBean.assignedDoctor.hospital}</div>
+                    </h:panelGroup>
+                    <h:panelGroup rendered="#{empty patientBean.assignedDoctor}">
+                        <div style="color:#94a3b8;font-size:0.85rem;">Henüz atanmış doktor yok</div>
+                    </h:panelGroup>
+                </div>
+            </div>
+            <div class="col-md-6">
+                <div class="expert-card dietitian">
+                    <div class="expert-icon"><i class="fas fa-leaf"></i></div>
+                    <div style="font-size:0.72rem;font-weight:700;text-transform:uppercase;letter-spacing:1px;color:#86efac;margin-bottom:4px;">Sorumlu Diyetisyen</div>
+                    <h:panelGroup rendered="#{not empty patientBean.assignedDietitian}">
+                        <div style="font-size:1.05rem;font-weight:800;color:#14532d;">Dyt. #{patientBean.assignedDietitian.username}</div>
+                        <div style="font-size:0.8rem;color:#64748b;margin-top:3px;"><i class="fas fa-hospital me-1"></i>#{patientBean.assignedDietitian.hospital}</div>
+                    </h:panelGroup>
+                    <h:panelGroup rendered="#{empty patientBean.assignedDietitian}">
+                        <div style="color:#94a3b8;font-size:0.85rem;">Henüz atanmış diyetisyen yok</div>
+                    </h:panelGroup>
+                </div>
+            </div>
+        </div>
+
+        <ui:include src="/WEB-INF/live-plan.xhtml"/>
+        <h:panelGroup layout="block" id="liveSchedule" styleClass="both-only">
+        <div class="section-card mb-4">
+            <div class="section-header">
+                <div class="section-title-wrap">
+                    <div class="section-icon" style="background:#e0f2fe;color:#0369a1;"><i class="fas fa-clock"></i></div>
+                    <div>
+                        <div style="font-weight:800;font-size:0.95rem;">Bugünkü İlaçlarınız</div>
+                        <div style="font-size:0.75rem;color:#94a3b8;">#{patientBean.todayName} günü için planlanmış</div>
+                    </div>
+                </div>
+                <h:link outcome="patient_medications" styleClass="btn-outline-sm btn-teal">
+                    <i class="fas fa-arrow-right"></i> Tüm Çizelge
+                </h:link>
+            </div>
+            <h:panelGroup rendered="#{not empty livePlan.today(patientBean.todayName)}" layout="block">
+                <table class="custom-table">
+                    <thead><tr><th>İlaç Adı</th><th>Dozaj</th><th>Periyot</th></tr></thead>
+                    <tbody>
+                    <ui:repeat value="#{livePlan.today(patientBean.todayName)}" var="i">
+                        <tr>
+                            <td><strong><i class="fas fa-capsules me-2" style="color:#0ea5e9;"></i>#{i.medicationName}</strong></td>
+                            <td><span class="pill pill-sky">#{i.dosage}</span></td>
+                            <td><span style="color:#64748b;font-size:0.85rem;">#{i.period}</span></td>
+                        </tr>
+                    </ui:repeat>
+                    </tbody>
+                </table>
+            </h:panelGroup>
+            <h:panelGroup rendered="#{empty livePlan.today(patientBean.todayName)}" layout="block">
+                <div class="empty-state">
+                    <i class="fas fa-prescription-bottle-alt"></i>
+                    <p style="margin:0;font-size:0.88rem;">Bugün için planlanmış ilacınız yok</p>
+                </div>
+            </h:panelGroup>
+        </div>
+
+        <div class="section-card mb-4">
+            <div class="section-header">
+                <div class="section-title-wrap">
+                    <div class="section-icon" style="background:#dcfce7;color:#16a34a;"><i class="fas fa-utendeletes"></i></div>
+                    <div>
+                        <div style="font-weight:800;font-size:0.95rem;">Bugünkü Beslenme Planı</div>
+                        <div style="font-size:0.75rem;color:#94a3b8;">Diyetisyeniniz tarafından hazırlandı</div>
+                    </div>
+                </div>
+                <h:link outcome="patient_meals" styleClass="btn-outline-sm btn-green">
+                    <i class="fas fa-calendar-week"></i> Haftalık Menü
+                </h:link>
+            </div>
+            <h:panelGroup rendered="#{not empty livePlan.meals(patientBean.todayName)}" layout="block">
+                <table class="custom-table">
+                    <thead><tr><th>Öğün</th><th>İçerik / Porsiyon</th></tr></thead>
+                    <tbody>
+                    <ui:repeat value="#{livePlan.meals(patientBean.todayName)}" var="y">
+                        <tr>
+                            <td><span class="pill pill-teal"><i class="fas fa-sun" style="font-size:0.7rem;"></i>#{y.mealName}</span></td>
+                            <td style="font-size:0.88rem;">#{y.portion}</td>
+                        </tr>
+                    </ui:repeat>
+                    </tbody>
+                </table>
+            </h:panelGroup>
+            <h:panelGroup rendered="#{empty livePlan.meals(patientBean.todayName)}" layout="block">
+                <div class="empty-state">
+                    <i class="fas fa-hamburger"></i>
+                    <p style="margin:0;font-size:0.88rem;">Bugün için beslenme planı girilmemiş</p>
+                </div>
+            </h:panelGroup>
+        </div>
+
+        </h:panelGroup>
+        <div class="section-card mb-4">
+            <div class="section-header">
+                <div class="section-title-wrap">
+                    <div class="section-icon" style="background:#fef3c7;color:#d97706;"><i class="fas fa-gamepad"></i></div>
+                    <div>
+                        <div style="font-weight:800;font-size:0.95rem;">Sağlık Eğlence &amp; Çizim Odası</div>
+                        <div style="font-size:0.75rem;color:#94a3b8;">Diğer hastalarla kelime tahmin yarışı</div>
+                    </div>
+                </div>
+                <h:link outcome="game_room" styleClass="btn-outline-sm btn-teal" style="background:#fff7ed;color:#c2410c;border-color:#ffedd5;text-decoration:none;display:inline-flex;align-items:center;">
+                    <i class="fas fa-play me-1"></i> Odaya Giriş Yap
+                </h:link>
+            </div>
+            <div style="padding:12px;font-size:0.85rem;color:#64748b;line-height:1.5;">
+                <i class="fas fa-info-circle text-warning me-1"></i> Sağlık terimlerini tuval üzerine çizerek anlatın veya gelen çizimleri doğru tahmin ederek puan toplayın!
+            </div>
+        </div>
+
+        <div class="msg-cta">
+            <div class="msg-cta-text">
+                <h5>Uzmanlarınıza Soru Sorun</h5>
+                <p>Doktorunuza veya diyetisyeninize doğrudan mesaj gönderin</p>
+                <h:panelGroup rendered="#{messageBean.incomingMessages.size() gt 0}" layout="block">
+                    <span class="msg-badge" style="margin-top:8px;display:inline-block;">
+                        <i class="fas fa-bell me-1"></i>#{messageBean.incomingMessages.size()} okunmamış mesaj
+                    </span>
+                </h:panelGroup>
+            </div>
+            <h:link outcome="send_message" styleClass="btn-cta">
+                <i class="fas fa-paper-plane"></i> Mesajlarıma Git
+            </h:link>
+        </div>
+
+    </ui:define>
+
+    <ui:define name="modals">
+        <div id="profilModal" class="profil-modal-overlay" onclick="checkOverlayClick(event, this)">
+            <div class="profil-modal">
+                <div class="profil-modal-header">
+                    <button class="close-btn" type="button" onclick="closeModal()"><i class="fas fa-times"></i></button>
+                    <div class="profil-avatar-lg">🩺</div>
+                    <h5>#{loginBean.loggedInUser.username}</h5>
+                    <small>#{loginBean.loggedInUser.email}</small>
+                </div>
+                <div class="profil-modal-body">
+                    <span class="section-badge"><i class="fas fa-lock"></i> Mevcut Bilgilerim</span>
+                    <div class="row g-2 mb-3">
+                        <div class="col-6">
+                            <div class="profil-info-row">
+                                <div class="profil-info-icon"><i class="fas fa-id-card"></i></div>
+                                <div>
+                                    <div class="profil-info-label">TC Kimlik</div>
+                                    <div class="profil-info-val">#{loginBean.loggedInUser.tcNo}</div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-6">
+                            <div class="profil-info-row">
+                                <div class="profil-info-icon"><i class="fas fa-birthday-cake"></i></div>
+                                <div>
+                                    <div class="profil-info-label">Doğum Tarihi</div>
+                                    <div class="profil-info-val">#{loginBean.loggedInUser.birthDate}</div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-6">
+                            <div class="profil-info-row">
+                                <div class="profil-info-icon"><i class="fas fa-ruler-vertical"></i></div>
+                                <div>
+                                    <div class="profil-info-label">Boy</div>
+                                    <div class="profil-info-val">
+                                        #{not empty loginBean.loggedInUser.height
+                                                ? loginBean.loggedInUser.height.concat(' cm') : '—'}
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-6">
+                            <div class="profil-info-row">
+                                <div class="profil-info-icon"><i class="fas fa-weight"></i></div>
+                                <div>
+                                    <div class="profil-info-label">Kilo</div>
+                                    <div class="profil-info-val">
+                                        #{not empty loginBean.loggedInUser.weight
+                                                ? loginBean.loggedInUser.weight.concat(' kg') : '—'}
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="divider"></div>
+                    <span class="section-badge"><i class="fas fa-edit"></i> Bilgileri Güncelle</span>
+
+                    <h:form id="profilForm">
+                        <h:messages globalOnly="true" styleClass="alert small mb-3"
+                                    style="border-radius:10px;padding:10px 14px;border:1px solid #99f6e4;
+                                           background:#f0fdf9;color:#0d9488;font-weight:700;font-size:0.82rem; display:block;"/>
+
+                        <div class="row g-3 mb-3">
+                            <div class="col-12">
+                                <label class="profil-label">Mevcut Hastalıklar / Sağlık Notları</label>
+                                <h:inputTextarea value="#{profileBean.healthInfo}"
+                                                 styleClass="profil-input" rows="3"
+                                                 placeholder="Varsa kronik hastalıklarınızı veya belirtmek istediğiniz notları yazınız..."/>
+                            </div>
+                            <div class="col-6">
+                                <label class="profil-label">Boy (cm)</label>
+                                <h:inputText value="#{profileBean.height}" styleClass="profil-input" placeholder="örn: 175"/>
+                            </div>
+                            <div class="col-6">
+                                <label class="profil-label">Kilo (kg)</label>
+                                <h:inputText value="#{profileBean.weight}" styleClass="profil-input" placeholder="örn: 70"/>
+                            </div>
+                            <div class="col-6">
+                                <label class="profil-label">Telefon</label>
+                                <h:inputText value="#{profileBean.phone}" styleClass="profil-input" placeholder="05xx xxx xx xx"/>
+                            </div>
+                            <div class="col-6">
+                                <label class="profil-label">E-posta</label>
+                                <h:inputText value="#{profileBean.email}" styleClass="profil-input"/>
+                            </div>
+                            <div class="col-6">
+                                <label class="profil-label">Cinsiyet</label>
+                                <h:selectOneMenu value="#{profileBean.gender}" styleClass="profil-input">
+                                    <f:selectItem itemLabel="Seçiniz" itemValue=""/>
+                                    <f:selectItem itemLabel="Erkek" itemValue="Erkek"/>
+                                    <f:selectItem itemLabel="Kadın" itemValue="Kadın"/>
+                                </h:selectOneMenu>
+                            </div>
+                            <div class="col-6">
+                                <label class="profil-label">Yeni Şifre</label>
+                                <h:inputSecret value="#{profileBean.newPassword}"
+                                               styleClass="profil-input" placeholder="Değiştirmeyecekseniz boş bırakın"/>
+                            </div>
+                        </div>
+
+                        <h:commandButton action="#{profileBean.update}"
+                                         styleClass="btn-profil-save"
+                                         value="💾 Değişiklikleri Kaydet">
+                            <f:ajax execute="@form" render="@form" onevent="handleModalAjax"/>
+                        </h:commandButton>
+                    </h:form>
+                </div>
+            </div>
+        </div>
+
+        <script type="text/javascript">
+            function handleModalAjax(data) {
+                if (data.status === 'success') {
+                    // Form içerisinde global JSF hata mesajı (li elementi) yoksa modalı güvenle kapat
+                    var hasErrors = document.querySelector('#profilForm .alert li') !== null;
+                    if (!hasErrors) {
+                        closeModal();
+                    }
+                }
+            }
+        </script>
+    </ui:define>
+
+</ui:composition>
+
+
+
+
+
+

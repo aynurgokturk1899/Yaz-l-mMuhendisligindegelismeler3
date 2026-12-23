@@ -1,0 +1,148 @@
+<ui:composition template="/WEB-INF/expert_template.xhtml"
+                xmlns="http://www.w3.org/1999/xhtml"
+                xmlns:h="http://xmlns.jcp.org/jsf/html"
+                xmlns:f="http://xmlns.jcp.org/jsf/core"
+                xmlns:ui="http://xmlns.jcp.org/jsf/facelets">
+
+    <ui:define name="title">Yemek Çizelgesi Yönetimi - Sağlık Takip</ui:define>
+
+    <ui:define name="extra-css">
+        <h:outputStylesheet library="css" name="expert-diet.css" />
+    </ui:define>
+
+    <ui:define name="header-text">
+        <f:metadata>
+            <f:viewAction action="#{mealBean.init()}" />
+        </f:metadata>
+        <h3><i class="fas fa-utendeletes me-2" style="color:var(--green);"></i>Beslenme Planı Yönetimi</h3>
+        <p>Danışanlarınız için haftalık öğün planı oluşturun</p>
+    </ui:define>
+
+    <ui:define name="topbar-right">
+        <h:link outcome="dietitian_dashboard" styleClass="btn-outline-back">
+            <i class="fas fa-arrow-left"></i> Geri Dön
+        </h:link>
+    </ui:define>
+
+    <ui:define name="content">
+        <h:messages id="globalMessages" globalOnly="false"
+                    style="color:red; list-style:none; padding:10px; background:#fff1f2; border-radius:10px; margin-bottom:20px; font-size:0.85rem; font-weight:bold; border:1px solid #fecaca;" />
+
+        <h:form id="anaForm">
+            <div class="data-card">
+                <div class="data-card-header">
+                    <div class="data-card-title"><span class="step-badge">1</span> Danışan Seçin</div>
+                    <h:panelGroup rendered="#{not empty mealBean.selectedPatient}" layout="block">
+                        <span class="selected-badge"><i class="fas fa-check-circle"></i> #{mealBean.selectedPatient.username} seçildi</span>
+                    </h:panelGroup>
+                </div>
+                <div class="data-card-body">
+                    <div class="patient-grid">
+                        <ui:repeat value="#{dietitianBean.myPatients}" var="h">
+                            <h:commandLink action="#{mealBean.prepare(h)}" styleClass="text-decoration-none">
+                                <div class="patient-kart #{mealBean.selectedPatient != null and mealBean.selectedPatient.id == h.id ? 'secili' : ''}">
+                                    <div class="d-flex align-items-center gap-3">
+                                        <div class="patient-avatar">#{h.username.substring(0,1).toUpperCase()}</div>
+                                        <div>
+                                            <div class="patient-name">#{h.username}</div>
+                                            <div class="patient-sub"><i class="fas fa-hospital me-1"></i>#{h.hospital}</div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <f:ajax render="@form :globalMessages" />
+                            </h:commandLink>
+                        </ui:repeat>
+                    </div>
+                </div>
+            </div>
+
+            <h:panelGroup id="planDetay" rendered="#{not empty mealBean.selectedPatient}" layout="block">
+                <div class="data-card">
+                    <div class="data-card-header">
+                        <div class="data-card-title"><span class="step-badge">2</span> Yeni Öğün Ekle</div>
+                    </div>
+                    <div class="data-card-body">
+                        <div class="row g-3 align-items-end">
+                            <div class="col-md-2">
+                                <label class="form-label-custom">Gün</label>
+                                <h:selectOneMenu value="#{mealBean.newMeal.day}" styleClass="form-select">
+                                    <f:selectItem itemLabel="Pazartesi" itemValue="Pazartesi"/><f:selectItem itemLabel="Salı" itemValue="Salı"/>
+                                    <f:selectItem itemLabel="Çarşamba" itemValue="Çarşamba"/><f:selectItem itemLabel="Perşembe" itemValue="Perşembe"/>
+                                    <f:selectItem itemLabel="Cuma" itemValue="Cuma"/><f:selectItem itemLabel="Cumartesi" itemValue="Cumartesi"/><f:selectItem itemLabel="Pazar" itemValue="Pazar"/>
+                                </h:selectOneMenu>
+                            </div>
+                            <div class="col-md-2">
+                                <label class="form-label-custom">Öğün</label>
+                                <h:selectOneMenu value="#{mealBean.newMeal.mealName}" styleClass="form-select">
+                                    <f:selectItem itemLabel="Kahvaltı" itemValue="Kahvaltı"/><f:selectItem itemLabel="Ara Öğün" itemValue="Ara Öğün"/>
+                                    <f:selectItem itemLabel="Öğle" itemValue="Öğle"/><f:selectItem itemLabel="İkindi" itemValue="İkindi"/>
+                                    <f:selectItem itemLabel="Akşam" itemValue="Akşam"/><f:selectItem itemLabel="Gece" itemValue="Gece"/>
+                                </h:selectOneMenu>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label-custom">İçerik ve Porsiyon</label>
+                                <h:inputText id="portionInput" value="#{mealBean.newMeal.portion}" styleClass="form-controle" placeholder="Örn: 2 haşlanmış yumurta" required="true" requiredMessage="Lütfen içerik alanını doldurun!" />
+                            </div>
+                            <div class="col-md-2">
+                                <h:commandButton action="#{mealBean.save}" value="#{empty mealBean.newMeal.id ? 'Ekle' : 'Güncelle'}" styleClass="btn-green w-100">
+                                    <f:ajax execute="@form" render="@form :globalMessages" />
+                                </h:commandButton>
+                                <h:commandLink rendered="#{not empty mealBean.newMeal.id}" action="#{mealBean.cancelEdit}" styleClass="btn btn-link">
+                                    Vazgeç
+                                    <f:ajax execute="@this" render="@form" resetValues="true"/>
+                                </h:commandLink>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="data-card">
+                    <div class="data-card-header">
+                        <div class="data-card-title"><span class="step-badge muted">3</span> Mevcut Haftalık Plan</div>
+                        <span style="font-size:0.75rem;color:#94a3b8;font-weight:600;">#{mealBean.mealList.size()} kayıt</span>
+                    </div>
+                    <div class="data-card-body p-0">
+                        <h:panelGroup rendered="#{empty mealBean.mealList}" layout="block">
+                            <div class="empty-state"><i class="fas fa-utendeletes"></i><p>Henüz öğün eklenmedi.</p></div>
+                        </h:panelGroup>
+                        <h:panelGroup rendered="#{not empty mealBean.mealList}" layout="block">
+                            <table class="plan-table">
+                                <thead><tr><th>Gün</th><th>Öğün</th><th>İçerik ve Porsiyon</th><th style="text-align:center;">İşlem</th></tr></thead>
+                                <tbody>
+                                <ui:repeat value="#{mealBean.mealList}" var="y">
+                                    <tr>
+                                        <td><span class="badge-day">#{y.day}</span></td>
+                                        <td><span class="badge-oday">#{y.mealName}</span></td>
+                                        <td style="word-break: break-all;">#{y.portion}</td>
+                                        <td style="text-align:center;">
+                                            <h:commandLink action="#{mealBean.beginEdit(y)}" styleClass="btn btn-sm btn-outline-primary me-2" title="Düzenle">
+                                                Düzenle
+                                                <f:ajax execute="@this" render="@form :globalMessages" resetValues="true"/>
+                                            </h:commandLink>
+                                            <h:commandLink action="#{mealBean.delete(y)}" styleClass="btn-danger-sm" onclick="if (!confirmMealDelete()) return false;">
+                                                <i class="fas fa-trash-alt"></i>
+                                                <f:ajax render="@form :globalMessages" />
+                                            </h:commandLink>
+                                        </td>
+                                    </tr>
+                                </ui:repeat>
+                                </tbody>
+                            </table>
+                        </h:panelGroup>
+                    </div>
+                </div>
+            </h:panelGroup>
+        </h:form>
+    </ui:define>
+
+    <ui:define name="extra-js">
+        <h:outputScript library="js" name="expert-diet.js" />
+    </ui:define>
+
+</ui:composition>
+
+
+
+
+
+

@@ -1,0 +1,112 @@
+<ui:composition template="/WEB-INF/expert_template.xhtml"
+                xmlns="http://www.w3.org/1999/xhtml"
+                xmlns:h="http://xmlns.jcp.org/jsf/html"
+                xmlns:f="http://xmlns.jcp.org/jsf/core"
+                xmlns:ui="http://xmlns.jcp.org/jsf/facelets">
+
+    <ui:define name="title">Hasta İlaç Planı - Sağlık Takip</ui:define>
+
+    <ui:define name="extra-css">
+        <h:outputStylesheet library="css" name="expert-pills.css" />
+    </ui:define>
+
+    <ui:define name="header-text">
+        <f:metadata>
+            <f:viewAction action="#{medicationPlanBean.init}" />
+        </f:metadata>
+        <h3><i class="fas fa-pills me-2" style="color:var(--green);"></i>Danışan İlaç Takibi</h3>
+        <p>Hastalarınızın doktor onaylı ilaç programlarını buradan inceleyebilirsiniz</p>
+    </ui:define>
+
+    <ui:define name="topbar-right">
+        <h:link outcome="dietitian_dashboard" styleClass="btn-outline-back">
+            <i class="fas fa-arrow-left"></i> Geri Dön
+        </h:link>
+    </ui:define>
+
+    <ui:define name="content">
+        <h:form id="patientMedicationPlanForm">
+        <div class="data-card">
+            <div class="data-card-header">
+                <div class="data-card-title"><span class="dot"></span>Danışan Seçin</div>
+                <h:panelGroup rendered="#{not empty medicationPlanBean.selectedPatient}" layout="block">
+                    <span class="selected-badge"><i class="fas fa-check-circle"></i> #{medicationPlanBean.selectedPatient.username} seçildi</span>
+                </h:panelGroup>
+            </div>
+            <div class="data-card-body">
+                <div class="patient-grid">
+                    <ui:repeat value="#{dietitianBean.myPatients}" var="h">
+                        <h:commandLink action="#{medicationPlanBean.loadPatient(h)}" styleClass="text-decoration-none">
+                            <div class="patient-kart #{medicationPlanBean.selectedPatient != null and medicationPlanBean.selectedPatient.id == h.id ? 'secili' : ''}">
+                                <div class="d-flex align-items-center gap-3">
+                                    <div class="patient-avatar">#{h.username.substring(0,1).toUpperCase()}</div>
+                                    <div>
+                                        <div class="patient-name">#{h.username}</div>
+                                        <div class="patient-sub"><i class="fas fa-hospital me-1"></i>#{h.hospital}</div>
+                                    </div>
+                                </div>
+                            </div>
+                            <f:ajax render="patientMedicationPlanForm" />
+                        </h:commandLink>
+                    </ui:repeat>
+                </div>
+            </div>
+        </div>
+
+        <h:panelGroup rendered="#{not empty medicationPlanBean.selectedPatient}" layout="block">
+            <div class="plan-wrapper">
+                <div class="plan-header">
+                    <div>
+                        <h4><i class="fas fa-file-medical me-2"></i>#{medicationPlanBean.selectedPatient.username}</h4>
+                        <small>Haftalık İlaç Çizelgesi — Yalnızca Görüntüleme</small>
+                    </div>
+                    <span style="font-size:2rem;">💊</span>
+                </div>
+
+                <h:panelGroup rendered="#{empty medicationPlanBean.medicationList}" layout="block">
+                    <div class="empty-state">
+                        <i class="fas fa-prescription-bottle"></i>
+                        <p style="font-weight:700;margin:0 0 4px;">Henüz ilaç kaydı bulunamadı.</p>
+                        <small>Bu danışan için doktor tarafından henüz ilaç yazılmamış.</small>
+                    </div>
+                </h:panelGroup>
+
+                <h:panelGroup rendered="#{not empty medicationPlanBean.medicationList}" layout="block">
+                    <ui:repeat value="#{['Pazartesi','Salı','Çarşamba','Perşembe','Cuma','Cumartesi','Pazar']}" var="day">
+                        <h:panelGroup rendered="#{not empty medicationPlanBean.getDailyMedications(day)}" layout="block">
+                            <div class="day-satir"><i class="fas fa-calendar-day"></i>#{day}</div>
+                            <ui:repeat value="#{medicationPlanBean.getDailyMedications(day)}" var="ilac">
+                                <div class="ilac-row">
+                                    <div class="d-flex align-items-center gap-3">
+                                        <i class="fas fa-capsules" style="color:var(--green);font-size:1rem;"></i>
+                                        <div>
+                                            <div class="ilac-adi">#{ilac.medicationName}</div>
+                                            <div class="ilac-doz">#{ilac.dosage}</div>
+                                        </div>
+                                    </div>
+                                    <span class="oday-chip">#{ilac.period}</span>
+                                </div>
+                            </ui:repeat>
+                        </h:panelGroup>
+                    </ui:repeat>
+                </h:panelGroup>
+
+                <div class="info-footer">
+                    <small><i class="fas fa-info-circle me-1" style="color:var(--green);"></i> Bu bilgiler yalnızca görüntüleme amaçlıdır. İlaç dozları doktor tarafından belirlenmektedir.</small>
+                </div>
+            </div>
+        </h:panelGroup>
+        </h:form>
+    </ui:define>
+
+    <ui:define name="extra-js">
+        <h:outputScript library="js" name="expert-pills.js" />
+    </ui:define>
+
+</ui:composition>
+
+
+
+
+
+

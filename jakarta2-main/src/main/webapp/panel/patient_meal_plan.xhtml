@@ -1,0 +1,115 @@
+<ui:composition template="/WEB-INF/doctor_template.xhtml"
+                xmlns="http://www.w3.org/1999/xhtml"
+                xmlns:h="http://xmlns.jcp.org/jsf/html"
+                xmlns:f="http://xmlns.jcp.org/jsf/core"
+                xmlns:ui="http://xmlns.jcp.org/jsf/facelets">
+
+    <ui:define name="title">Hasta Yemek Planı - Sağlık Takip</ui:define>
+
+    <ui:define name="extra-css">
+        <h:outputStylesheet library="css" name="doctor-diet.css" />
+    </ui:define>
+
+    <ui:define name="header-text">
+        <h2>Danışan Yemek Takibi</h2>
+        <p>Hastalarınızın diyetisyen tarafından hazırlanan beslenme planlarını görüntüleyin</p>
+    </ui:define>
+
+    <ui:define name="header-right">
+        <h:link outcome="doctor_dashboard" styleClass="btn-back">
+            <i class="fas fa-arrow-left"></i> Geri Dön
+        </h:link>
+    </ui:define>
+
+    <ui:define name="content">
+        <div class="panel" style="animation-delay:0.1s;">
+            <div class="panel-header">
+                <div class="panel-title">
+                    <span class="stripe stripe-cyan"></span>
+                    Danışan Seçin
+                </div>
+                <span style="font-size:0.75rem;color:#94a3b8;font-weight:600;">#{doctorBean.myPatients.size()} hasta</span>
+            </div>
+
+            <div class="patient-grid">
+                <h:form id="patientForm">
+                    <ui:repeat value="#{doctorBean.myPatients}" var="h">
+                        <h:commandLink action="#{mealBean.prepare(h)}"
+                                       styleClass="patient-kart #{mealBean.selectedPatient != null and mealBean.selectedPatient.id == h.id ? 'secili' : ''}">
+                            <div class="patient-avatar">#{h.username.substring(0,1).toUpperCase()}</div>
+                            <div>
+                                <div class="patient-adi">#{h.username}</div>
+                                <div class="patient-tc"><i class="fas fa-id-card me-1"></i>#{h.tcNo}</div>
+                            </div>
+                            <h:panelGroup rendered="#{mealBean.selectedPatient != null and mealBean.selectedPatient.id == h.id}">
+                                <i class="fas fa-check-circle check-ico"></i>
+                            </h:panelGroup>
+                            <f:ajax render=":mealList patientForm"/>
+                        </h:commandLink>
+                    </ui:repeat>
+                </h:form>
+            </div>
+
+            <h:panelGroup rendered="#{empty doctorBean.myPatients}" layout="block">
+                <div class="empty-state"><i class="fas fa-user-slash"></i><p>Kayıtlı hasta bulunamadı</p></div>
+            </h:panelGroup>
+        </div>
+
+        <h:panelGroup id="mealList" layout="block">
+            <h:panelGroup rendered="#{not empty mealBean.selectedPatient}" layout="block">
+                <div class="panel" style="animation-delay:0.2s;">
+                    <div class="panel-header">
+                        <div class="panel-title">
+                            <span class="stripe stripe-green"></span>
+                            #{mealBean.selectedPatient.username} — Diyet Çizelgesi
+                        </div>
+                        <span style="background:#dcfce7;color:#15803d;border-radius:20px;padding:4px 12px;font-size:0.72rem;font-weight:700;">
+                            Görüntüleme Modu
+                        </span>
+                    </div>
+
+                    <h:panelGroup rendered="#{not empty mealBean.mealList}" layout="block">
+                        <ui:repeat value="#{mealBean.mealList}" var="y">
+                            <div class="day-separator">
+                                <span class="day-dot"></span>
+                                <i class="fas fa-calendar-alt me-1"></i>#{y.day}
+                            </div>
+                            <div class="yemek-row">
+                                <div class="oday-ico"><i class="fas fa-utendeletes"></i></div>
+                                <div>
+                                    <div class="oday-adi">#{y.mealName}</div>
+                                    <div class="oday-portion">#{y.portion}</div>
+                                </div>
+                                <span class="tag-green"><i class="fas fa-check-double me-1"></i>Diyetisyen Kayıtlı</span>
+                            </div>
+                        </ui:repeat>
+                    </h:panelGroup>
+
+                    <h:panelGroup rendered="#{empty mealBean.mealList}" layout="block">
+                        <div class="empty-state">
+                            <i class="fas fa-salad"></i>
+                            <p>Henüz beslenme planı girilmemiş</p>
+                            <small>Diyetisyen bu hasta için plan oluşturduğunda burada görünecek.</small>
+                        </div>
+                    </h:panelGroup>
+
+                    <div class="info-bar">
+                        <i class="fas fa-info-circle"></i>
+                        Bu liste diyetisyen tarafından güncellenmektedir. Doktor portalı üzerinden yalnızca bilgilendirme amaçlı görüntülenir.
+                    </div>
+                </div>
+            </h:panelGroup>
+        </h:panelGroup>
+    </ui:define>
+
+    <ui:define name="extra-js">
+        <h:outputScript library="js" name="doctor-diet.js" />
+    </ui:define>
+
+</ui:composition>
+
+
+
+
+
+

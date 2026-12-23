@@ -1,0 +1,150 @@
+{
+  "before": [
+    {
+      "question": "Hap listemi nasıl bulabilirim?",
+      "answer": "İlaçlarım menüsünü açın.",
+      "expected": "İlaçlarım",
+      "match": true
+    },
+    {
+      "question": "Beslenme programıma nereden ulaşırım?",
+      "answer": "Yemek Çizelgem menüsünü açın.",
+      "expected": "Yemek Çizelgem",
+      "match": true
+    },
+    {
+      "question": "Hekimime bir soru iletmek istiyorum.",
+      "answer": "Menüden Çıkış Yap seçeneğini kullanın.",
+      "expected": "Mesajlarım",
+      "match": false
+    },
+    {
+      "question": "Oyun oynamak için nereye tıklayayım?",
+      "answer": "Sağlık Oyunu menüsünü açın.",
+      "expected": "Sağlık Oyunu",
+      "match": true
+    },
+    {
+      "question": "Hesabımdan nasıl ayrılabilirim?",
+      "answer": "Menüden Çıkış Yap seçeneğini kullanın.",
+      "expected": "Çıkış Yap",
+      "match": true
+    },
+    {
+      "question": "Yarının planını nereden sorgularım?",
+      "answer": "Sağlık Asistanım bölümünden günlük planınızı sorgulayın.",
+      "expected": "Sağlık Asistanım",
+      "match": true
+    },
+    {
+      "question": "İlaç takvimimi nerede bulurum?",
+      "answer": "İlaçlarım menüsünü açın.",
+      "expected": "İlaçlarım",
+      "match": true
+    },
+    {
+      "question": "Diyet programım hangi sekmede?",
+      "answer": "Mesajlarım menüsünden uzmanınıza yazabilirsiniz.",
+      "expected": "Yemek Çizelgem",
+      "match": false
+    },
+    {
+      "question": "Hekimle nasıl iletişim kurarım?",
+      "answer": "Mesajlarım menüsünden uzmanınıza yazabilirsiniz.",
+      "expected": "Mesajlarım",
+      "match": true
+    },
+    {
+      "question": "Oyun ekranına nasıl geçebilirim?",
+      "answer": "Sağlık Oyunu menüsünü açın.",
+      "expected": "Sağlık Oyunu",
+      "match": true
+    },
+    {
+      "question": "Portalda oturumumu kapatabilir miyim?",
+      "answer": "Menüden Çıkış Yap seçeneğini kullanın.",
+      "expected": "Çıkış Yap",
+      "match": true
+    },
+    {
+      "question": "Günlük planımı hangi sayfada bulurum?",
+      "answer": "Sağlık Asistanım bölümünden günlük planınızı sorgulayın.",
+      "expected": "Sağlık Asistanım",
+      "match": true
+    }
+  ],
+  "after": [
+    {
+      "question": "Hap listemi nasıl bulabilirim?",
+      "answer": "İlaçlarım menüsünü açın.",
+      "expected": "İlaçlarım",
+      "match": true
+    },
+    {
+      "question": "Beslenme programıma nereden ulaşırım?",
+      "answer": "Yemek Çizelgem menüsünü açın.",
+      "expected": "Yemek Çizelgem",
+      "match": true
+    },
+    {
+      "question": "Hekimime bir soru iletmek istiyorum.",
+      "answer": "Mesajlarım menüsünden uzmanınıza yazabilirsiniz.",
+      "expected": "Mesajlarım",
+      "match": true
+    },
+    {
+      "question": "Oyun oynamak için nereye tıklayayım?",
+      "answer": "Sağlık Oyunu menüsünü açın.",
+      "expected": "Sağlık Oyunu",
+      "match": true
+    },
+    {
+      "question": "Hesabımdan nasıl ayrılabilirim?",
+      "answer": "Menüden Çıkış Yap seçeneğini kullanın.",
+      "expected": "Çıkış Yap",
+      "match": true
+    },
+    {
+      "question": "Yarının planını nereden sorgularım?",
+      "answer": "Sağlık Asistanım bölümünden günlük planınızı sorgulayın.",
+      "expected": "Sağlık Asistanım",
+      "match": true
+    },
+    {
+      "question": "İlaç takvimimi nerede bulurum?",
+      "answer": "İlaçlarım menüsünü açın.",
+      "expected": "İlaçlarım",
+      "match": true
+    },
+    {
+      "question": "Diyet programım hangi sekmede?",
+      "answer": "Yemek Çizelgem menüsünü açın.",
+      "expected": "Yemek Çizelgem",
+      "match": true
+    },
+    {
+      "question": "Hekimle nasıl iletişim kurarım?",
+      "answer": "Mesajlarım menüsünden uzmanınıza yazabilirsiniz.",
+      "expected": "Mesajlarım",
+      "match": true
+    },
+    {
+      "question": "Oyun ekranına nasıl geçebilirim?",
+      "answer": "Sağlık Oyunu menüsünü açın.",
+      "expected": "Sağlık Oyunu",
+      "match": true
+    },
+    {
+      "question": "Portalda oturumumu kapatabilir miyim?",
+      "answer": "Menüden Çıkış Yap seçeneğini kullanın.",
+      "expected": "Çıkış Yap",
+      "match": true
+    },
+    {
+      "question": "Günlük planımı hangi sayfada bulurum?",
+      "answer": "Sağlık Asistanım bölümünden günlük planınızı sorgulayın.",
+      "expected": "Sağlık Asistanım",
+      "match": true
+    }
+  ]
+}

@@ -1,0 +1,118 @@
+<ui:composition template="/WEB-INF/expert_template.xhtml"
+                xmlns="http://www.w3.org/1999/xhtml"
+                xmlns:h="http://xmlns.jcp.org/jsf/html"
+                xmlns:f="http://xmlns.jcp.org/jsf/core"
+                xmlns:ui="http://xmlns.jcp.org/jsf/facelets">
+
+    <ui:define name="title">Diyetisyen Paneli</ui:define>
+
+    <ui:define name="header-text">
+        <h3>Hoş Geldiniz, Dyt. #{loginBean.loggedInUser.username} 🌿</h3>
+        <p>Bugün danışanlarınızın sağlık durumunu takip edin</p>
+    </ui:define>
+
+    <ui:define name="content">
+        <div class="row g-3 mb-4">
+            <div class="col-md-6">
+                <h:link outcome="approval_list" styleClass="kpi-card kpi-amber text-decoration-none">
+                    <div class="kpi-icon">⏳</div>
+                    <div class="kpi-label">Onay Bekleyen İstekler</div>
+                    <div class="kpi-value">#{dietitianBean.pendingApprovalCount} Yeni Talep</div>
+                </h:link>
+            </div>
+            <div class="col-md-6">
+                <h:link outcome="expert_message" styleClass="kpi-card kpi-green text-decoration-none">
+                    <div class="kpi-icon">💬</div>
+                    <div class="kpi-label">Hasta Mesajları</div>
+                    <div class="kpi-value">#{messageBean.incomingMessages.size()} Mesaj</div>
+                </h:link>
+            </div>
+        </div>
+
+        <div class="data-card mb-4">
+            <div class="data-card-header">
+                <div class="data-card-title"><span class="dot"></span>Aktif Danışanlarım</div>
+                <span style="font-size:0.75rem;color:#94a3b8;font-weight:600;">#{dietitianBean.myPatients.size()} danışan</span>
+            </div>
+            <h:form id="patientTabloForm">
+                <h:dataTable value="#{dietitianBean.myPatients}" var="h" styleClass="htable">
+                    <h:column>
+                        <f:facet name="header">Danışan</f:facet>
+                        <div class="patient-identity">
+                            <div class="msg-avatar">#{h.username.substring(0,1).toUpperCase()}</div>
+                            <span class="patient-name">#{h.username}</span>
+                        </div>
+                    </h:column>
+
+                    <h:column>
+                        <f:facet name="header">Hastalık Notu</f:facet>
+                        <h:panelGroup rendered="#{not empty h.healthInfo}">
+                            <div class="health-note" title="#{h.healthInfo}">
+                                <i class="fas fa-heartbeat me-1"></i>
+                                <h:outputText value="#{h.healthInfo}" />
+                            </div>
+                        </h:panelGroup>
+                        <h:outputText value="Yok" rendered="#{empty h.healthInfo}" styleClass="muted-text"/>
+                    </h:column>
+
+                    <h:column>
+                        <f:facet name="header">TC / E-posta</f:facet>
+                        <div class="contact-stack">
+                            <div><i class="fas fa-id-card me-1"></i>#{h.tcNo}</div>
+                            <div><i class="fas fa-at me-1"></i>#{h.email}</div>
+                        </div>
+                    </h:column>
+
+                    <h:column>
+                        <f:facet name="header">Fiziksel</f:facet>
+                        <span class="badge-info">#{h.height} cm</span>
+                        <span class="badge-body ms-1">#{h.weight} kg</span>
+                    </h:column>
+
+                    <h:column>
+                        <f:facet name="header">İşlem</f:facet>
+                        <div style="text-align:center;">
+                            <h:commandLink action="#{messageBean.prepare(h)}" styleClass="btn-ico btn-ico-msg" title="Mesaj">
+                                <i class="fas fa-envelope"></i>
+                            </h:commandLink>
+                        </div>
+                    </h:column>
+                </h:dataTable>
+            </h:form>
+        </div>
+
+        <div class="data-card data-card-messages">
+            <div class="data-card-header">
+                <div class="data-card-title"><span class="dot" style="background:#f59e0b;"></span>Gelen Mesajlar</div>
+                <span class="badge-info">#{messageBean.incomingMessages.size()} mesaj</span>
+            </div>
+            <h:dataTable value="#{messageBean.incomingMessages}" var="m" styleClass="htable">
+                <h:column>
+                    <f:facet name="header">Gönderen</f:facet>
+                    <div style="display:flex;align-items:center;gap:8px;">
+                        <div class="msg-avatar">#{m.sender.username.substring(0,1).toUpperCase()}</div>
+                        <span style="font-weight:700;font-size:0.85rem;">#{m.sender.username}</span>
+                    </div>
+                </h:column>
+                <h:column>
+                    <f:facet name="header">Mesaj</f:facet>
+                    <span class="truncate" style="font-size:0.85rem;color:#475569;">#{m.content}</span>
+                </h:column>
+                <h:column>
+                    <f:facet name="header"></f:facet>
+                    <h:form style="text-align:right;">
+                        <h:commandLink action="#{messageBean.prepare(m.sender)}" styleClass="reply-btn">
+                            <i class="fas fa-reply me-1"></i>Yanıtla
+                        </h:commandLink>
+                    </h:form>
+                </h:column>
+            </h:dataTable>
+        </div>
+    </ui:define>
+</ui:composition>
+
+
+
+
+
+

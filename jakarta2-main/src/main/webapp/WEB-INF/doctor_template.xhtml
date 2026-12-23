@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="http://xmlns.jcp.org/jsf/html"
+      xmlns:f="http://xmlns.jcp.org/jsf/core"
+      xmlns:ui="http://xmlns.jcp.org/jsf/facelets">
+
+<f:metadata>
+    <ui:insert name="metadata" />
+</f:metadata>
+
+<h:head>
+    <title><ui:insert name="title">Doktor Portalı</ui:insert></title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css"/>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css"/>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600;700&amp;family=DM+Serif+Display&amp;display=swap" rel="stylesheet"/>
+    <h:outputStylesheet library="css" name="doctor-portal.css" />
+    <ui:insert name="extra-css" />
+</h:head>
+
+<h:body>
+    <div class="d-flex">
+        <div class="sidebar">
+            <div class="sidebar-header">
+                <div class="doctor-badge">
+                    <div class="doctor-avatar">👨‍⚕️</div>
+                    <div>
+                        <div class="doctor-name">Dr. #{loginBean.loggedInUser.username}</div>
+                        <div class="doctor-rolee">Doktor Portalı</div>
+                        <div class="active-pulse"><span class="pulse-dot"></span>Aktif Görevde</div>
+                    </div>
+                </div>
+            </div>
+            <div class="nav-wrap">
+                <div class="nav-label">Ana Menü</div>
+                <h:link outcome="doctor_dashboard" styleClass="#{view.viewId.contains('doctor_dashboard') ? 'active' : ''}">
+                    <span class="ico"><i class="fas fa-th-large"></i></span> Panel
+                </h:link>
+                <h:link outcome="approval_list" styleClass="#{view.viewId.contains('approval_list') ? 'active' : ''}">
+                    <span class="ico"><i class="fas fa-user-check"></i></span> Onay İstekleri
+                </h:link>
+                <h:link outcome="medication_schedule" styleClass="#{view.viewId.contains('medication_schedule') ? 'active' : ''}">
+                    <span class="ico"><i class="fas fa-pills"></i></span> İlaç Yönetimi
+                </h:link>
+                <h:link outcome="patient_meal_plan" styleClass="#{view.viewId.contains('patient_meal_plan') ? 'active' : ''}">
+                    <span class="ico"><i class="fas fa-utendeletes"></i></span> Yemek Planları
+                </h:link>
+                <h:link outcome="expert_message" styleClass="#{view.viewId.contains('expert_message') ? 'active' : ''}">
+                    <span class="ico"><i class="fas fa-comment-dots"></i></span> Mesajlar
+                </h:link>
+            </div>
+            <div class="sidebar-foot">
+                <h:form>
+                    <h:commandLink action="#{loginBean.logout}" styleClass="d-flex align-items-center gap-2 text-decoration-none" style="color:#475569;font-size:0.83rem;font-weight:600;">
+                        <span class="ico" style="background:rgba(239,68,68,0.1);color:#ef4444;"><i class="fas fa-sign-out-alt"></i></span> Çıkış Yap
+                    </h:commandLink>
+                </h:form>
+            </div>
+        </div>
+
+        <div class="main">
+            <div class="top-header">
+                <div class="top-header-text">
+                    <ui:insert name="header-text" />
+                </div>
+                <ui:insert name="header-right">
+                    <div class="badge-active"><span class="pulse-dot"></span>Aktif Görevde</div>
+                </ui:insert>
+            </div>
+            <ui:insert name="content" />
+        </div>
+    </div>
+
+    <h:outputScript library="js" name="doctor-portal.js" />
+    <ui:insert name="extra-js" />
+</h:body>
+</html>
+
+
+
+
+
+

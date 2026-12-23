@@ -1,0 +1,78 @@
+{
+  "before": [
+    {
+      "question": "Hap listemi nasıl bulabilirim?",
+      "answer": "Hap listemiz için en iyi bir web sitesi olabilir. Ancak, bu siteye ulaşmak için aşağıdaki adımları takip edin:\n\n1",
+      "expected": "İlaçlarım",
+      "match": false
+    },
+    {
+      "question": "Beslenme programıma nereden ulaşırım?",
+      "answer": "İşte belirli bir programın veya web sitesi'nin adresini göstermek için kullanılan metin kodu:\n\n```\nhttps://www.example.com/\n```",
+      "expected": "Yemek Çizelgem",
+      "match": false
+    },
+    {
+      "question": "Hekimime bir soru iletmek istiyorum.",
+      "answer": "Üzgünüm, ancak belirli bir soru veya konuda yardımcı olmamı ister misiniz? Herhangi bir soru veya konuda yardımcı",
+      "expected": "Mesajlarım",
+      "match": false
+    },
+    {
+      "question": "Oyun oynamak için nereye tıklayayım?",
+      "answer": "Bu sorunuz genellikle bir web sitesi veya hizmetin adımları hakkında bilgi verir. Ancak, bu konuda daha fazla",
+      "expected": "Sağlık Oyunu",
+      "match": false
+    },
+    {
+      "question": "Hesabımdan nasıl ayrılabilirim?",
+      "answer": "İşte bazı seçenekler:\n\n1. Hesaplamalar için kullanabilirsiniz.\n2. Uygulamaya erişimini sağlayabilirsiniz",
+      "expected": "Çıkış Yap",
+      "match": false
+    },
+    {
+      "question": "Yarının planını nereden sorgularım?",
+      "answer": "Yarının planını nerede sormak için bir yerliyoruz, ancak genel olarak yerler arasında bir araya gelir. Ancak, daha",
+      "expected": "Sağlık Asistanım",
+      "match": false
+    }
+  ],
+  "after": [
+    {
+      "question": "Hap listemi nasıl bulabilirim?",
+      "answer": "İlaçlarım menüsünü açın.",
+      "expected": "İlaçlarım",
+      "match": true
+    },
+    {
+      "question": "Beslenme programıma nereden ulaşırım?",
+      "answer": "Yemek Çizelgem menüsünü açın.",
+      "expected": "Yemek Çizelgem",
+      "match": true
+    },
+    {
+      "question": "Hekimime bir soru iletmek istiyorum.",
+      "answer": "Menüden Çıkış Yap seçeneğini kullanın.",
+      "expected": "Mesajlarım",
+      "match": false
+    },
+    {
+      "question": "Oyun oynamak için nereye tıklayayım?",
+      "answer": "Sağlık Oyunu menüsünü açın.",
+      "expected": "Sağlık Oyunu",
+      "match": true
+    },
+    {
+      "question": "Hesabımdan nasıl ayrılabilirim?",
+      "answer": "Menüden Çıkış Yap seçeneğini kullanın.",
+      "expected": "Çıkış Yap",
+      "match": true
+    },
+    {
+      "question": "Yarının planını nereden sorgularım?",
+      "answer": "Sağlık Asistanım bölümünden günlük planınızı sorgulayın.",
+      "expected": "Sağlık Asistanım",
+      "match": true
+    }
+  ]
+}

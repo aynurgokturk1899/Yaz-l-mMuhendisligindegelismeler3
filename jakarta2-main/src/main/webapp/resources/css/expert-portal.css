@@ -1,0 +1,95 @@
+/* expert-portal.css */
+:root {
+    --green:    #16a34a;
+    --green-dk: #14532d;
+    --green-lt: #dcfce7;
+    --bg:       #f7fef9;
+    --border:   #d1fae5;
+    --muted:    #86efac;
+}
+
+* { box-sizing: border-box; }
+body { font-family: 'Plus Jakarta Sans', sans-serif; background: var(--bg); color: #1e293b; margin: 0; }
+
+/* Sidebar Tasarımı */
+.sidebar { width: 252px; min-height: 100vh; background: var(--green-dk); position: sticky; top: 0; display: flex; flex-direction: column; box-shadow: 3px 0 20px rgba(20,83,45,0.2); }
+.sidebar-top { padding: 24px 20px; background: linear-gradient(180deg, rgba(255,255,255,0.08), transparent); border-bottom: 1px solid rgba(255,255,255,0.1); }
+.brand-row { display: flex; align-items: center; gap: 12px; }
+.brand-emoji { width: 44px; height: 44px; background: var(--green); border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 1.4rem; flex-shrink: 0; box-shadow: 0 4px 12px rgba(22,163,74,0.4); }
+.brand-name { color: #fff; font-weight: 800; font-size: 0.92rem; }
+.brand-sub { color: var(--muted); font-size: 0.72rem; }
+.online-dot { width: 8px; height: 8px; background: #4ade80; border-radius: 50%; display: inline-block; margin-right: 5px; animation: glow 2s ease-in-out infinite; }
+
+@keyframes glow { 0%,100% { box-shadow: 0 0 0 0 rgba(74,222,128,0.6); } 50% { box-shadow: 0 0 0 6px rgba(74,222,128,0); } }
+
+.nav-body { padding: 16px 12px; flex: 1; }
+.nav-group-label { font-size: 0.62rem; font-weight: 700; letter-spacing: 1.8px; text-transform: uppercase; color: rgba(255,255,255,0.3); padding: 0 8px 10px; }
+.sidebar a { display: flex; align-items: center; gap: 10px; color: rgba(255,255,255,0.65); text-decoration: none; font-weight: 600; font-size: 0.85rem; padding: 10px 12px; border-radius: 10px; margin-bottom: 3px; transition: all 0.2s; }
+.sidebar a:hover { color: #fff; background: rgba(255,255,255,0.08); padding-left: 16px; }
+.sidebar a.active { color: #fff; background: var(--green); box-shadow: 0 3px 10px rgba(22,163,74,0.35); }
+.sidebar a .ico { width: 28px; height: 28px; border-radius: 7px; display: flex; align-items: center; justify-content: center; font-size: 0.8rem; background: rgba(255,255,255,0.1); flex-shrink: 0; }
+.sidebar a.active .ico { background: rgba(255,255,255,0.2); }
+.sidebar-footer { padding: 14px 12px; border-top: 1px solid rgba(255,255,255,0.08); }
+
+/* İçerik Alanı */
+.main { flex: 1; padding: 30px 36px; }
+.topbar { display: flex; align-items: center; justify-content: space-between; background: #fff; border-radius: 16px; padding: 18px 24px; box-shadow: 0 2px 12px rgba(0,0,0,0.05); margin-bottom: 28px; border: 1px solid var(--border); animation: fadeIn 0.4s ease; }
+
+@keyframes fadeIn { from { opacity:0; transform:translateY(-10px); } to { opacity:1; transform:translateY(0); } }
+
+.topbar-left h3 { font-size: 1.25rem; font-weight: 800; color: var(--green-dk); margin: 0; }
+.topbar-left p { font-size: 0.78rem; color: #94a3b8; margin: 2px 0 0; }
+.status-pill { background: var(--green-lt); color: var(--green); border: 1px solid #86efac; border-radius: 30px; padding: 6px 16px; font-size: 0.78rem; font-weight: 700; display: flex; align-items: center; gap: 6px; }
+
+/* KPI Kartları */
+.kpi-card { border-radius: 16px; padding: 22px 20px; text-decoration: none; display: block; transition: transform 0.22s, box-shadow 0.22s; animation: fadeUp 0.5s ease both; position: relative; overflow: hidden; }
+.kpi-card:hover { transform: translateY(-5px); box-shadow: 0 14px 36px rgba(0,0,0,0.12) !important; }
+.kpi-green { background: linear-gradient(135deg, #16a34a, #059669); box-shadow: 0 6px 20px rgba(22,163,74,0.3); }
+.kpi-amber { background: linear-gradient(135deg, #d97706, #f59e0b); box-shadow: 0 6px 20px rgba(217,119,6,0.3); }
+.kpi-icon { font-size: 1.6rem; margin-bottom: 12px; }
+.kpi-label { color: rgba(255,255,255,0.8); font-size: 0.78rem; font-weight: 600; margin-bottom: 4px; }
+.kpi-value { color: #fff; font-size: 1rem; font-weight: 800; }
+
+@keyframes fadeUp { from{opacity:0;transform:translateY(18px);} to{opacity:1;transform:translateY(0);} }
+
+/* Veri Kartları ve Tablolar */
+.data-card { background: #fff; border-radius: 16px; overflow: hidden; box-shadow: 0 2px 14px rgba(0,0,0,0.05); border: 1px solid var(--border); animation: fadeUp 0.6s ease both; }
+.data-card-header { padding: 18px 22px; border-bottom: 1px solid #f0fdf4; display: flex; align-items: center; justify-content: space-between; background: linear-gradient(90deg, #f7fef9, #fff); }
+.data-card-title { font-weight: 800; font-size: 0.95rem; color: var(--green-dk); display: flex; align-items: center; gap: 8px; }
+.data-card-title .dot { width:8px;height:8px;background:var(--green);border-radius:50%; }
+
+.htable { width: 100%; border-collapse: collapse; table-layout: fixed; }
+.htable thead tr { background: #f0fdf4; }
+.htable thead th { padding: 10px 18px; font-size: 0.7rem; font-weight: 700; letter-spacing: 0.8px; text-transform: uppercase; color: #15803d; border: none; text-align: left; }
+.htable tbody tr { border-bottom: 1px solid #f0fdf4; transition: background 0.15s; }
+.htable tbody tr:last-child { border-bottom: none; }
+.htable tbody tr:hover { background: #f7fef9; }
+.htable tbody td { padding: 13px 18px; font-size: 0.86rem; vertical-align: middle; overflow: visible; text-overflow: clip; white-space: normal; }
+
+/* Tablo Sütun Genişlikleri */
+#patientTabloForm .htable th:nth-child(1), #patientTabloForm .htable td:nth-child(1) { width: 20%; }
+#patientTabloForm .htable th:nth-child(2), #patientTabloForm .htable td:nth-child(2) { width: 30%; }
+#patientTabloForm .htable th:nth-child(3), #patientTabloForm .htable td:nth-child(3) { width: 26%; }
+#patientTabloForm .htable th:nth-child(4), #patientTabloForm .htable td:nth-child(4) { width: 14%; }
+#patientTabloForm .htable th:nth-child(5), #patientTabloForm .htable td:nth-child(5) { width: 10%; text-align: center; }
+
+.data-card-messages .htable th:nth-child(1), .data-card-messages .htable td:nth-child(1) { width: 20%; }
+.data-card-messages .htable th:nth-child(2), .data-card-messages .htable td:nth-child(2) { width: 50%; }
+.data-card-messages .htable th:nth-child(3), .data-card-messages .htable td:nth-child(3) { width: 15%; }
+.data-card-messages .htable th:nth-child(4), .data-card-messages .htable td:nth-child(4) { width: 15%; text-align: right; }
+
+.badge-info { background:#e0f2fe;color:#0369a1;border-radius:6px;padding:2px 8px;font-size:0.72rem;font-weight:700; display: inline-block; }
+.badge-body { background:#f0fdf4;color:#15803d;border-radius:6px;padding:2px 8px;font-size:0.72rem;font-weight:700; display: inline-block; }
+.patient-identity { display:flex; align-items:center; gap:10px; min-width:0; }
+.patient-name { font-weight:700; overflow-wrap:anywhere; }
+.health-note { background:#fdf2f8; color:#be185d; border:1px solid #fbcfe8; padding:6px 10px; border-radius:10px; font-size:0.76rem; line-height:1.35; font-weight:700; display:inline-flex; align-items:flex-start; max-width:100%; white-space:normal; overflow-wrap:anywhere; }
+.muted-text { color:#cbd5e1; font-size:0.75rem; }
+.contact-stack { font-size:0.8rem; color:#475569; line-height:1.65; white-space:normal; overflow-wrap:anywhere; }
+.contact-stack i { color:#94a3b8; }
+.btn-ico { width:32px;height:32px;border-radius:8px;border:none;display:inline-flex;align-items:center;justify-content:center;font-size:0.82rem;cursor:pointer;transition:all 0.18s;text-decoration:none; }
+.btn-ico:hover { transform: scale(1.1); }
+.btn-ico-msg { background:#eff6ff;color:#2563eb; }
+.msg-avatar { width:32px;height:32px;border-radius:50%;background:var(--green-lt);color:var(--green);display:inline-flex;align-items:center;justify-content:center;font-weight:800;font-size:0.82rem;flex-shrink:0; }
+.truncate { width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; display: inline-block; }
+.reply-btn { font-size:0.78rem;color:var(--green);font-weight:700;text-decoration:none;border:none;background:none;cursor:pointer;padding:4px 10px;border-radius:8px;transition:background 0.15s; }
+.reply-btn:hover { background:var(--green-lt); }

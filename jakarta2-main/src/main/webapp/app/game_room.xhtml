@@ -1,0 +1,652 @@
+<ui:composition template="/WEB-INF/template.xhtml"
+                xmlns="http://www.w3.org/1999/xhtml"
+                xmlns:h="http://xmlns.jcp.org/jsf/html"
+                xmlns:f="http://xmlns.jcp.org/jsf/core"
+                xmlns:ui="http://xmlns.jcp.org/jsf/facelets">
+
+    <ui:define name="title">Sağlık Eğlence &amp; Çizim Odası</ui:define>
+
+    <ui:define name="extra-css">
+        <h:outputStylesheet library="css" name="game-room.css" />
+        <h:outputStylesheet library="css" name="game-room-polish.css" />
+    </ui:define>
+
+    <ui:define name="content">
+
+        <div class="oyun-ana-kutu">
+
+            <!-- GİRİŞ EKRANI -->
+            <div id="girisEkrani">
+                <div class="logo">ÇİZELİM!</div>
+                <p class="altBaslik">Tahmin &amp; Çizim Oyunu</p>
+
+                <div class="girisKart">
+                    <label>Kullanıcı Adın</label>
+                    <input type="text" id="nickInput" value="#{loginBean.loggedInUser.username}" readonly="readonly" class="readonlyInput"/>
+
+                    <label for="odaInput">Oda Kodu</label>
+                    <input type="text" id="odaInput" placeholder="ör: KEDI42" maxlength="12" class="roomCodeInput" onkeydown="if(event.key==='Enter') joinRoom()"/>
+
+                    <div class="roomPicker">
+                        <div class="roomPickerTitle">Açık Odalar</div>
+                        <div id="roomForm">
+                            <ui:repeat value="#{gameBean.availableRooms}" var="room">
+                                <button type="button"
+                                        class="roomChoiceBtn"
+                                        onclick="joinSpecificRoom('#{room.roomCode}')">#{room.roomCode}</button>
+                            </ui:repeat>
+                        </div>
+                    </div>
+
+                    <button type="button" class="btnGiris" id="btnGiris" onclick="joinRoom()">
+                        OYUNA GİR →
+                    </button>
+                </div>
+
+                <div class="historyPanel">
+                    <div class="historyHeader">
+                        <div>
+                            <div class="historyTitle">Oyun Geçmişi</div>
+                            <div class="historySubtitle">Son biten oyunların özetleri</div>
+                        </div>
+                        <button type="button" class="historyOpenBtn" onclick="openHistoryModal()">
+                            Oyun Geçmişi
+                        </button>
+                    </div>
+                    <h:panelGroup rendered="#{empty gameBean.gameHistory}">
+                        <div class="historyEmpty">Henüz oyun geçmişi yok.</div>
+                    </h:panelGroup>
+                </div>
+
+                <div id="historyModal" class="historyModal" onclick="closeHistoryModalOnBackdrop(event)">
+                    <div class="historyDialog">
+                        <div class="historyDialogHeader">
+                            <button type="button" class="historyCloseBtn" onclick="closeHistoryModal()">×</button>
+                            <div class="historyAvatarLg">
+                                <i class="fas fa-trophy"></i>
+                            </div>
+                            <div class="historyDialogTitle">Oyun Geçmişi</div>
+                            <div class="historyDialogSub">Tamamlanan odalar ve sıralamalar</div>
+                        </div>
+
+                        <div class="historyDialogBody">
+                            <h:panelGroup rendered="#{empty gameBean.gameHistory}">
+                                <div class="historyEmpty modalEmpty">Henüz oyun geçmişi yok.</div>
+                            </h:panelGroup>
+                            <ui:repeat value="#{gameBean.gameHistory}" var="history">
+                                <div class="historyCard">
+                                    <div class="historyCardTop">
+                                        <span class="historyRoomPill">Oda #{history.roomCode}</span>
+                                        <span class="historyRoundPill">#{history.roundCount} tur</span>
+                                    </div>
+                                    <div class="historyCardPlayers">
+                                        <span>Oyuncular</span>
+                                        <strong>#{history.players}</strong>
+                                    </div>
+                                    <div class="historyCardRanking">
+                                        <span>Sıralama</span>
+                                        <code><h:outputText value="#{history.rankingJson}" /></code>
+                                    </div>
+                                </div>
+                            </ui:repeat>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- OYUN EKRANI -->
+            <div id="oyunEkrani">
+
+                <!-- Üst bar -->
+                <div class="ustBar">
+                    <div class="gameHeaderLogo">ÇİZELİM!</div>
+                    <div class="roomCodeWrap">
+                        <span class="roomCodeLabel">ODA</span>
+                        <span class="odaKodBadge" id="goruntulenenOdaId">—</span>
+                    </div>
+                    <div class="statusWrap">
+                        <span class="roundLabel">
+                            TUR <span id="roundNumber" class="roundValue">0</span>/<span id="toplamTur" class="roundValue">5</span>
+                        </span>
+                        <div class="baglantiDurumu">
+                            <div class="nokta kirmizi" id="baglantiNokta"></div>
+                            <span id="baglantiMetin">Bağlanıyor...</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tur bilgi barı -->
+                <div id="turBilgisi">
+                    <div class="cizenBilgi">✏️ <span id="cizenKisi">—</span></div>
+                    <div class="kelimeIpucu" id="kelimeIpucu">— — — —</div>
+                    <div class="turSayac" id="turSayac">80</div>
+                </div>
+
+                <!-- Oyun layout -->
+                <div class="oyunLayout">
+
+                    <!-- Sol panel -->
+                    <div class="solPanel">
+                        <div class="panelBaslik">Oyuncular</div>
+                        <div id="playerList"></div>
+                    </div>
+
+                    <!-- Canvas alanı -->
+                    <div class="canvasAlani">
+                        <div class="araclar" id="araclarDiv">
+                            <div class="renkPaleti" id="renkPaleti"></div>
+                            <div class="toolbarSeparator"></div>
+                            <input type="range" id="kalinlik" min="2" max="40" value="6" class="brushSizeInput"/>
+                            <button type="button" class="fircaKucuktur" id="eraserBtn" onclick="eraserToggle()">🩹 Silgi</button>
+                            <button type="button" class="clearCanvasBtn" onclick="tuvaliTemizle()">🗑 Temizle</button>
+                        </div>
+                        <canvas id="oyunCanvas" width="720" height="460"></canvas>
+
+                        <!-- Kelime seçim overlay (sadece çizene görünür) -->
+                        <div id="kelimeSecOverlay">
+                            <h2>Hangi kelimeyi çizmek istersin?</h2>
+                            <div class="kelimeSecBtnler" id="kelimeSecBtnler"></div>
+                        </div>
+
+                        <!-- Tur sonu overlay -->
+                        <div id="turSonuOverlay">
+                            <h2>Tur Bitti!</h2>
+                            <div class="kelimeAciklama">Kelime: <span id="aciklananKelime">—</span></div>
+                            <div id="turGeriSayac">5</div>
+                        </div>
+                    </div>
+
+                    <!-- Sağ panel -->
+                    <div class="sagPanel">
+                        <div class="panelBaslik">💬 Tahminler</div>
+                        <div class="messages" id="messages"></div>
+                        <div class="tahminAlani">
+                            <input type="text" class="tahminInput" id="tahminInput" placeholder="Tahminini yaz..." maxlength="60" onkeydown="enterKontrole(event)"/>
+                            <button type="button" class="gonderBtn" id="gonderBtn" onclick="sendGuess()">➤</button>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+
+        <div id="toast"></div>
+
+        <script type="text/javascript">
+            var ws           = null;
+            var benimNick    = '';
+            var benimOdaId   = '';
+            var ciziyorum    = false;
+            var eskiX        = 0;
+            var eskiY        = 0;
+            var selectedColor  = '#222222';
+            var kalinlik     = 6;
+            var eraserActive   = false;
+
+            // Tur statusu
+            var benCiziyorum  = false;
+            var roundActive      = false;
+            var markCorrectGuessm   = false;
+            var sayacInterval = null;
+            var remainingTime     = 80;
+
+            var oyuncular     = {};
+            var renkler = ['#222222','#ffffff','#ef4444','#f97316','#eab308','#22c55e','#3b82f6','#a855f7','#ec4899','#6b7280'];
+            var emojiler = ['🦊','🐸','🐼','🦁','🐯','🦋','🐳','🦄'];
+            var initialRoomCode = '#{empty param.oda ? "" : param.oda}';
+
+            window.addEventListener('load', function() {
+                if (initialRoomCode) {
+                    document.getElementById('odaInput').value = initialRoomCode;
+                    joinRoom();
+                }
+            });
+
+            // ── GİRİŞ ─────────────────────────────────────────────
+            function joinRoom() {
+                var nick = document.getElementById('nickInput').value.trim();
+                var oda  = document.getElementById('odaInput').value.trim().toUpperCase();
+                if (!nick || nick.length &lt; 2) { toast('⚠️ Geçerli bir ad bulunamadı!'); return; }
+                if (!oda  || oda.length  &lt; 3)  { toast('⚠️ Oda kodunu gir!'); return; }
+                benimNick  = nick;
+                benimOdaId = oda;
+                document.getElementById('girisEkrani').style.display = 'none';
+                document.getElementById('oyunEkrani').style.display  = 'flex';
+                document.getElementById('goruntulenenOdaId').textContent = oda;
+                renkPaletiOlustur();
+                canvasBaslat();
+                wsBaslat();
+            }
+
+            function joinSpecificRoom(roomCode) {
+                document.getElementById('odaInput').value = roomCode;
+                joinRoom();
+            }
+
+            function openHistoryModal() {
+                var modal = document.getElementById('historyModal');
+                if (modal) modal.className = 'historyModal acik';
+            }
+
+            function closeHistoryModal() {
+                var modal = document.getElementById('historyModal');
+                if (modal) modal.className = 'historyModal';
+            }
+
+            function closeHistoryModalOnBackdrop(event) {
+                if (event.target &amp;&amp; event.target.id === 'historyModal') closeHistoryModal();
+            }
+
+            // ── WEBSOCKET ─────────────────────────────────────────
+            function wsBaslat() {
+                var protokol = (window.location.protocol === 'https:') ? 'wss' : 'ws';
+                var path = window.location.pathname;
+                var contextPath = path.substring(0, path.indexOf('/', 1));
+                if (contextPath === '/app' || contextPath === '/panel' || contextPath === '/auth') contextPath = '';
+                var url = protokol + '://' + window.location.host + contextPath + '/oyunSocket/' + benimOdaId;
+                try { ws = new WebSocket(url); } catch(e) { baglantiDurumGuncelle(false); toast('❌ Sunucuya bağlanılamadı!'); return; }
+                ws.onopen    = function() { baglantiDurumGuncelle(true); wsMessageGonder({ tip: 'GIRIS', nick: benimNick }); addPlayer(benimNick, true); };
+                ws.onmessage = function(evt) { try { mesajisle(JSON.parse(evt.data)); } catch(e) {} };
+                ws.onclose   = function() { baglantiDurumGuncelle(false); toast('🔌 Bağlantı kedeletedi. Sayfayı yenileyin.'); };
+                ws.onerror   = function() { baglantiDurumGuncelle(false); };
+            }
+
+            function wsMessageGonder(nesne) {
+                if (ws &amp;&amp; ws.readyState === WebSocket.OPEN) ws.send(JSON.stringify(nesne));
+            }
+
+            function baglantiDurumGuncelle(bagli) {
+                document.getElementById('baglantiNokta').className = bagli ? 'nokta' : 'nokta kirmizi';
+                document.getElementById('baglantiMetin').textContent = bagli ? 'Bağlı' : 'Bağlantı Yok';
+            }
+
+            // ── MESAJ İŞLEYİCİ ────────────────────────────────────
+            function mesajisle(v) {
+                switch (v.tip) {
+                    case 'GIRIS':
+                    case 'KATILDI':
+                        sistemMessageEkle('🎮 ' + (v.nick || 'Yeni oyuncu') + ' odaya girdi.');
+                        if (v.nick) addPlayer(v.nick, false);
+                        break;
+
+                    case 'AYRILDI':
+                        sistemMessageEkle('👋 ' + (v.nick || 'Bir oyuncu') + ' ayrıldı.');
+                        if (v.nick) removePlayer(v.nick);
+                        break;
+
+                    case 'TUR_BASLADI':
+                        startRound(v);
+                        break;
+                    case 'OYUNCU_LISTESI':
+                        if (v.oyuncular) {
+                            v.oyuncular.forEach(function(o) {
+                                // Kendini zaten ekledi, sadece diğerlerini ekle
+                                if (o.nick !== benimNick) {
+                                    addPlayer(o.nick, false);
+                                }
+                                oyuncuPuanGuncelle(o.nick, o.score);
+                            });
+                        }
+                        break;
+                    case 'KELIME_SEC':
+                        kelimeSecimGoster(v.kelimeler || []);
+                        break;
+
+                    case 'KELIME_SECILDI':
+                        kelimeIpucuGuncelle(v.ipucu || '');
+                        sistemMessageEkle('✏️ Çizim başlıyor! ' + (v.uzunluk || '?') + ' harfli kelime.');
+                        break;
+
+                    case 'IPUCU_GUNCELLE':
+                        kelimeIpucuGuncelle(v.ipucu || '');
+                        break;
+
+                    case 'CIZIM':
+                        if (!benCiziyorum) uzaktanCiz(v);
+                        break;
+
+                    case 'TEMIZLE':
+                        canvasi_temizle_lokal();
+                        break;
+
+                    case 'TAHMIN':
+                        tahminMessageEkle(v.nick || '?', v.mesaj || '', 'tahmin');
+                        break;
+
+                    case 'YAKIN':
+                        tahminMessageEkle(v.nick || '?', '🔥 ' + (v.mesaj || ''), 'yakin');
+                        break;
+
+                    case 'DOGRU_TAHMIN':
+                        tahminMessageEkle(v.nick || '?', '✅ Doğru bildi! (+' + (v.score || 0) + ' puan)', 'dogru');
+                        oyuncuDogruIsaretle(v.nick);
+                        oyuncuPuanGuncelle(v.nick, v.toplamPuan);
+                        if (v.nick === benimNick) {
+                            markCorrectGuessm = true;
+                            tahminInputKapat();
+                            toast('🎉 Doğru! +' + (v.score || 0) + ' puan!');
+                        } else {
+                            toast('🎉 ' + v.nick + ' doğru bildi!');
+                        }
+                        break;
+
+                    case 'TUR_BITTI':
+                        turBitti(v);
+                        break;
+
+                    case 'OYUN_BITTI':
+                        oyunBitti(v);
+                        break;
+                    case 'SISTEM':
+                        sistemMessageEkle(v.mesaj || '');
+                        break;
+                }
+            }
+
+            // ── TUR YÖNETİMİ ──────────────────────────────────────
+            function startRound(v) {
+                roundActive     = true;
+                markCorrectGuessm  = false;
+                benCiziyorum = (v.cizenNick === benimNick);
+
+                document.getElementById('roundNumber').textContent = v.roundNumber || '?';
+                if (v.toplamTur) document.getElementById('toplamTur').textContent = v.toplamTur;
+                document.getElementById('cizenKisi').textContent = benCiziyorum ? 'Sen çiziyorsun!' : ((v.cizenNick || '?') + ' çiziyor');
+                document.getElementById('turBilgisi').style.display = 'flex';
+                document.getElementById('araclarDiv').style.display = benCiziyorum ? 'flex' : 'none';
+                document.getElementById('oyunCanvas').className = benCiziyorum ? '' : 'izleyici';
+
+                canvasi_temizle_lokal();
+                document.getElementById('kelimeIpucu').textContent = '— — — —';
+
+                // Oyuncu bayraklarını sıfırla
+                Object.keys(oyuncular).forEach(function(n) {
+                    oyuncular[n].dogru = false;
+                    var el = document.getElementById('oyuncu_' + n);
+                    if (el) el.className = el.className.replace(' dogru-bildi', '').replace(' cizen', '');
+                });
+                // Çizeni vurgula
+                var cizenEl = document.getElementById('oyuncu_' + v.cizenNick);
+                if (cizenEl &amp;&amp; !cizenEl.className.includes('cizen')) cizenEl.className += ' cizen';
+
+                benCiziyorum ? tahminInputKapat() : tahminInputAc();
+
+                // Sayaç
+                remainingTime = v.duration || 80;
+                sayacGuncelle(remainingTime);
+                if (sayacInterval) clearInterval(sayacInterval);
+                sayacInterval = setInterval(function() {
+                    remainingTime--;
+                    sayacGuncelle(remainingTime);
+                    if (remainingTime &lt;= 0) clearInterval(sayacInterval);
+                }, 1000);
+
+                sistemMessageEkle('─── Tur ' + (v.roundNumber || '') + ' başladı ───');
+            }
+
+            function sayacGuncelle(duration) {
+                var el = document.getElementById('turSayac');
+                el.textContent = duration;
+                el.className = 'turSayac' + (duration &lt;= 10 ? ' acil' : '');
+            }
+
+            function kelimeSecimGoster(kelimeler) {
+                var overlay = document.getElementById('kelimeSecOverlay');
+                var btnler  = document.getElementById('kelimeSecBtnler');
+                btnler.innerHTML = '';
+                kelimeler.forEach(function(k) {
+                    var btn = document.createElement('button');
+                    btn.type = 'button';
+                    btn.className = 'kelimeSecBtn';
+                    btn.textContent = k;
+                    btn.onclick = function() {
+                        overlay.style.display = 'none';
+                        wsMessageGonder({ tip: 'KELIME_SECILDI', kelime: k });
+                        document.getElementById('kelimeIpucu').textContent = k;
+                        document.getElementById('kelimeIpucu').style.color = 'var(--sari)';
+                    };
+                    btnler.appendChild(btn);
+                });
+                overlay.style.display = 'flex';
+            }
+
+            function kelimeIpucuGuncelle(ipucu) {
+                var el = document.getElementById('kelimeIpucu');
+                el.textContent = ipucu.split('').join(' ');
+                el.style.color = 'var(--beyaz)';
+            }
+
+            function turBitti(v) {
+                roundActive = false;
+                if (sayacInterval) { clearInterval(sayacInterval); sayacInterval = null; }
+
+                document.getElementById('aciklananKelime').textContent = v.kelime || '???';
+                document.getElementById('turSonuOverlay').style.display = 'flex';
+
+                if (v.scorelar) {
+                    v.scorelar.forEach(function(p) { oyuncuPuanGuncelle(p.nick, p.score); });
+                }
+
+                var geri = 5;
+                document.getElementById('turGeriSayac').textContent = geri;
+                var geriInt = setInterval(function() {
+                    geri--;
+                    document.getElementById('turGeriSayac').textContent = geri;
+                    if (geri &lt;= 0) {
+                        clearInterval(geriInt);
+                        document.getElementById('turSonuOverlay').style.display = 'none';
+                    }
+                }, 1000);
+
+                document.getElementById('kelimeIpucu').textContent = '— — — —';
+                sistemMessageEkle('Kelime: ' + (v.kelime || '?'));
+            }
+
+            function oyunBitti(v) {
+                if (sayacInterval) clearInterval(sayacInterval);
+                var siralama = v.siralama || [];
+                var msg = '🏆 OYUN BİTTİ! ';
+                siralama.slice(0, 3).forEach(function(s, i) {
+                    msg += ['🥇','🥈','🥉'][i] + ' ' + s.nick + ' (' + s.score + ') ';
+                });
+                sistemMessageEkle(msg);
+                toast('🏆 Oyun bitti!');
+                document.getElementById('turBilgisi').style.display = 'none';
+            }
+
+            // ── CANVAS ────────────────────────────────────────────
+            function canvasBaslat() {
+                var canvas = document.getElementById('oyunCanvas');
+                var ctx    = canvas.getContext('2d');
+                canvas.addEventListener('mousedown',  function(e) { if (benCiziyorum &amp;&amp; roundActive) cizimBasla(e, canvas, ctx); });
+                canvas.addEventListener('mousemove',  function(e) { if (benCiziyorum &amp;&amp; roundActive) cizimDevam(e, canvas, ctx); });
+                canvas.addEventListener('mouseup',    function()  { cizimBitti(); });
+                canvas.addEventListener('mouseleave', function()  { cizimBitti(); });
+                canvas.addEventListener('touchstart',  function(e) { if (!benCiziyorum || !roundActive) return; e.preventDefault(); cizimBasla(e.touches[0], canvas, ctx); }, { passive: false });
+                canvas.addEventListener('touchmove',   function(e) { if (!benCiziyorum || !roundActive) return; e.preventDefault(); cizimDevam(e.touches[0], canvas, ctx); }, { passive: false });
+                canvas.addEventListener('touchend',    function()  { cizimBitti(); });
+            }
+
+            function koorAl(e, canvas) {
+                var rect = canvas.getBoundingClientRect();
+                return {
+                    x: (e.clientX - rect.left) * (canvas.width  / rect.width),
+                    y: (e.clientY - rect.top)  * (canvas.height / rect.height)
+                };
+            }
+
+            function cizimBasla(e, canvas, ctx) {
+                ciziyorum = true;
+                var p = koorAl(e, canvas); eskiX = p.x; eskiY = p.y;
+                ctx.beginPath();
+                ctx.arc(p.x, p.y, (eraserActive ? 20 : kalinlik / 2), 0, Math.PI * 2);
+                ctx.fillStyle = eraserActive ? '#ffffff' : selectedColor;
+                ctx.fill();
+            }
+
+            function cizimDevam(e, canvas, ctx) {
+                if (!ciziyorum) return;
+                var p = koorAl(e, canvas);
+                ctx.beginPath();
+                ctx.moveTo(eskiX, eskiY);
+                ctx.lineTo(p.x, p.y);
+                ctx.strokeStyle = eraserActive ? '#ffffff' : selectedColor;
+                ctx.lineWidth   = eraserActive ? 36 : kalinlik;
+                ctx.lineCap     = 'round';
+                ctx.lineJoin    = 'round';
+                ctx.stroke();
+                wsMessageGonder({ tip: 'CIZIM', x1: eskiX, y1: eskiY, x2: p.x, y2: p.y,
+                    renk: eraserActive ? '#ffffff' : selectedColor,
+                    kalinlik: eraserActive ? 36 : kalinlik });
+                eskiX = p.x; eskiY = p.y;
+            }
+
+            function cizimBitti() { ciziyorum = false; }
+
+            function uzaktanCiz(v) {
+                var canvas = document.getElementById('oyunCanvas');
+                var ctx    = canvas.getContext('2d');
+                ctx.beginPath();
+                ctx.moveTo(v.x1, v.y1);
+                ctx.lineTo(v.x2, v.y2);
+                ctx.strokeStyle = v.renk    || '#222';
+                ctx.lineWidth   = v.kalinlik || 6;
+                ctx.lineCap     = 'round';
+                ctx.lineJoin    = 'round';
+                ctx.stroke();
+            }
+
+            function tuvaliTemizle() {
+                canvasi_temizle_lokal();
+                wsMessageGonder({ tip: 'TEMIZLE' });
+            }
+
+            function canvasi_temizle_lokal() {
+                var canvas = document.getElementById('oyunCanvas');
+                canvas.getContext('2d').clearRect(0, 0, canvas.width, canvas.height);
+            }
+
+            // ── ARAÇLAR ───────────────────────────────────────────
+            function renkPaletiOlustur() {
+                var kutu = document.getElementById('renkPaleti');
+                kutu.innerHTML = '';
+                renkler.forEach(function(color) {
+                    var btn = document.createElement('button');
+                    btn.type = 'button';
+                    btn.className = 'colorBtn' + (color === selectedColor ? ' aktif' : '');
+                    btn.style.backgroundColor = color;
+                    if (color === '#ffffff') btn.style.border = '2px solid rgba(255,255,255,0.3)';
+                    btn.onclick = function() {
+                        selectedColor = color; eraserActive = false;
+                        document.getElementById('eraserBtn').className = 'fircaKucuktur';
+                        document.querySelectorAll('.colorBtn').forEach(function(b) { b.className = 'colorBtn'; });
+                        btn.className = 'colorBtn aktif';
+                    };
+                    kutu.appendChild(btn);
+                });
+                document.getElementById('kalinlik').oninput = function() { kalinlik = parseInt(this.value, 10); };
+            }
+
+            function eraserToggle() {
+                eraserActive = !eraserActive;
+                document.getElementById('eraserBtn').className = eraserActive ? 'fircaKucuktur aktif' : 'fircaKucuktur';
+                if (eraserActive) document.querySelectorAll('.colorBtn').forEach(function(b) { b.className = 'colorBtn'; });
+            }
+
+            // ── TAHMİN ────────────────────────────────────────────
+            function sendGuess() {
+                var inp   = document.getElementById('tahminInput');
+                var metin = inp.value.trim();
+                if (!metin || !roundActive || benCiziyorum || markCorrectGuessm) return;
+                // ★ Lokal eklemeyi kaldır, sadece sunucuya gönder
+                // Sunucu zaten herkese (sana dahil) geri yayınlıyor
+                wsMessageGonder({ tip: 'TAHMIN', nick: benimNick, mesaj: metin });
+                inp.value = '';
+            }
+
+            function enterKontrole(e) { if (e.key === 'Enter') sendGuess(); }
+
+            function tahminInputAc() {
+                document.getElementById('tahminInput').disabled = false;
+                document.getElementById('gonderBtn').disabled  = false;
+                document.getElementById('tahminInput').placeholder = 'Tahminini yaz...';
+            }
+
+            function tahminInputKapat() {
+                document.getElementById('tahminInput').disabled = true;
+                document.getElementById('gonderBtn').disabled  = true;
+                document.getElementById('tahminInput').placeholder = benCiziyorum ? 'Çiz, tahmin edemezsin...' : 'Doğru bildiniz! ✅';
+            }
+
+            // ── MESAJLAR ──────────────────────────────────────────
+            function tahminMessageEkle(nick, metin, tip) {
+                var kutu = document.getElementById('messages');
+                var div  = document.createElement('div');
+                div.className = 'mesajItem ' + tip;
+                div.innerHTML = '<div class="mesajNick">' + nick + '</div><div>' + metin + '</div>';
+                kutu.appendChild(div);
+                kutu.scrolelTop = kutu.scrolelHeight;
+            }
+
+            function sistemMessageEkle(metin) {
+                var kutu = document.getElementById('messages');
+                var div  = document.createElement('div');
+                div.className = 'mesajItem sistem';
+                div.textContent = metin;
+                kutu.appendChild(div);
+                kutu.scrolelTop = kutu.scrolelHeight;
+            }
+
+            // ── OYUNCU YÖNETİMİ ───────────────────────────────────
+            function addPlayer(nick, benMiyim) {
+                if (oyuncular[nick]) return;
+                oyuncular[nick] = { score: 0, dogru: false };
+                var liste = document.getElementById('playerList');
+                var div   = document.createElement('div');
+                div.className = 'oyuncuItem' + (benMiyim ? ' ben' : '');
+                div.id = 'oyuncu_' + nick;
+                var emoji = emojiler[Object.keys(oyuncular).length % emojiler.length];
+                div.innerHTML = '<div class="playerEmoji">' + emoji + '</div>'
+                    + '<span>' + nick + (benMiyim ? ' (Sen)' : '') + '</span>'
+                    + '<span class="oyuncuPuan" id="score_' + nick + '">0</span>';
+                liste.appendChild(div);
+            }
+
+            function removePlayer(nick) {
+                var el = document.getElementById('oyuncu_' + nick);
+                if (el) el.parentNode.removeChild(el);
+                delete oyuncular[nick];
+            }
+
+            function oyuncuPuanGuncelle(nick, score) {
+                if (score === undefined || !nick) return;
+                if (oyuncular[nick]) oyuncular[nick].score = score;
+                var el = document.getElementById('score_' + nick);
+                if (el) el.textContent = score;
+            }
+
+            function oyuncuDogruIsaretle(nick) {
+                var el = document.getElementById('oyuncu_' + nick);
+                if (el &amp;&amp; !el.className.includes('dogru-bildi')) el.className += ' dogru-bildi';
+            }
+
+            // ── TOAST ─────────────────────────────────────────────
+            var toastTimer = null;
+            function toast(mesaj) {
+                var el = document.getElementById('toast');
+                el.textContent = mesaj;
+                el.className = 'goster';
+                if (toastTimer) clearTimeout(toastTimer);
+                toastTimer = setTimeout(function() { el.className = ''; }, 3000);
+            }
+        </script>
+    </ui:define>
+</ui:composition>
+
+
+
+
+
+
+
+

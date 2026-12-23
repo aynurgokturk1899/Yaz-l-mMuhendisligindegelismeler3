@@ -1,0 +1,131 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="http://xmlns.jcp.org/jsf/html"
+      xmlns:f="http://xmlns.jcp.org/jsf/core">
+<h:head>
+    <title>Sağlık Takip Sistemi | Kayıt Ol</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css"/>
+    <style>
+        body { background-color: #f8f9fa; font-family: 'Segoe UI', sans-serif; }
+        .register-card { border: none; border-radius: 20px; box-shadow: 0 10px 30px rgba(0,0,0,0.1); margin-bottom: 50px; }
+        .card-header { background: linear-gradient(135deg, #198754 0%, #20c997 100%); border-radius: 20px 20px 0 0 !important; color: white; padding: 1.5rem; }
+        .section-title { color: #198754; border-bottom: 2px solid #e9ecef; padding-bottom: 5px; margin-top: 25px; margin-bottom: 15px; font-size: 1.2rem; font-weight: bold; }
+        .btn-success { background: linear-gradient(135deg, #198754 0%, #157347 100%); border: none; padding: 12px; font-weight: bold; border-radius: 10px; }
+        .form-controle, .form-select { border-radius: 8px; }
+    </style>
+</h:head>
+<h:body class="container mt-4">
+    <div class="row justify-content-center">
+        <div class="col-lg-8">
+            <div class="card register-card">
+                <div class="card-header text-center">
+                    <i class="bi bi-person-plus-fill fs-1"></i>
+                    <h3 class="mt-2">Sağlık Takip Sistemine Katılın</h3>
+                </div>
+                <div class="card-body p-4">
+                    <h:form id="registerForm">
+                        <h:messages globalOnly="true" id="msgs"
+                                    styleClass="alert alert-danger list-unstyled shadow-sm text-center fw-bold mb-4" />
+
+                        <div class="mb-4 bg-light p-3 rounded shadow-sm">
+                            <label class="fw-bold form-label text-success"><i class="bi bi-person-badge"></i> Kayıt Olacağınız Rol:</label>
+                            <h:selectOneMenu id="reg_rolee" value="#{registrationBean.newUser.role}" class="form-select border-success">
+                                <f:selectItem itemLabel="Hasta" itemValue="PATIENT"/>
+                                <f:selectItem itemLabel="Doktor" itemValue="DOCTOR"/>
+                                <f:selectItem itemLabel="Diyetisyen" itemValue="DIETITIAN"/>
+                                <f:ajax render="dinamikAlanlar" />
+                            </h:selectOneMenu>
+                        </div>
+
+                        <div class="section-title">👤 Temel Bilgiler</div>
+                        <div class="row g-3">
+                            <div class="col-md-6">
+                                <label class="form-label small fw-bold">Kullanıcı Adı</label>
+                                <h:inputText value="#{registrationBean.newUser.username}" class="form-controle" required="true" requiredMessage="Kullanıcı adı gerekli!"/>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label small fw-bold">E-posta</label>
+                                <h:inputText value="#{registrationBean.newUser.email}" class="form-controle" placeholder="orn@mail.com"/>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label small fw-bold">Şifre</label>
+                                <h:inputSecret value="#{registrationBean.newUser.password}" class="form-controle" required="true" requiredMessage="Şifre gerekli!"/>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label small fw-bold">Telefon No</label>
+                                <h:inputText value="#{registrationBean.newUser.phone}" class="form-controle" placeholder="05xx..."/>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label small fw-bold">TC Kimlik No</label>
+                                <h:inputText value="#{registrationBean.newUser.tcNo}" class="form-controle" maxlength="11"/>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label small fw-bold">Doğum Tarihi</label>
+                                <h:inputText value="#{registrationBean.newUser.birthDate}" class="form-controle" placeholder="GG.AA.YYYY"/>
+                            </div>
+                        </div>
+
+                        <h:panelGroup id="dinamikAlanlar">
+                            <h:panelGroup rendered="#{registrationBean.newUser.role eq 'PATIENT'}">
+                                <div class="section-title">🏥 Klinik Bağlantıları (İsteğe Bağlı)</div>
+                                <div class="row g-3">
+                                    <div class="col-md-6">
+                                        <label class="form-label small fw-bold">Doktorunuzu Seçin</label>
+                                        <h:selectOneMenu value="#{registrationBean.selectedDoctorId}" class="form-select">
+                                            <f:selectItem itemLabel="-- Doktor Seçin --" itemValue="#{null}"/>
+                                            <f:selectItems value="#{registrationBean.doctors}" var="d"
+                                                           itemLabel="#{d.username}" itemValue="#{d.id}"/>
+                                        </h:selectOneMenu>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <label class="form-label small fw-bold">Diyetisyeninizi Seçin</label>
+                                        <h:selectOneMenu value="#{registrationBean.selectedDietitianId}" class="form-select">
+                                            <f:selectItem itemLabel="-- Diyetisyen Seçin --" itemValue="#{null}"/>
+                                            <f:selectItems value="#{registrationBean.dietitians}" var="dy"
+                                                           itemLabel="#{dy.username}" itemValue="#{dy.id}"/>
+                                        </h:selectOneMenu>
+                                    </div>
+                                </div>
+
+                                <div class="section-title">📏 Fiziksel Veriler</div>
+                                <div class="row g-3">
+                                    <div class="col-md-6">
+                                        <label class="form-label small fw-bold">Boy (cm)</label>
+                                        <h:inputText value="#{registrationBean.newUser.height}" class="form-controle" />
+                                    </div>
+                                    <div class="col-md-6">
+                                        <label class="form-label small fw-bold">Kilo (kg)</label>
+                                        <h:inputText value="#{registrationBean.newUser.weight}" class="form-controle" />
+                                    </div>
+                                </div>
+                            </h:panelGroup>
+
+                            <h:panelGroup rendered="#{registrationBean.newUser.role ne 'PATIENT'}">
+                                <div class="section-title">🏢 Kurumsal Bilgiler</div>
+                                <div class="mb-3">
+                                    <label class="form-label small fw-bold">Çalıştığınız Hastane / Kurum</label>
+                                    <h:inputText value="#{registrationBean.newUser.hospital}" class="form-controle" />
+                                </div>
+                            </h:panelGroup>
+                        </h:panelGroup>
+
+                        <h:commandButton action="#{registrationBean.register}" value="Kaydı Tamamla ve Giriş Yap" class="btn btn-success w-100 shadow-sm mt-5 py-3"/>
+
+                        <div class="mt-4 text-center">
+                            <h:link outcome="login" value="Zaten hesabım var, giriş yap" styleClass="text-decoration-none fw-bold text-success" />
+                        </div>
+                    </h:form>
+                </div>
+            </div>
+        </div>
+    </div>
+</h:body>
+</html>
+
+
+
+
+
+

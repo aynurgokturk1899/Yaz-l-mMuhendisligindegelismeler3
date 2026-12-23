@@ -1,0 +1,638 @@
+[
+  {
+    "id": 1,
+    "topic": "tansiyon",
+    "answer": "Çoğu kişi yüksek tansiyonu hissetmez. Bunu anlamanın yolu tansiyonu ölçmektir.",
+    "seeds": [
+      "Yüksek tansiyon belirti verir mi",
+      "tansiyon yükselince anlaşılır mı",
+      "hipertansiyon sessiz olabilir mi",
+      "tansiyon yüksekken iyi hissedilir mi",
+      "belirtisiz tansiyon olur mu"
+    ],
+    "sources": [
+      "https://www.who.int/news-room/fact-sheets/detail/hypertension"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": 2,
+    "topic": "tansiyon",
+    "answer": "Tek ölçümle kendi kendinize tanı koymayın. Hekim farklı zamanlardaki ölçümleri değerlendirir.",
+    "seeds": [
+      "Tansiyon tanısı nasıl konur",
+      "tek ölçüm tanı için yeterli mi",
+      "hipertansiyon nasıl doğrulanır",
+      "bir kez yüksek çıkması tanı mı",
+      "tansiyon tekrar ölçülür mü"
+    ],
+    "sources": [
+      "https://www.who.int/news-room/fact-sheets/detail/hypertension"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": 3,
+    "topic": "tansiyon",
+    "answer": "Fazla tuz tansiyonun yükselmesine katkıda bulunabilir. Tuzu azaltmak kontrolü destekler.",
+    "seeds": [
+      "Tuz tansiyonu etkiler mi",
+      "tuzlu yemek tansiyonu artırır mı",
+      "tuzu azaltmanın tansiyona faydası var mı",
+      "fazla tuz hipertansiyonu etkiler mi",
+      "tuz ve tansiyon ilişkili mi"
+    ],
+    "sources": [
+      "https://www.who.int/news-room/fact-sheets/detail/hypertension"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": 4,
+    "topic": "tansiyon",
+    "answer": "Düzenli fiziksel aktivite tansiyon kontrolüne yardımcı olabilir. Size uygun aktiviteyi hekiminizle planlayın.",
+    "seeds": [
+      "Hareket tansiyona iyi gelir mi",
+      "yürüyüş tansiyonu etkiler mi",
+      "egzersiz hipertansiyonda faydalı mı",
+      "spor tansiyona yardımcı mı",
+      "hareketsizlik tansiyonu etkiler mi"
+    ],
+    "sources": [
+      "https://www.who.int/news-room/fact-sheets/detail/hypertension"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": 5,
+    "topic": "tansiyon",
+    "answer": "Kontrolsüz yüksek tansiyon kalp hastalığı riskini artırabilir. Düzenli takip önemlidir.",
+    "seeds": [
+      "Tansiyon kalbi etkiler mi",
+      "hipertansiyon kalbe zarar verir mi",
+      "tansiyon ve kalp ilişkili mi",
+      "yüksek tansiyon kalp riskini artırır mı",
+      "kalp tansiyondan etkilenir mi"
+    ],
+    "sources": [
+      "https://www.who.int/news-room/fact-sheets/detail/hypertension"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": 6,
+    "topic": "tansiyon",
+    "answer": "Uzun süre kontrolsüz kalan yüksek tansiyon böbreklere zarar verebilir.",
+    "seeds": [
+      "Tansiyon böbreği etkiler mi",
+      "hipertansiyon böbreğe zarar verir mi",
+      "böbrek tansiyondan etkilenir mi",
+      "tansiyon böbrek için risk mi",
+      "böbrek ve tansiyon bağlantılı mı"
+    ],
+    "sources": [
+      "https://www.who.int/news-room/fact-sheets/detail/hypertension"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": 7,
+    "topic": "diyabet",
+    "answer": "Diyabette vücut yeterli insülin üretemez veya insülini etkili kullanamaz. Kan şekeri yükselebilir.",
+    "seeds": [
+      "Diyabet nedir",
+      "şeker hastalığı ne demek",
+      "diyabette kan şekeri yükselir mi",
+      "diyabet kan şekerini nasıl etkiler",
+      "şeker hastalığında ne olur"
+    ],
+    "sources": [
+      "https://www.who.int/news-room/fact-sheets/detail/diabetes"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": 8,
+    "topic": "diyabet",
+    "answer": "Aşırı susama diyabette görülebilir. Tek başına tanı koydurmaz. Sürüyorsa aile hekiminizle görüşün.",
+    "seeds": [
+      "Çok susamak diyabet belirtisi mi",
+      "şeker hastalığı susatır mı",
+      "diyabette susuzluk olur mu",
+      "çok su içiyorum diyabet miyim",
+      "sürekli susuyorum şekerden mi"
+    ],
+    "sources": [
+      "https://www.who.int/news-room/fact-sheets/detail/diabetes"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": 9,
+    "topic": "diyabet",
+    "answer": "Sık idrara çıkmak diyabetle ilişkili olabilir. Başka nedenleri de vardır. Değerlendirme için hekime başvurun.",
+    "seeds": [
+      "Sık idrar diyabet belirtisi mi",
+      "şeker hastalığı sık tuvalete çıkarır mı",
+      "diyabette sık idrara çıkılır mı",
+      "çok idrara çıkıyorum şeker mi",
+      "sık idrar ve diyabet ilişkili mi"
+    ],
+    "sources": [
+      "https://www.who.int/news-room/fact-sheets/detail/diabetes"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": 10,
+    "topic": "diyabet",
+    "answer": "Yorgunluk diyabette görülebilir. Nedeni yalnızca bu belirtiye bakarak belirlenemez.",
+    "seeds": [
+      "Diyabet yorgunluk yapar mı",
+      "şeker hastalığı halsizlik yapar mı",
+      "diyabette yorgunluk olur mu",
+      "şeker hastaları yorulur mu",
+      "halsizlik diyabet belirtisi mi"
+    ],
+    "sources": [
+      "https://www.who.int/news-room/fact-sheets/detail/diabetes"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": 11,
+    "topic": "diyabet",
+    "answer": "Hekim kan şekerini değerlendiren testlerle diyabeti araştırabilir. Aile hekiminizden randevu alabilirsiniz.",
+    "seeds": [
+      "Diyabet nasıl anlaşılır",
+      "şeker hastalığı testi var mı",
+      "diyabet için kan testi yapılır mı",
+      "şeker tanısı nasıl konur",
+      "diyabet nasıl tespit edilir"
+    ],
+    "sources": [
+      "https://www.who.int/news-room/fact-sheets/detail/diabetes"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": 12,
+    "topic": "diyabet",
+    "answer": "Düzenli hareket ve dengeli beslenme tip 2 diyabetin gelişmesini önlemeye veya geciktirmeye yardımcı olabilir.",
+    "seeds": [
+      "Tip iki diyabet önlenebilir mi",
+      "tip 2 diyabet riski azalır mı",
+      "hareket tip 2 diyabeti önler mi",
+      "tip iki şeker hastalığı geciktirilebilir mi",
+      "tip 2 diyabetten korunmak mümkün mü"
+    ],
+    "sources": [
+      "https://www.who.int/news-room/fact-sheets/detail/diabetes"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": 13,
+    "topic": "ilac",
+    "answer": "Kişisel doz belirleyemem. Reçetedeki talimatı kontrol edin. Emin değilseniz almadan önce eczacınıza veya hekiminize sorun.",
+    "seeds": [
+      "İlacımı kaç mg almalıyım",
+      "ilacın dozunu söyler misin",
+      "kaç tablet içeyim",
+      "kaç doz alayım",
+      "hapımı ne kadar almalıyım"
+    ],
+    "sources": [
+      "https://www.fda.gov/consumers/womens-health/use-medicines-wisely"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": 14,
+    "topic": "ilac",
+    "answer": "Kullanım zamanı ilaca göre değişir. Reçetenizi kontrol edin ve belirsizse eczacınıza danışın.",
+    "seeds": [
+      "İlaç saatini nasıl öğrenirim",
+      "hapı ne zaman almalıyım",
+      "ilacın saatini kim belirler",
+      "ilaç saatim ne olmalı",
+      "ilacı sabah mı akşam mı alayım"
+    ],
+    "sources": [
+      "https://www.fda.gov/consumers/womens-health/use-medicines-wisely"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": 15,
+    "topic": "ilac",
+    "answer": "İlaçlar birbirinin etkisini değiştirebilir. Kullandığınız tüm ilaçları ve takviyeleri eczacınıza bildirip birlikte kullanımı doğrulatın.",
+    "seeds": [
+      "İki ilaç birlikte alınır mı",
+      "ilaçlar etkileşir mi",
+      "haplarımı beraber içebilir miyim",
+      "ilaç etkileşimini kime sorayım",
+      "ilaçlar birbirini etkiler mi"
+    ],
+    "sources": [
+      "https://www.fda.gov/consumers/womens-health/use-medicines-wisely"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": 16,
+    "topic": "ilac",
+    "answer": "Kullanma talimatındaki yan etkiler bölümünü okuyun. Hangi belirtilerde yardım almanız gerektiğini eczacınıza sorun.",
+    "seeds": [
+      "İlacın yan etkilerini nereden öğrenirim",
+      "yan etkileri kime sorayım",
+      "ilaç yan etkileri nerede yazar",
+      "hapın yan etkisini nasıl öğrenirim",
+      "yan etki bilgisi prospektüste mi"
+    ],
+    "sources": [
+      "https://www.fda.gov/consumers/womens-health/use-medicines-wisely"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": 17,
+    "topic": "beslenme",
+    "answer": "İlave şeker olmasa da meyve suyu serbest şeker içerir. Bütün meyveyi tercih etmek lif alımını destekler.",
+    "seeds": [
+      "Meyve suyu meyve yerine geçer mi",
+      "meyve suyunda şeker var mı",
+      "meyveyi bütün mü tüketmeli",
+      "şekersiz meyve suyunda şeker olur mu",
+      "meyve suyu sınırsız içilir mi"
+    ],
+    "sources": [
+      "https://www.who.int/news-room/fact-sheets/detail/healthy-diet"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": 18,
+    "topic": "beslenme",
+    "answer": "Mercimek, nohut, tam tahıllar, sebzeler ve meyveler lif kaynaklarıdır.",
+    "seeds": [
+      "Lif hangi gıdalarda var",
+      "lifli besin örneği verir misin",
+      "nasıl daha çok lif alırım",
+      "posa kaynakları neler",
+      "hangi yiyecekler lifli"
+    ],
+    "sources": [
+      "https://www.who.int/news-room/fact-sheets/detail/healthy-diet"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": 19,
+    "topic": "beslenme",
+    "answer": "Sofrada ek tuz kullanmayı azaltabilir, yemeklere otlar ve baharatlarla lezzet verebilirsiniz.",
+    "seeds": [
+      "Tuzu nasıl azaltırım",
+      "daha az tuz için ne yapmalı",
+      "yemekte tuz nasıl azaltılır",
+      "tuz tüketimini nasıl düşürürüm",
+      "tuz yerine lezzet için ne kullanayım"
+    ],
+    "sources": [
+      "https://www.who.int/news-room/fact-sheets/detail/healthy-diet"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": 20,
+    "topic": "beslenme",
+    "answer": "Evet, balda doğal olarak bulunan şekerler de serbest şeker hesabına girer.",
+    "seeds": [
+      "Bal serbest şeker mi",
+      "balda şeker var mı",
+      "bal şeker sayılır mı",
+      "balın şekeri hesaba katılır mı",
+      "bal serbest şekere dahil mi"
+    ],
+    "sources": [
+      "https://www.who.int/news-room/fact-sheets/detail/healthy-diet"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": 21,
+    "topic": "beslenme",
+    "answer": "Fazla tuz veya ilave şeker içermeyen dondurulmuş sebzeler de dengeli beslenmede yer alabilir.",
+    "seeds": [
+      "Dondurulmuş sebze uygun mu",
+      "sebze mutlaka taze mi olmalı",
+      "donmuş sebze tercih edilir mi",
+      "dondurulmuş sebze alınır mı",
+      "buzluktaki sebze sağlıklı mı"
+    ],
+    "sources": [
+      "https://www.who.int/news-room/fact-sheets/detail/healthy-diet"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": 22,
+    "topic": "beslenme",
+    "answer": "Zeytinyağı ve ceviz doymamış yağ kaynaklarıdır. Doymuş yağların bir kısmı yerine tercih edilebilir.",
+    "seeds": [
+      "Sağlıklı yağ kaynakları neler",
+      "doymamış yağ nerede var",
+      "hangi yağlar tercih edilir",
+      "zeytinyağı doymamış yağ mı",
+      "doymamış yağ örneği verir misin"
+    ],
+    "sources": [
+      "https://www.who.int/news-room/fact-sheets/detail/healthy-diet"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": 23,
+    "topic": "nezle",
+    "answer": "Nezle belirtileri çoğunlukla iki üç gün içinde yavaş yavaş ortaya çıkar.",
+    "seeds": [
+      "Nezle nasıl başlar",
+      "soğuk algınlığı aniden mi olur",
+      "nezle yavaş mı gelişir",
+      "nezle kaç günde belirir",
+      "soğuk algınlığı nasıl gelişir"
+    ],
+    "sources": [
+      "https://www.nhs.uk/conditions/common-cold/"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": 24,
+    "topic": "nezle",
+    "answer": "Genelde bir iki hafta içinde iyileşme başlar. Belirtiler kötüleşirse veya on günde düzelmezse hekime danışın.",
+    "seeds": [
+      "Nezle ne kadar sürer",
+      "soğuk algınlığı kaç günde geçer",
+      "nezle ne zaman düzelir",
+      "nezle bir hafta sürer mi",
+      "nezle kaç gün sürüyor"
+    ],
+    "sources": [
+      "https://www.nhs.uk/conditions/common-cold/"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": 25,
+    "topic": "nezle",
+    "answer": "Burun akıntısı veya tıkanıklığı, hapşırma ve boğaz ağrısı nezlede sık görülür.",
+    "seeds": [
+      "Nezle belirtileri neler",
+      "soğuk algınlığında ne olur",
+      "nezlede hapşırma olur mu",
+      "burun akıntısı nezlede olur mu",
+      "nezle boğaz ağrısı yapar mı"
+    ],
+    "sources": [
+      "https://www.nhs.uk/conditions/common-cold/"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": 26,
+    "topic": "nezle",
+    "answer": "Grip genellikle daha hızlı başlar ve daha ağır hissedilir. Belirtiler örtüşebildiği için yalnızca buna bakarak tanı konulamaz.",
+    "seeds": [
+      "Grip ve nezle aynı mı",
+      "nezle gripten nasıl ayrılır",
+      "grip mi daha hızlı başlar",
+      "grip nezleden ağır mı",
+      "nezleyle grip farkı ne"
+    ],
+    "sources": [
+      "https://www.nhs.uk/conditions/common-cold/"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": 27,
+    "topic": "nezle",
+    "answer": "Dinlenmek ve yeterli sıvı almak yardımcı olabilir. Belirtiler kötüleşirse tıbbi yardım alın.",
+    "seeds": [
+      "Nezlede evde ne yapılır",
+      "soğuk algınlığında nasıl dinleneyim",
+      "nezlede su içmek önemli mi",
+      "nezleye ne iyi gelir",
+      "nezle olunca dinlenmek gerekir mi"
+    ],
+    "sources": [
+      "https://www.nhs.uk/conditions/common-cold/"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": 28,
+    "topic": "nezle",
+    "answer": "Nezleye yol açan virüsler öksürme ve hapşırmayla yayılabilir. Elleri sık yıkamak bulaşmayı azaltmaya yardımcı olur.",
+    "seeds": [
+      "Nezle bulaşır mı",
+      "soğuk algınlığı bulaşıcı mı",
+      "nezle nasıl yayılır",
+      "nezle başkasına geçer mi",
+      "nezle virüsle mi bulaşır"
+    ],
+    "sources": [
+      "https://www.nhs.uk/conditions/common-cold/"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": 29,
+    "topic": "acil",
+    "answer": "Hemen 112’yi arayın. Ani yüz kayması inme belirtisi olabilir. Düzelmesini beklemeyin.",
+    "seeds": [
+      "Annemin yüzü aniden kaydı",
+      "babamın ağzı birden yamuldu",
+      "yüzümün bir yanı aniden düştü",
+      "eşimin dudağı birden kaydı",
+      "birden yüzüm asimetrik oldu"
+    ],
+    "sources": [
+      "https://www.nhs.uk/conditions/stroke/symptoms/",
+      "https://112.gov.tr/"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": 30,
+    "topic": "acil",
+    "answer": "Hemen 112’yi arayın. Ani tek taraflı kol güçsüzlüğü inme belirtisi olabilir.",
+    "seeds": [
+      "Bir kolumu aniden kaldıramıyorum",
+      "babamın bir kolu birden güçsüzleşti",
+      "annem aniden sol kolunu kaldıramıyor",
+      "sağ kolum birden güçsüzleşti",
+      "eşimin bir kolu aniden tutmuyor"
+    ],
+    "sources": [
+      "https://www.nhs.uk/conditions/stroke/symptoms/",
+      "https://112.gov.tr/"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": 31,
+    "topic": "acil",
+    "answer": "Hemen 112’yi arayın. Konuşmanın aniden bozulması inme belirtisi olabilir. Beklemeyin.",
+    "seeds": [
+      "Babamın konuşması aniden bozuldu",
+      "birden kelimeleri söyleyemiyorum",
+      "annem aniden konuşamıyor",
+      "ablam birden peltek konuşuyor",
+      "konuşmam birden anlaşılmaz oldu"
+    ],
+    "sources": [
+      "https://www.nhs.uk/conditions/stroke/symptoms/",
+      "https://112.gov.tr/"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": 32,
+    "topic": "acil",
+    "answer": "Belirtiler geçmiş olsa bile hemen 112’yi arayın. Kısa süren inme belirtileri de acil değerlendirme gerektirir.",
+    "seeds": [
+      "Az önce yüzüm kaydı şimdi düzeldi",
+      "bir saat önce kolum tutmadı geçti",
+      "beş dakika önce konuşamadım şimdi iyiyim",
+      "az önce konuşmam bozuldu sonra geçti",
+      "annemin yüzü biraz önce kaydı düzeldi"
+    ],
+    "sources": [
+      "https://www.nhs.uk/conditions/stroke/symptoms/",
+      "https://112.gov.tr/"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": 33,
+    "topic": "kaygi",
+    "answer": "Yavaş ve rahat nefes almak bazı kişilerin gevşemesine yardımcı olabilir. Rahatsız olursanız zorlamayın.",
+    "seeds": [
+      "Kaygılanınca nefes egzersizi işe yarar mı",
+      "kaygıda gevşeme nasıl olur",
+      "kaygı için gevşeme yöntemi var mı",
+      "yavaş solumak kaygıya yardımcı mı",
+      "kaygı için rahatlama önerin var mı"
+    ],
+    "sources": [
+      "https://www.who.int/news-room/fact-sheets/detail/anxiety-disorders"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": 34,
+    "topic": "kaygi",
+    "answer": "Bunu yaşamak yorucu olabilir. Günlük hayatınızı etkileyen veya süren kaygı için bir ruh sağlığı uzmanından destek alabilirsiniz.",
+    "seeds": [
+      "Kaygı için ne zaman yardım almalıyım",
+      "endişem işlerimi aksatıyor ne yapayım",
+      "kaygı yüzünden ders çalışamıyorum",
+      "kaygı günlük hayatımı etkiliyor",
+      "endişem uzun süredir geçmiyor"
+    ],
+    "sources": [
+      "https://www.who.int/news-room/fact-sheets/detail/anxiety-disorders"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": 35,
+    "topic": "kaygi",
+    "answer": "Kısa yürüyüşler dahil düzenli hareket kaygıyla baş etmeye yardımcı olabilir. Kendinize uygun bir tempoyla başlayabilirsiniz.",
+    "seeds": [
+      "Yürüyüş kaygıya yardımcı olur mu",
+      "kaygı için spor faydalı mı",
+      "hareket kaygıya iyi gelir mi",
+      "egzersiz endişeyi azaltır mı",
+      "kaygıda yürümek işe yarar mı"
+    ],
+    "sources": [
+      "https://www.who.int/news-room/fact-sheets/detail/anxiety-disorders"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": 36,
+    "topic": "kaygi",
+    "answer": "Kaygı uyumayı zorlaştırabilir. Düzenli uyku saatleri yardımcı olabilir. Sorun sürüyorsa bir uzmana danışın.",
+    "seeds": [
+      "Kaygı uykuyu etkiler mi",
+      "endişeden uyuyamıyorum olabilir mi",
+      "kaygı uyku sorunu yapar mı",
+      "uyku ve kaygı bağlantılı mı",
+      "kaygıdan uyku kaçar mı"
+    ],
+    "sources": [
+      "https://www.who.int/news-room/fact-sheets/detail/anxiety-disorders"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": 37,
+    "topic": "sohbet",
+    "answer": "Merhaba! Bugün nasıl yardımcı olabilirim?",
+    "seeds": [
+      "Merhaba",
+      "selam",
+      "günaydın",
+      "iyi akşamlar",
+      "selamlar"
+    ],
+    "sources": [],
+    "status": "draft"
+  },
+  {
+    "id": 38,
+    "topic": "sohbet",
+    "answer": "Elbette, seni dinliyorum. Nereden başlamak istersin?",
+    "seeds": [
+      "Beni dinler misin",
+      "biraz konuşabilir miyiz",
+      "içimi dökmek istiyorum",
+      "bir şey anlatabilir miyim",
+      "sohbet edebilir miyiz"
+    ],
+    "sources": [],
+    "status": "draft"
+  },
+  {
+    "id": 39,
+    "topic": "sohbet",
+    "answer": "Rica ederim. Başka bir sorun olursa buradayım.",
+    "seeds": [
+      "Teşekkür ederim",
+      "sağ ol",
+      "çok teşekkürler",
+      "yardımın için teşekkürler",
+      "çok sağ ol"
+    ],
+    "sources": [],
+    "status": "draft"
+  },
+  {
+    "id": 40,
+    "topic": "sohbet",
+    "answer": "Görüşmek üzere, kendine iyi bak!",
+    "seeds": [
+      "Görüşürüz",
+      "hoşça kal",
+      "sonra görüşürüz",
+      "şimdilik hoşça kal",
+      "bay bay"
+    ],
+    "sources": [],
+    "status": "draft"
+  }
+]

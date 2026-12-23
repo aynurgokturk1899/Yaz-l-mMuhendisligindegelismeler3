@@ -1,0 +1,89 @@
+:root {
+    --navy:    #0f172a;
+    --navy-md: #1e293b;
+    --cyan:    #06b6d4;
+    --cyan-lt: #cffafe;
+    --green:   #10b981;
+    --bg:      #f8fafc;
+    --border:  #e2e8f0;
+}
+* { box-sizing: border-box; }
+body { font-family: 'DM Sans', sans-serif; background: var(--bg); color: #1e293b; margin: 0; }
+
+/* SIDEBAR */
+.sidebar { width: 256px; min-height: 100vh; background: var(--navy); position: sticky; top: 0; display: flex; flex-direction: column; box-shadow: 3px 0 24px rgba(15,23,42,0.3); }
+.sidebar-header { padding: 26px 20px 20px; border-bottom: 1px solid rgba(255,255,255,0.07); }
+.doctor-badge { display: flex; align-items: center; gap: 12px; }
+.doctor-avatar { width: 46px; height: 46px; background: linear-gradient(135deg, var(--cyan), #3b82f6); border-radius: 14px; display: flex; align-items: center; justify-content: center; font-size: 1.3rem; flex-shrink: 0; box-shadow: 0 4px 14px rgba(6,182,212,0.4); }
+.doctor-name { color: #fff; font-weight: 700; font-size: 0.9rem; }
+.doctor-rolee { color: #64748b; font-size: 0.72rem; }
+.active-pulse { display: inline-flex; align-items: center; gap: 5px; color: #4ade80; font-size: 0.68rem; font-weight: 600; margin-top: 4px; }
+.pulse-dot { width: 6px; height: 6px; background: #4ade80; border-radius: 50%; animation: pulse 2s ease-in-out infinite; }
+@keyframes pulse { 0%,100%{opacity:1;transform:scale(1);} 50%{opacity:0.5;transform:scale(1.3);} }
+.nav-wrap { padding: 18px 14px; flex: 1; }
+.nav-label { font-size: 0.6rem; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: #334155; padding: 0 8px 10px; }
+.sidebar a { display: flex; align-items: center; gap: 10px; color: #64748b; text-decoration: none; padding: 10px 12px; border-radius: 10px; margin-bottom: 2px; font-size: 0.86rem; font-weight: 600; transition: all 0.2s; }
+.sidebar a:hover { color: #e2e8f0; background: rgba(255,255,255,0.05); }
+.sidebar a.active { color: var(--cyan); background: rgba(6,182,212,0.1); border-left: 3px solid var(--cyan); }
+.sidebar a .ico { width: 28px; height: 28px; border-radius: 7px; background: rgba(255,255,255,0.05); display: flex; align-items: center; justify-content: center; font-size: 0.78rem; flex-shrink: 0; }
+.sidebar a.active .ico { background: rgba(6,182,212,0.2); color: var(--cyan); }
+.sidebar-foot { padding: 14px; border-top: 1px solid rgba(255,255,255,0.06); }
+
+/* MAIN CONTENT */
+.main { flex: 1; padding: 28px 32px; min-height: 100vh; }
+.top-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 28px; animation: slideIn 0.45s ease; }
+@keyframes slideIn { from{opacity:0;transform:translateY(-12px);}to{opacity:1;transform:translateY(0);} }
+.top-header-text h2 { font-family: 'DM Serif Display', serif; font-size: 1.8rem; color: var(--navy); margin: 0; }
+.top-header-text p { color: #94a3b8; font-size: 0.82rem; margin: 4px 0 0; }
+.btn-back { background: #f1f5f9; color: #64748b; border: none; border-radius: 10px; padding: 9px 18px; font-size: 0.82rem; font-weight: 700; cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; gap: 6px; transition: all 0.18s; font-family: 'DM Sans', sans-serif; }
+.btn-back:hover { background: #e2e8f0; color: #334155; }
+
+/* PANELS */
+.panel { background: #fff; border-radius: 16px; overflow: hidden; margin-bottom: 22px; box-shadow: 0 2px 12px rgba(0,0,0,0.06); border: 1px solid var(--border); animation: fadeUp 0.5s ease both; }
+@keyframes fadeUp { from{opacity:0;transform:translateY(16px);}to{opacity:1;transform:translateY(0);} }
+.panel-header { padding: 16px 22px; border-bottom: 1px solid var(--border); display: flex; align-items: center; justify-content: space-between; background: linear-gradient(90deg,#f8fafc,#fff); }
+.panel-title { font-weight: 800; font-size: 0.92rem; color: var(--navy); display: flex; align-items: center; gap: 8px; }
+.stripe { width: 4px; height: 18px; border-radius: 4px; }
+.stripe-cyan  { background: var(--cyan); }
+.stripe-green { background: var(--green); }
+
+/* PATIENT KARTLARI */
+.patient-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 12px; padding: 20px 22px; }
+.patient-kart {
+    border: 1.5px solid var(--border); border-radius: 12px; padding: 14px 16px;
+    cursor: pointer; transition: all 0.2s; background: #fff;
+    display: flex; align-items: center; gap: 12px; text-decoration: none; color: inherit;
+}
+.patient-kart:hover { border-color: var(--cyan); background: var(--cyan-lt); transform: translateY(-2px); box-shadow: 0 4px 14px rgba(6,182,212,0.15); }
+.patient-kart.secili { border-color: var(--cyan); background: var(--cyan-lt); box-shadow: 0 0 0 3px rgba(6,182,212,0.2); }
+.patient-avatar { width: 38px; height: 38px; border-radius: 10px; background: linear-gradient(135deg, #0f172a, #1e3a5f); color: var(--cyan); font-weight: 800; font-size: 0.95rem; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+.patient-adi { font-weight: 700; font-size: 0.86rem; color: var(--navy); }
+.patient-tc  { font-size: 0.71rem; color: #94a3b8; margin-top: 2px; }
+.check-ico { margin-left: auto; color: var(--cyan); font-size: 1rem; }
+
+/* YEMEK LİSTESİ */
+.day-separator {
+    display: flex; align-items: center; gap: 10px;
+    padding: 10px 22px; background: #f8fafc;
+    border-top: 1px solid var(--border); border-bottom: 1px solid var(--border);
+    font-size: 0.72rem; font-weight: 800; text-transform: uppercase;
+    letter-spacing: 1.2px; color: #64748b;
+}
+.day-separator .day-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--cyan); }
+.yemek-row {
+    display: flex; align-items: center; gap: 16px;
+    padding: 14px 22px; border-bottom: 1px solid #f1f5f9;
+    transition: background 0.15s;
+}
+.yemek-row:last-child { border-bottom: none; }
+.yemek-row:hover { background: #f8fafc; }
+.oday-ico { width: 36px; height: 36px; border-radius: 10px; background: #f0fdf4; color: var(--green); display: flex; align-items: center; justify-content: center; font-size: 0.85rem; flex-shrink: 0; }
+.oday-adi { font-weight: 800; font-size: 0.88rem; color: var(--navy); }
+.oday-portion { font-size: 0.82rem; color: #64748b; margin-top: 2px; }
+.tag-green { background: #dcfce7; color: #15803d; border-radius: 8px; padding: 3px 10px; font-size: 0.7rem; font-weight: 700; margin-left: auto; white-space: nowrap; }
+
+.empty-state { text-align: center; padding: 52px 20px; color: #94a3b8; }
+.empty-state i { font-size: 2.5rem; display: block; margin-bottom: 14px; opacity: 0.2; }
+.empty-state p { margin: 0; font-size: 0.9rem; font-weight: 600; }
+.empty-state small { font-size: 0.78rem; }
+.info-bar { display: flex; align-items: center; gap: 10px; padding: 12px 22px; background: #f0f9ff; border-top: 1px solid #bae6fd; color: #0369a1; font-size: 0.78rem; font-weight: 600; }

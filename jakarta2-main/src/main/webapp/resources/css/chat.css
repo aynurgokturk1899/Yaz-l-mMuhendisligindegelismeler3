@@ -1,0 +1,67 @@
+.main {padding:0;min-width:0;background:radial-gradient(ellipse at 52% 34%,#eaf9f6,transparent 56%),#fcfefd}
+.sidebar {height:100dvh;min-height:0;overflow:auto;flex:none}
+.talk {height:100vh;height:100dvh;display:flex;flex-direction:column;color:#173b40}
+.talk-bar {display:flex;align-items:center;padding:20px 3%;gap:22px}
+.talk-bar select,.fresh,.plan-link,.copy,.idea {color:inherit;font:inherit;font-weight:700;border:0;background:none;text-decoration:none;cursor:pointer}
+.talk-bar select {margin-right:auto;min-width:0;padding:9px 4px;font-size:17px}
+.fresh,.plan-link {font-size:14px;white-space:nowrap}
+.fresh {display:flex;gap:6px;align-items:center;border:1px solid #cfe5df;background:white;border-radius:24px;padding:8px 15px}
+.fresh span {font-size:20px;line-height:1}
+.plan-link i {color:#0d9488;margin-right:4px}
+.talk-scroll {position:relative;overflow:auto;flex:1;overscroll-behavior:contain}
+.thread,.dock {width:min(790px,92%);margin:auto}
+.thread {min-height:100%;display:flex;flex-direction:column;padding:20px 0 28px}
+.welcome {margin:auto 0;text-align:center;padding-bottom:4vh}
+.shine {margin:0 auto 20px;display:grid;place-items:center;width:74px;height:74px;background:linear-gradient(145deg,#24c2b2,#006a70);color:white;border-radius:26px;box-shadow:0 10px 32px #0d948832,inset 1px 2px 4px #ffffff55}
+.shine svg {width:42px;height:42px}
+.welcome h1 {font:800 clamp(32px,4vw,52px)/1.18 Nunito,sans-serif;letter-spacing:-.045em;color:#096f69;overflow-wrap:anywhere;margin:0}
+.welcome p {font-size:clamp(18px,2vw,26px);margin:8px 0 36px;color:#48646a}
+.ideas {display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.idea {position:relative;display:flex;align-items:flex-start;flex-direction:column;gap:18px;text-align:left;font-size:15px;background:#ffffffed;border:1px solid #deebe8;border-radius:20px;padding:18px 20px;box-shadow:0 4px 16px #173b4006;transition:.18s}
+.idea i {background:#dcf7f0;color:#077767;padding:11px;border-radius:12px}
+.idea:nth-child(2) i {background:#eeeafa;color:#7251b1}
+.idea:nth-child(3) i {background:#fff1da;color:#ac621c}
+.idea b {position:absolute;right:18px;top:16px;color:#74928d}
+.idea:hover,.fresh:hover {border-color:#7acac1;transform:translateY(-2px);box-shadow:0 6px 20px #0d948815}
+.mine,.answer {white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.65}
+.mine {margin:0 0 24px auto;width:fit-content;max-width:83%;background:#dbf5ef;padding:12px 19px;border-radius:22px 22px 5px 22px}
+.theirs {display:grid;grid-template-columns:30px minmax(0,1fr);gap:12px;margin-bottom:28px}
+.theirs svg {color:#099487;width:28px;height:28px}
+.theirs strong {font-size:14px;color:#096f69}
+.answer {margin-top:6px}
+.copy {margin-top:8px;font-size:13px;padding:4px 0;color:#587577}
+.copy:hover,.plan-link:hover {color:#087d73}
+.dock {padding:12px 0 16px}
+.writer {display:flex;align-items:flex-end;background:white;border:1px solid #bfdad6;box-shadow:0 6px 32px #154a440e;border-radius:29px;padding:10px 12px 10px 22px;gap:12px}
+.writer:focus-within {border-color:#1b9c91;box-shadow:0 0 0 3px #0d948812}
+.writer textarea {resize:none;flex:1;min-width:0;max-height:140px;background:none;outline:none;border:none;padding:9px 0;line-height:24px;box-sizing:border-box;font-size:16px;color:inherit}
+.writer input {border:none;background:#087970;color:white;width:42px;height:42px;border-radius:50%;font:26px/1 Arial;cursor:pointer}
+.writer input:disabled {background:#dcebe8;color:#678381;cursor:default}
+.dock small {display:block;text-align:center;color:#546d71;font-size:12px;margin-top:10px}
+.sending .welcome {display:none}
+.sending textarea {opacity:0}
+.thinking {color:#087970}
+#talkError {color:#a33}
+@media(max-width:820px){
+ .sidebar {width:68px}
+ .sidebar-brand,.nav-label {display:none}
+ .sidebar .nav-section,.sidebar .logout-wrap {padding:12px 6px}
+ .sidebar a,.sidebar .logout-wrap a {font-size:0!important;padding:10px 12px;gap:0!important}
+ .sidebar a .nav-icon {font-size:14px}
+ .talk-bar {gap:8px;padding:12px}
+ .talk-bar select {font-size:14px}
+ .fresh {padding:7px;font-size:12px}
+ .plan-link {display:none}
+ .ideas {grid-template-columns:1fr;gap:8px}
+ .idea {padding:10px;flex-direction:row;align-items:center;gap:10px;font-size:14px}
+ .idea b {display:none}
+ .welcome {padding:0}
+ .welcome p {margin-bottom:18px}
+ .shine {width:52px;height:52px;border-radius:18px;margin-bottom:10px}
+ .shine svg {width:30px;height:30px}
+ .dock {padding:6px 0}
+ .writer {padding:6px 8px 6px 14px}
+ .thread {padding:12px 0}
+}
+.sidebar .fa-utendeletes:before {content:"\f2e7"}
+
