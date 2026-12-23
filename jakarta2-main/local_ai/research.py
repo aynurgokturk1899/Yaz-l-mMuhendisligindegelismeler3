@@ -50,6 +50,17 @@ def fetch(topic):
     return rows
 
 
+def relevant(topic, rows):
+    words = set(normalize(topic).split()) - {'kac','tane','var','ne','kadar','kimdir','nasil','bir','ve'}
+    ranked = []
+    for row in rows:
+        title = normalize(row[0])
+        if not words or not words.issubset(set(title.split())):
+            continue
+        ranked.append(row)
+    return sorted(ranked, key=lambda row: normalize(row[0]) != normalize(topic))
+
+
 def render(rows, stamp, origin):
     title, text, link = rows[0]
     sentences = re.split(r"(?<=[.!?])\s+(?=[A-ZÇĞİÖŞÜ])", text)
@@ -69,6 +80,8 @@ def lookup(topic, mode):
         return None if mode == "auto" else "Bu konuda dış arama yapmadım. " + HELP
     if re.search(r"\b(bugun|simdi|son dakika|yarin|guncel|canli|doviz kuru|hava durumu)\b", normalize(topic)):
         return None if mode == "auto" else "Vikipedi canlı veri sağlamaz. Bu istek için güncel bir kaynağa başvur."
+    if re.fullmatch(r"(?:(?:insan vucudunda|vucudumuzda|insanda|yetiskin bir insanda) )?kac (?:tane )?(?:kemigimiz|kemik) (?:var|vardir|bulunur)", normalize(topic)):
+        topic = "İnsan iskeleti"
     # Preserve Turkish letters so e.g. 'kar' and 'kâr' do not share an entry.
     key = hashlib.sha256(topic.replace("İ","i").replace("I","ı").lower().encode()).hexdigest()
     DB.parent.mkdir(parents=True, exist_ok=True)
@@ -76,17 +89,20 @@ def lookup(topic, mode):
     with closing(sqlite3.connect(DB, timeout=2)) as db:
         db.execute("CREATE TABLE IF NOT EXISTS articles(id TEXT PRIMARY KEY, saved INTEGER, pages TEXT)")
         row = db.execute("SELECT saved,pages FROM articles WHERE id=?", (key,)).fetchone()
-        if row and mode != "yenile" and (mode in ("auto","bilgi") or now-row[0] < TTL):
-            return render(json.loads(row[1]), row[0], "yerel kayıt")
+        cached = relevant(topic, json.loads(row[1])) if row else []
+        if cached and mode != "yenile" and (mode in ("auto","bilgi") or now-row[0] < TTL):
+            return render(cached, row[0], "yerel kayıt")
         if mode in ("auto","bilgi"):
             return None if mode == "auto" else "Kayıt bulunamadı. " + HELP
         try:
-            pages = fetch(topic)
+            pages = relevant(topic, fetch(topic))
             if not pages:
-                raise ValueError("empty")
+                if cached:
+                    return render(cached, row[0], "güncellenemedi, eski kayıt")
+                return "Soruyla eşleşen bir madde bulamadım. Daha kısa bir konu başlığı deneyebilirsin."
         except (OSError, ValueError, KeyError, TypeError, AttributeError):
-            if row:
-                return render(json.loads(row[1]), row[0], "güncellenemedi, eski kayıt")
+            if cached:
+                return render(cached, row[0], "güncellenemedi, eski kayıt")
             return "Vikipedi’den sonuç alamadım. Bağlantını veya konu başlığını kontrol et."
         with db:
             db.execute("INSERT OR REPLACE INTO articles VALUES(?,?,?)",
@@ -95,7 +111,43 @@ def lookup(topic, mode):
         return render(pages, now, "çevrimiçi")
 
 
-def research(question, automatic=False):
+def skeleton_followup(question, history):
+    q = normalize(question)
+    match = re.fullmatch(
+        r"(?:(?:arastir|bilgi) )?(?:(?:peki|ya) )?(bebeklerde|yenidoganlarda|yeni doganlarda|yetiskinlerde)"
+        r"(?: kac(?: tane)?(?: kemik)?(?: var| vardir| bulunur)?)?", q)
+    if not match:
+        return None
+    for _, answer in reversed(history):
+        if answer.startswith('Soruyla eşleşen bir madde bulamadım.'):
+            continue
+        if not (answer.startswith('İnsan iskeleti\n') or 'Kaynak: Türkçe Vikipedi · İnsan iskeleti' in answer):
+            return None
+        if match[1] == 'yetiskinlerde':
+            pattern = r'yetişkinlikte yaklaşık (\d+) kemiğe'
+            intro = 'Yetişkinlerde'
+        else:
+            pattern = r'doğumda yaklaşık (\d+) kemikten'
+            intro = 'Yeni doğan bebeklerde'
+        page = lookup('İnsan iskeleti', 'bilgi')
+        source = page if page.startswith('İnsan iskeleti\n') else answer
+        number = re.search(pattern, source, re.I)
+        link = next((line for line in source.splitlines() if line.startswith('https://tr.wikipedia.org/wiki/')), '')
+        if number and link:
+            return (f"{intro} yaklaşık {number[1]} kemik bulunur. Büyüme sırasında bazı kemikler birbirine kaynaşır."
+                    f"\n\nKaynak: Türkçe Vikipedi · İnsan iskeleti\n{link}")
+        return "Önceki kaynakta bu yaş grubu için kemik sayısını doğrulayamadım."
+    return None
+
+
+def research(question, automatic=False, history=()):
+    if history:
+        try:
+            followup = skeleton_followup(question, history)
+            if followup:
+                return followup
+        except (OSError, sqlite3.Error, ValueError, TypeError, IndexError):
+            return "Yerel bilgi kaydına erişemedim."
     if automatic:
         if not re.fullmatch(r".+ (nedir|ne demek)\??", question, re.I):
             return None

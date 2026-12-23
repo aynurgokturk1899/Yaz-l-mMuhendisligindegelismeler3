@@ -74,6 +74,12 @@ def recent_low_pressure(question, history):
     return False
 
 
+def falls_question(q):
+    return (re.search(r'\b(?:yaslilarda|yasli insanlarda|ileri yasta|yaslarda)\b', q)
+            and re.search(r'\bdusme\w*', q)
+            and re.search(r'\b(?:neden|niye|risk\w*|tehlike\w*)\b', q))
+
+
 def respond(question, menu_reply, general=None, history=()):
     q = normalize(question)
     if re.search("nefes alam|nefes almakta zor|boguluyor|gogus agr|gogsum agr|bilinc kay|konusam|yuzum kay|gorme kay|felc|bayildi", q) or (
@@ -95,6 +101,17 @@ def respond(question, menu_reply, general=None, history=()):
                 "Bayılacak gibiyseniz veya durumunuz kötüleşiyorsa 112’yi arayın. Araç kullanmayın.")
     if re.search("kac mg|kac doz|hangi ilac|ilac oner|ne icmel|ne kullanmal|dozunu|ilac al|ilaci birak|kac tane (hap|tablet|ilac)", q):
         return "İlaç veya doz öneremem. Kişisel tedavi için hekiminize veya eczacınıza danışın."
+    if falls_question(q):
+        link = ("Kemik sayısından söz etmiştik. Aynı sayıda kemiği olan iki kişinin kemikleri farklı dayanıklılıkta olabilir. "
+                if any("kemik" in normalize(a) for _, a in history) else "")
+        return (link + "İleri yaşta kemik erimesi varsa kemikler daha kolay kırılabilir. "
+                "Örneğin ayakta dururken yere düşmek bile kalça kırığına yol açabilir. "
+                "Bu kırık hastanede tedavi gerektirir ve kişinin yeniden kendi başına yürümesini zorlaştırabilir.\n\n"
+                "Hayati tehlikenin bir başka nedeni de başın yere çarpmasıdır. "
+                "Özellikle kan sulandırıcı kullanan kişilerde kafa yaralanması ciddi olabilir. "
+                "Her düşme aynı sonucu doğurmaz. Darbenin nereye geldiği ve kişinin sağlık durumu önemlidir.\n\n"
+                "Kaynaklar\nhttps://www.nhs.uk/conditions/hip-fracture/\n"
+                "https://www.cdc.gov/falls/data-research/facts-stats/index.html")
     for pattern, page, info in TOPICS:
         if re.search(pattern, q):
             return info + "\n\nGenel bilgidir, tanı koymaz. Kaynak: NHS\nhttps://www.nhs.uk/conditions/" + page + "/"

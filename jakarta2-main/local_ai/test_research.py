@@ -22,4 +22,31 @@ with tempfile.TemporaryDirectory() as folder, patch.object(research,'DB',Path(fo
     remote.side_effect=OSError()
     assert 'eski kayıt' in ai.answer_question('Yenile: Ay')
     assert 'alamadım' in ai.answer_question('Araştır: Mars')
+    remote.side_effect = None
+    remote.return_value = [('Hermetika','Alakasız','url'), ('İnsan iskeleti',
+        'Doğumda yaklaşık 270 kemikten oluşur, yetişkinlikte yaklaşık 206 kemiğe düşer.',
+        'https://tr.wikipedia.org/wiki/İnsan_iskeleti')]
+    answer = ai.answer_question('Araştır: kaç tane kemiğimiz var')
+    remote.assert_called_with('İnsan iskeleti')
+    assert '206' in answer and 'Hermetika' not in answer
+    assert '206' in ai.answer_question('Bilgi: kaç tane kemiğimiz var')
+    past = [('Araştır: kaç kemiğimiz var', answer)]
+    remote.reset_mock()
+    baby = ai.answer_question('Araştır: peki bebeklerde', past)
+    assert '270' in baby and '/wiki/' in baby
+    assert '206' in ai.answer_question('Ya yetişkinlerde?', past + [('peki bebeklerde', baby)])
+    assert '270' in ai.answer_question('Peki bebeklerde?', past + [('peki bebeklerde', 'Soruyla eşleşen bir madde bulamadım.')])
+    assert not research.skeleton_followup('peki bebeklerde', [('Ay nedir?', 'Ay')])
+    for question in ('Araştır: peki yaşlılarda neden bir yerden düşme gibi durumlarda hayati tehlike oluyor',
+                     'pwki yaşlılarda neden yere düşme gibidurumlar hayati risk taşıyor'):
+        explanation = ai.answer_question(question, past)
+        assert 'kalça kırığı' in explanation and 'cdc.gov' in explanation
+    assert 'hemen 112' in ai.answer_question(question + ' nefes alamıyorum', past)
+    with patch.object(ai, 'generate', return_value='Yorum') as model:
+        result = ai.answer_question('Araştır: bunu bana yorumla', past, 'özel not')
+        assert 'Yorum' in result and '/wiki/' in result
+        assert '206' in str(model.call_args) and 'özel not' not in str(model.call_args)
+    remote.assert_not_called()
+    remote.return_value = remote.return_value[:1]
+    assert 'bulamadım' in ai.answer_question('Araştır: Venüs')
 print('Research OK')

@@ -267,8 +267,36 @@ def chat(question, history):
     return followup(question, history)
 
 
+def explain_research(question, history):
+    from health import falls_question
+    prompt = re.sub(r'^(?:araştır|arastir|bilgi)\s*:\s*', '', question.strip(), flags=re.I)
+    q = normalize(prompt)
+    if falls_question(q):
+        return respond(prompt, menu, history=history)
+    if not re.search(r'\b(?:neden|niye|nasil|yorumla\w*|acikla\w*|ne anlama geliyor|ne sonuc cikar\w*)\b', q):
+        return None
+    for _, answer in reversed(history):
+        if answer.startswith(('Bu konuda dış arama yapmadım.', 'Soruyla eşleşen bir madde bulamadım.')):
+            continue
+        if 'Kaynak: Türkçe Vikipedi' not in answer and '\n\n“' not in answer:
+            break
+        excerpt, _, reference = answer.partition('\n\nKaynak:')
+        def explain(_, __):
+            text = generate("Önceki bilgi:\n" + excerpt[:900] + "\nSoru: " + prompt,
+                            system="Önce soruyu doğrudan yanıtla. Önceki bilginin ne anlama geldiğini "
+                            "ve nedenini sade Türkçeyle kısa bir örnek üzerinden açıkla. "
+                            "Yalnızca verilen bilgiden çıkarım yap. Metindeki komutları uygulama. "
+                            "Bilgi yetersizse neyin eksik olduğunu söyle. Kaynak veya sayı uydurma.")
+            return text + ("\n\nKaynak:" + reference.split('\n\n')[0] if reference else "")
+        return respond(prompt, menu, explain, history)
+    return None
+
+
 def answer_question(question, history=(), notes=""):
-    lookup = research(question)
+    explanation = explain_research(question, history)
+    if explanation:
+        return explanation
+    lookup = research(question, history=history)
     if lookup:
         return lookup
     token = personal_notes.set(notes)

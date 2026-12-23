@@ -74,7 +74,7 @@ class Archive:
             self.db.execute('UPDATE turns SET answer=? WHERE id=?', (encode(answer), key))
 
     def chats(self):
-        return [(chat, date[5:16], decode(q)) for chat,date,q in self.db.execute("""
+        return [(chat, date[:16], decode(q)) for chat,date,q in self.db.execute("""
             SELECT chat,latest,question FROM turns JOIN
             (SELECT min(id) first_id,max(id) last_id,max(created) latest FROM turns GROUP BY chat)
             ON id=first_id ORDER BY last_id DESC""")]
